@@ -658,9 +658,9 @@ const byName = n => L.find(l => l.name === n);
   const box = document.getElementById("constellation");
   const CENTRE_FIRST = "Buddha";
   // ring order around the circle (faiths and fields mixed)
-  const RING = ["Albert Einstein","Rumi","Swami Vivekananda","Marie Curie","Hazrat Shah Jalal","Rabindranath Tagore","Mother Teresa","Lao Tzu","Sri Ramakrishna","Marcus Aurelius"];
+  const RING = ["Albert Einstein","Rumi","Swami Vivekananda","Marie Curie","Hazrat Shah Jalal","Rabindranath Tagore","Mother Teresa","Lao Tzu","Kazi Nazrul Islam","Sri Ramakrishna","Marcus Aurelius"];
   // who comes to the centre next, in turn
-  const ORDER = ["Buddha","Swami Vivekananda","Rumi","Mother Teresa","Albert Einstein","Sri Ramakrishna","Hazrat Shah Jalal","Rabindranath Tagore","Marie Curie","Lao Tzu","Marcus Aurelius"];
+  const ORDER = ["Buddha","Swami Vivekananda","Rumi","Mother Teresa","Albert Einstein","Sri Ramakrishna","Hazrat Shah Jalal","Rabindranath Tagore","Kazi Nazrul Islam","Marie Curie","Lao Tzu","Marcus Aurelius"];
   const people = [CENTRE_FIRST, ...RING].map(byName);
   box.setAttribute("role", "img");
   box.setAttribute("aria-label", "Luminaries you can talk to: " + people.map(p => p.name).join(", "));
