@@ -1,0 +1,6 @@
+# Office lock files (created while a .docx is open in Word)
+~$*
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

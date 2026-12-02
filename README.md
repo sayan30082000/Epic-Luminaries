@@ -1,1 +1,31 @@
-# Epic-Luminaries
+# Epic Luminaries — Landing Page
+
+Draft landing page for **Epic Luminaries**, a multi-faith AI app: read the Torah, Bible, Gita and Quran with AI context, and talk with 45 of history's greatest minds. A product of LofiStack.
+
+## What's here
+
+| File | What it is |
+|---|---|
+| `index.html` | The landing page — one self-contained file. Open it in a browser. |
+| `landing-page-structure.md` | Section-by-section structure and notes |
+| `Epic Luminaries - Landing Page Structure.docx` | Short structure doc: purpose, page structure, brand |
+| `lofistack-brand-guideline.md` | Colours, fonts and components, plus Epic Luminaries' own visual elements |
+
+## Features
+
+- 14 sections: hero, faith strip, sacred-text reader, Luminaries gallery with filters, how it works, sample conversation, memorials, promise, pricing (monthly/yearly), FAQ, final call to action, footer
+- Light and dark themes with a toggle in the header (follows the device setting until the visitor picks one)
+- Responsive down to phone width
+- Real portraits and scripture data from the live app
+
+## Run locally
+
+No build step. Open `index.html`, or serve the folder:
+
+```
+npx serve .
+```
+
+## Before launch
+
+Confirm the app links in the `APP` object at the bottom of `index.html` (sign-up route is still a placeholder) and the open questions in `landing-page-structure.md`.
