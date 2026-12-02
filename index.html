@@ -470,7 +470,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow
           <li>Memorial souls you can talk with on Scholar and Sage</li>
           <li>Voice memorials on Sage, from recordings you provide</li>
         </ul>
-        <a class="btn btn-primary" data-app="memorial" href="#">Create a memorial →</a>
+        <a class="btn btn-primary" href="#pricing">Create a memorial →</a>
       </div>
       <aside class="consent reveal">
         <h3>Made with care</h3>
@@ -585,7 +585,6 @@ const SITE = "https://epic-luminaries.asktechguy.com";
 const APP = {
   start:    SITE + "/",          // TODO: sign-up route
   signin:   SITE + "/login",
-  memorial: SITE + "/memorial",  // confirmed: redirects to login when signed out
   pricing:  SITE + "/pricing"    // confirmed
 };
 document.querySelectorAll("[data-app]").forEach(a => a.href = APP[a.dataset.app] || SITE);
