@@ -4,6 +4,18 @@ Draft landing page for **Epic Luminaries**, a multi-faith AI app: read the Torah
 
 **🔗 Live site: https://sayan30082000.github.io/Epic-Luminaries/**
 
+## Purpose
+
+This site is the front door to Epic Luminaries. It gives visitors one clear promise, *wisdom from every faith, in conversation*, and leads them to **Start free**.
+
+It is for people who want to:
+
+- **Read** the Torah, Bible, Bhagavad Gita and Quran with a translation and AI context beside every verse
+- **Converse** with 45 of history's great minds (saints, scientists, poets and leaders) by voice or text
+- **Remember** someone they have lost through a private, gentle memorial
+
+Along the way, the page builds trust before asking for anything: it shows how the app works and what a conversation feels like, explains how every faith is treated with equal respect and how personal data stays private, and states the plans and prices up front.
+
 ## What's here
 
 | File | What it is |
