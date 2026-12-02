@@ -33,4 +33,4 @@ Confirm the app links in the `APP` object at the bottom of `index.html` (the sig
 
 ## Deployment
 
-Hosted on GitHub Pages from the `main` branch (root folder). Every push to `main` updates the live site.
+Hosted on GitHub Pages. On every push to `main`, the workflow in `.github/workflows/pages.yml` copies `main` to the `gh-pages` branch, which GitHub Pages serves at https://sayan30082000.github.io/Epic-Luminaries/.

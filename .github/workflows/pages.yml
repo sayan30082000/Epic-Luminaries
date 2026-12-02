@@ -1,0 +1,25 @@
+# Publish the site: copy main to the gh-pages branch on every push.
+# GitHub Pages serves the gh-pages branch at https://sayan30082000.github.io/Epic-Luminaries/
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push main to gh-pages
+        run: git push --force origin HEAD:gh-pages
