@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epic Luminaries — Wisdom from every faith, in conversation</title>
-<meta name="description" content="Read the Torah, Bible, Gita and Quran with AI context, and talk with 45 of history's greatest minds. Free to start. A LofiStack product.">
+<meta name="description" content="Read the Bhagavad Gita, Quran, Bible and Dhammapada with AI context, and talk with 45 of history's greatest minds. Free to start. A LofiStack product.">
 <!-- Favicon: still first frame of the gold logo, trimmed (the animated GIF is 8.4 MB, too heavy for an icon) -->
 <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_32,h_32,c_pad,b_transparent/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_192,h_192,c_pad,b_transparent/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
@@ -165,6 +165,8 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 .texts-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
 .tab{padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);background:var(--surface);transition:.2s}
+.tab{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2;border-radius:14px}
+.tab .tab-faith{font-size:9px;letter-spacing:.14em;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 .tab[aria-selected="true"]{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
 .reader{--tone:color-mix(in srgb,var(--c) 72%,var(--ink));background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .reader-top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -175,7 +177,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 .original[lang="ar"]{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right}
 .original[lang="he"]{font-family:"Noto Serif Hebrew",serif;direction:rtl;text-align:right}
 .original[lang="sa"]{font-family:"Noto Serif Devanagari",serif}
-.original[lang="grc"]{font-family:"Noto Serif",serif;font-size:23px}
+.original[lang="grc"],.original[lang="pi"]{font-family:"Noto Serif",serif;font-size:23px}
 .translation{font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.3;color:var(--ink);margin-bottom:24px}
 .context{border-left:2px solid var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);padding:16px 18px;border-radius:0 14px 14px 0;font-size:14.5px}
 .context .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tone);margin-bottom:6px}
@@ -341,7 +343,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow
     <div class="hero-grid">
       <div>
         <h1>Wisdom from every faith, <em>in conversation.</em></h1>
-        <p class="lead">Read the Torah, Bible, Gita and Quran with AI context beside every verse. Then talk with 45 of history's greatest minds, by voice or text.</p>
+        <p class="lead">Read the Bhagavad Gita, Quran, Bible and Dhammapada with AI context beside every verse. Then talk with 45 of history's greatest minds, by voice or text.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" data-app="start" href="#">Start free →</a>
           <a class="btn btn-ghost" href="#luminaries">Meet the Luminaries</a>
@@ -375,7 +377,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow
       <a class="pillar reveal" href="#texts">
         <span class="halo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5.2 7.7 4.6 4 4.8v13c3.7-.2 6.3.4 8 1.7 1.7-1.3 4.3-1.9 8-1.7v-13c-3.7-.2-6.3.4-8 1.7z"/><path d="M12 6.5v13"/></svg></span><span class="tag">Study</span>
         <h3>Read the sacred texts</h3>
-        <p>Four scriptures, verse by verse, with translations and AI context that explains the history and meaning.</p>
+        <p>Four scriptures from Hinduism, Islam, Christianity and Buddhism, verse by verse, with translations and AI context that explains the history and meaning.</p>
         <span class="go">Explore the texts →</span>
       </a>
       <a class="pillar reveal" href="#luminaries">
@@ -496,7 +498,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow
       <h2>Built with reverence for <em>every tradition.</em></h2>
     </div>
     <div class="trust-grid">
-      <div class="trust reveal"><div class="ico">✦</div><h3>Every faith, equally</h3><p>The Torah, Bible, Gita and Quran are presented side by side, with the same care and respect.</p></div>
+      <div class="trust reveal"><div class="ico">✦</div><h3>Every faith, equally</h3><p>The Bhagavad Gita, Quran, Bible and Dhammapada are presented side by side, with the same care and respect.</p></div>
       <div class="trust reveal"><div class="ico">◎</div><h3>A guide, not an authority</h3><p>AI context helps you understand. It doesn't issue religious rulings; for those, turn to your community and teachers.</p></div>
       <div class="trust reveal"><div class="ico">◈</div><h3>Private by default</h3><p>Your conversations and memorials are encrypted and never shared.</p></div>
       <div class="trust reveal"><div class="ico">↺</div><h3>Cancel anytime</h3><p>No contracts. Cancel from your profile in a few taps.</p></div>
@@ -661,34 +663,34 @@ document.getElementById("constellation").innerHTML = orbs.map((n,i) => {
 
 /* faith strip + reader */
 const TEXTS = [
-  {key:"torah", name:"The Torah", c:"#8E44AD", ch:187, ref:"Leviticus 19:18", lang:"he",
-   orig:"וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ",
-   tr:"“Love your neighbour as yourself.”",
-   ctx:"Part of the Holiness Code in Leviticus. Rabbi Akiva later called it a great principle of the Torah, and it became one of the most quoted verses across Jewish and Christian teaching."},
-  {key:"bible", name:"The Holy Bible", c:"#4A69BD", ch:66, ref:"John 13:34", lang:"grc",
-   orig:"Ἐντολὴν καινὴν δίδωμι ὑμῖν, ἵνα ἀγαπᾶτε ἀλλήλους",
-   tr:"“A new commandment I give unto you, that ye love one another.”",
-   ctx:"Spoken by Jesus to his disciples at the Last Supper, the night before the crucifixion. It is “new” in its measure: love one another as he had loved them."},
-  {key:"gita", name:"Bhagavad Gita", c:"#FF6B35", ch:18, ref:"Chapter 2 · Verse 47", lang:"sa",
+  {key:"gita", name:"Bhagavad Gita", faith:"Hinduism", c:"#FF6B35", ch:18, ref:"Chapter 2 · Verse 47", lang:"sa",
    orig:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन",
    tr:"“You have a right to your actions, but never to their fruits.”",
    ctx:"Krishna's counsel to Arjuna on the battlefield of Kurukshetra. It is the heart of karma yoga: act fully and rightly, and release the anxiety of outcomes."},
-  {key:"quran", name:"The Holy Quran", c:"#00875A", ch:114, ref:"Surah Ash-Sharh 94:5", lang:"ar",
+  {key:"quran", name:"The Holy Quran", faith:"Islam", c:"#00875A", ch:114, ref:"Surah Ash-Sharh 94:5", lang:"ar",
    orig:"فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
    tr:"“For indeed, with hardship comes ease.”",
-   ctx:"Revealed in Makkah during a difficult period for the Prophet Muhammad ﷺ. The promise is repeated in the next verse, which scholars read as emphasis: ease accompanies hardship."}
+   ctx:"Revealed in Makkah during a difficult period for the Prophet Muhammad ﷺ. The promise is repeated in the next verse, which scholars read as emphasis: ease accompanies hardship."},
+  {key:"bible", name:"The Holy Bible", faith:"Christianity", c:"#4A69BD", ch:66, ref:"John 13:34", lang:"grc",
+   orig:"Ἐντολὴν καινὴν δίδωμι ὑμῖν, ἵνα ἀγαπᾶτε ἀλλήλους",
+   tr:"“A new commandment I give unto you, that ye love one another.”",
+   ctx:"Spoken by Jesus to his disciples at the Last Supper, the night before the crucifixion. It is “new” in its measure: love one another as he had loved them."},
+  {key:"dhammapada", name:"The Dhammapada", faith:"Buddhism", c:"#A63D40", ch:26, ref:"Chapter 1 · Verse 5", lang:"pi",
+   orig:"Na hi verena verāni, sammantīdha kudācanaṃ; averena ca sammanti, esa dhammo sanantano.",
+   tr:"“Hatred is never appeased by hatred in this world. By non-hatred alone is hatred appeased. This is an eternal law.”",
+   ctx:"From the Pairs, the opening chapter of the Dhammapada: 423 verses of the Buddha's teaching, kept in the Pali Canon. It is one of the most quoted lines on letting go of resentment."}
 ];
 document.getElementById("faith-row").innerHTML = TEXTS.map(t =>
-  `<div class="faith"><span class="dot" style="background:${t.c}"></span><div><b>${t.name}</b><span>${t.ch} chapters</span></div></div>`).join("");
+  `<div class="faith"><span class="dot" style="background:${t.c}"></span><div><b>${t.name}</b><span>${t.faith} · ${t.ch} chapters</span></div></div>`).join("");
 
 const tabs = document.getElementById("tabs"), reader = document.getElementById("reader");
 tabs.innerHTML = TEXTS.map((t,i) =>
-  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" style="--c:${t.c}">${t.name}</button>`).join("");
+  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" style="--c:${t.c}"><span class="tab-faith">${t.faith}</span>${t.name}</button>`).join("");
 function showText(i){
   const t = TEXTS[i];
   reader.style.setProperty("--c", t.c);
   reader.setAttribute("aria-labelledby", "tab-"+t.key);
-  reader.innerHTML = `<div class="reader-top"><b>${t.name}</b><span>${t.ref}</span></div>
+  reader.innerHTML = `<div class="reader-top"><b>${t.faith} · ${t.name}</b><span>${t.ref}</span></div>
     <div class="reader-body"><p class="original" lang="${t.lang}">${t.orig}</p>
     <p class="translation">${t.tr}</p>
     <div class="context"><span class="tag">✦ AI context</span>${t.ctx}</div></div>`;

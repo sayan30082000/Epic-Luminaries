@@ -1,6 +1,6 @@
 # Epic Luminaries — Landing Page
 
-Draft landing page for **Epic Luminaries**, a multi-faith AI app: read the Torah, Bible, Gita and Quran with AI context, and talk with 45 of history's greatest minds. A product of LofiStack.
+Draft landing page for **Epic Luminaries**, a multi-faith AI app: read the Bhagavad Gita, Quran, Bible and Dhammapada with AI context, and talk with 45 of history's greatest minds. A product of LofiStack.
 
 **🔗 Live site: https://sayan30082000.github.io/Epic-Luminaries/**
 
@@ -10,7 +10,7 @@ This site is the front door to Epic Luminaries. It gives visitors one clear prom
 
 It is for people who want to:
 
-- **Read** the Torah, Bible, Bhagavad Gita and Quran with a translation and AI context beside every verse
+- **Read** the Bhagavad Gita (Hinduism), Quran (Islam), Bible (Christianity) and Dhammapada (Buddhism) with a translation and AI context beside every verse
 - **Converse** with 45 of history's great minds (saints, scientists, poets and leaders) by voice or text
 - **Remember** someone they have lost through a private, gentle memorial
 

@@ -75,5 +75,5 @@ Decided 2026-12-02: take LofiStack's **colours, fonts and buttons**, but **not**
 
 ## How Epic Luminaries keeps its own identity inside this system
 - Product logo (gold emblem GIF) stays in the nav and footer, **decided 2026-12-02: keep it gold, no purple version**. "A product of LofiStack" + LofiStack logo in the footer.
-- The four scripture accent colours stay as **content colours** only (Torah #8E44AD, Bible #4A69BD, Gita #FF6B35, Quran #00875A).
+- The four scripture accent colours stay as **content colours** only (Bhagavad Gita #FF6B35, Quran #00875A, Bible #4A69BD, Dhammapada #A63D40).
 - The old gold/near-black/cyan palette is replaced by the LofiStack palette above.
