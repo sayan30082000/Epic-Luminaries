@@ -20,14 +20,18 @@ Along the way, the page builds trust before asking for anything: it shows how th
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page — one self-contained file. Open it in a browser. |
+| `index.html` | The landing page — one page plus its self-hosted font in `assets/fonts/`. Open it in a browser. |
+| `PRODUCT.md` | Product facts the design follows: users, purpose, brand commitments, evidence |
+| `DESIGN.md` | The visual system: colours, type, components and rules (with `.impeccable/design.json`) |
 | `Epic Luminaries - Landing Page Structure.docx` | Short structure doc: purpose, page structure, brand |
-| `lofistack-brand-guideline.md` | Colours, fonts and components, plus Epic Luminaries' own visual elements |
+| `lofistack-brand-guideline.md` | Earlier brand notes (LofiStack fonts and components) |
 
 ## Features
 
-- 14 sections: hero, faith strip, sacred-text reader, Luminaries gallery with filters, how it works, sample conversation, memorials, promise, pricing (monthly/yearly), FAQ, final call to action, footer
-- Black-and-gold theme on one galaxy background: drifting gold nebula, twinkling stars and shooting stars behind every section
+- **"Reliquary of Luminaries" design:** every Luminary and scripture kept like a treasure in gold-rimmed velvet niches, on black and gold only
+- **The reliquary wheel:** 12 Luminaries in gold medallions turn around a glass centre window; each comes forward in turn, or click any one to bring them forward, and their card below is marked "In the oculus"
+- Sections: hero wheel, scripture shelf, sacred-text reader, Luminaries gallery with filters, how it works, sample conversation, memorials, our promise, pricing (monthly/yearly), FAQ, final call to action, footer
+- One galaxy background behind every section: drifting gold nebula, twinkling stars and shooting stars
 - Responsive down to phone width
 - Real portraits and scripture data from the live app
 

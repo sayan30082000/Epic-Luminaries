@@ -10,530 +10,495 @@
 <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_192,h_192,c_pad,b_transparent/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_148,h_148,c_pad,b_transparent/w_180,h_180,c_pad,b_rgb:0E0C14/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
 <meta name="theme-color" content="#050508">
+<link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@500&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Hebrew:wght@500&family=Noto+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@500&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif:wght@400;500&display=swap" rel="stylesheet">
 <!--
-  DRAFT landing page for Epic Luminaries, styled with the LofiStack brand system.
-  Brand tokens: lofistack-brand-guideline.md
-  Links into the app are set in APP (script at the bottom) — confirm routes before launch.
+  Epic Luminaries landing page. Product facts: PRODUCT.md. Links into the app are set in APP
+  (script at the bottom) — confirm routes before launch.
 -->
 <style>
-/* ---------- Colour tokens: black + gold only, as in the Epic Luminaries app ---------- */
+/* ---------- Engraved display face (self-hosted) ---------- */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/cinzel-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/cinzel-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- Tokens: velvet black, gold leaf, cream ---------- */
 :root{
-  --primary:#D4A84B; --deep:#8A6A22; --lilac:#D4A84B; --soft:#F3E3B5; --spark:#E6C06A;
-  --bg:#050508; --bg-deep:#0B0B10; --surface:#111117D9; --ink:#F5F0E6; --ink-soft:#CFC6B4; --muted:#8C8473; --line:#F5F0E61A;
-  --accent:#D4A84B; --on-accent:#140F04; --accent-tint:#D4A84B1A;
-  /* galaxy: gold and amber nebula glows on black */
+  --velvet:#050508; --well:#0B0A0D; --well-2:#111015;
+  --gold:#D4A84B; --gold-old:#8A6A22; --gold-hi:#F0D48A; --gold-mid:#B8862B;
+  --cream:#F5F0E6; --ink-soft:#CFC6B4; --muted:#A1977F;
+  --rule:#D4A84B59; --rule-soft:#D4A84B2E;
+  --leaf:linear-gradient(162deg,#F3DA94 0%,#D4A84B 34%,#B8862B 60%,#E6C06A 82%,#C99A3C 100%);
   --nebula:radial-gradient(ellipse 55% 40% at 12% 18%,#D4A84B21,transparent 70%),radial-gradient(ellipse 50% 38% at 88% 30%,#B8762A26,transparent 70%),
     radial-gradient(ellipse 65% 45% at 70% 88%,#8A6A2230,transparent 70%),radial-gradient(ellipse 40% 30% at 30% 62%,#E6C06A14,transparent 70%);
   --star:#F5F0E6; --star-gold:#E2BE6A; --star-deep:#B8862B;
-  --header:#050508d9; --shadow:0 18px 50px -24px #000000cc;
   --font:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --engrave:"Cinzel","Trajan Pro",Georgia,serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --serif:"Instrument Serif",Georgia,serif;
-  --quote:"Noto Serif",Georgia,"Times New Roman",serif;   /* readable serif for quotes and verses */
-  --radius:22px; --max:1180px;
+  --quote:"Noto Serif",Georgia,"Times New Roman",serif;
+  --max:1180px;
+  /* a niche: hairline frame, a velvet gap, a second fainter frame (depth from layers, not shadows) */
+  --frame:0 0 0 1px var(--rule), inset 0 0 0 5px var(--well), inset 0 0 0 6px var(--rule-soft);
   color-scheme:dark;
 }
 
+/* ---------- Base + browser surfaces ---------- */
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink-soft);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s,color .35s}
-/* galaxy backdrop: fixed behind the whole page (nebula glows + star canvases + a shooting star) */
-.galaxy{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--nebula),var(--bg);transition:background .4s}
+html{scroll-behavior:smooth;scrollbar-color:var(--gold-old) var(--velvet);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--velvet)}
+::-webkit-scrollbar-thumb{background:var(--gold-old);border:3px solid var(--velvet);border-radius:10px}
+::selection{background:var(--gold);color:#140F04}
+body{background:var(--velvet);color:var(--ink-soft);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;caret-color:var(--gold)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.28em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:4px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:88px 0 96px;position:relative}
+h1,h2,h3{color:var(--cream);font-weight:600;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:18px}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);letter-spacing:-.005em}
+.lead{font-size:17.5px;max-width:58ch;color:var(--ink-soft)}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* galaxy backdrop: fixed behind the whole page */
+.galaxy{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--nebula),var(--velvet)}
 .galaxy::before{content:"";position:absolute;inset:-20%;background:var(--nebula);opacity:.55;animation:nebula-drift 90s ease-in-out infinite alternate}
 @keyframes nebula-drift{to{transform:translate(4%,-3%) rotate(6deg) scale(1.06)}}
 .galaxy canvas{position:absolute;inset:0;width:100%;height:100%}
-.galaxy .tw1{animation:twinkle-a 4.2s ease-in-out infinite}
-.galaxy .tw2{animation:twinkle-a 5.6s ease-in-out -2.3s infinite}
-@keyframes twinkle-a{50%{opacity:.15}}
+.galaxy .tw1{animation:twinkle 4.2s ease-in-out infinite}
+.galaxy .tw2{animation:twinkle 5.6s ease-in-out -2.3s infinite}
+@keyframes twinkle{50%{opacity:.15}}
 .galaxy .shoot{position:absolute;top:12%;left:-10%;width:160px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--star-gold),#fff);opacity:0;transform:rotate(-18deg);animation:shoot 11s linear 3s infinite}
 .galaxy .shoot.s2{top:34%;animation-duration:17s;animation-delay:9s}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-18deg)}2%{opacity:1}9%{opacity:0;transform:translate(70vw,-23vw) rotate(-18deg)}100%{opacity:0;transform:translate(70vw,-23vw) rotate(-18deg)}}
-@media (prefers-reduced-motion:reduce){.galaxy::before,.galaxy .tw1,.galaxy .tw2,.galaxy .shoot{animation:none}.galaxy .shoot{display:none}}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-section{padding:104px 0;position:relative}
-h1,h2,h3{color:var(--ink);font-weight:600;line-height:1.08;letter-spacing:-.03em}
-h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:16px}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent);letter-spacing:-.01em}
-/* Epic Luminaries chapter mark: a glowing halo with a roman numeral, like a chapter in a holy book */
-.mark{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:20px}
-.mark i{font-family:var(--serif);font-style:italic;font-size:18px;letter-spacing:0;text-transform:none;color:var(--accent);min-width:34px;height:34px;padding:0 10px;border-radius:999px;display:inline-grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--accent-tint),transparent 75%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lilac) 70%,transparent),0 0 22px -6px var(--lilac)}
-.mark::after{content:"✦";font-size:12px;color:var(--lilac);animation:twinkle 3.2s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
-.lead{font-size:17px;max-width:600px}
-.center{text-align:center}.center .lead{margin:0 auto}
 
-/* buttons — pill, mono, uppercase */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:9999px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border:1px solid transparent;transition:transform .2s,background .2s,color .2s,border-color .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.btn-primary:hover{background:var(--deep);border-color:var(--deep);color:#fff}
-.btn-primary:hover{background:#E6C06A;border-color:#E6C06A;color:var(--on-accent)}
-.btn-ghost{border-color:var(--ink);color:var(--ink)}
-.btn-ghost:hover{background:var(--ink);color:var(--bg)}
-.btn-tag{border-color:var(--lilac);color:var(--accent);padding:6px 12px;font-size:11px}
-.btn-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--spark);box-shadow:0 0 0 3px color-mix(in srgb,var(--spark) 25%,transparent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+/* ---------- Buttons: a gold-leaf plate and an engraved outline ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:3px;font-family:var(--engrave);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:filter .2s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.btn .i{font-size:15px;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.btn:hover .i{transform:translateX(3px)}
+.btn-plate{background:var(--leaf);color:#1A1205;box-shadow:inset 0 0 0 1px #FFF3C455,inset 0 0 0 4px #00000000,inset 0 0 0 5px #7A5A1A66}
+.btn-plate:hover{filter:brightness(1.08) saturate(1.05)}
+.btn-plate:active{filter:brightness(.95)}
+.btn-line{color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 4px var(--velvet),inset 0 0 0 5px var(--rule-soft)}
+.btn-line:hover{background:#D4A84B14;color:var(--gold-hi)}
+.btn-small{min-height:38px;padding:9px 16px;font-size:11.5px}
 
-/* nav */
-header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background-color .35s}
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px solid var(--rule-soft)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:500;letter-spacing:.14em;color:var(--ink);font-size:13px;white-space:nowrap}
-/* logo: dark medallion so the gold GIF animation (light sweep, then the name writing in) shows like on the app */
-.brand img{width:40px;height:40px;object-fit:contain;padding:3px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1E1A12,#050508 70%);box-shadow:0 0 0 1px #D4A84B66,0 4px 14px -6px #000a}
-.nav-links{display:flex;gap:26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
-.nav-links a:hover{color:var(--accent)}
-.nav-cta{display:flex;gap:8px;align-items:center}
-.signin{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding:8px 10px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--engrave);font-weight:700;letter-spacing:.16em;color:var(--cream);font-size:14px;white-space:nowrap}
+.brand:hover{text-decoration:none!important}
+.brand img{width:42px;height:42px;object-fit:contain;padding:3px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1E1A12,#050508 70%);box-shadow:0 0 0 1px var(--gold),0 0 0 3px var(--velvet),0 0 0 4px var(--rule-soft)}
+.nav-links{display:flex;gap:28px;font-family:var(--engrave);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--gold);text-decoration:none}
+.nav-cta{display:flex;gap:12px;align-items:center}
+.signin{font-family:var(--engrave);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding:8px 6px}
 @media (max-width:960px){.nav-links{display:none}}
-@media (max-width:480px){.signin{display:none}.brand{font-size:11px;letter-spacing:.08em}.brand img{width:34px;height:34px;padding:2px}.nav-cta .btn{padding:10px 14px;font-size:11px}}
+@media (max-width:480px){.signin{display:none}.brand{font-size:12px;letter-spacing:.1em;gap:9px}.brand img{width:36px;height:36px}.nav-cta .btn{padding:9px 14px;font-size:11px;min-height:40px}}
 
-/* hero */
-.hero{padding:48px 0 72px;overflow:hidden}
-.hero .mark{margin-bottom:26px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative}
-.hero h1{font-size:clamp(40px,6vw,76px);margin-bottom:24px}
-.hero .lead{margin-bottom:32px}
-.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.micro{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
-.stat b{display:block;font-size:34px;font-weight:600;color:var(--ink);letter-spacing:-.03em;line-height:1}
-.stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-/* hero orbit: positions are set by script (rotating ring + one person in the centre) */
-.constellation{position:relative;aspect-ratio:1/1;max-width:540px;margin-left:auto;width:100%}
-.constellation::before{content:"";position:absolute;inset:9.5%;border-radius:50%;border:1px dashed var(--lilac);opacity:.7}
-.constellation::after{content:"";position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#D4A84B55,#D4A84B12 55%,transparent 70%);filter:blur(8px)}
-.orb{position:absolute;left:0;top:0;border-radius:50%;overflow:hidden;border:2px solid var(--surface);background:var(--surface);box-shadow:0 10px 30px -12px #0008,0 0 0 1px var(--lilac);transform-origin:50% 50%;will-change:transform;z-index:1}
+/* ---------- Drawer pull between sections (one cabinet, drawer by drawer) ---------- */
+.drawer{height:1px;max-width:var(--max);margin:0 auto;background:linear-gradient(90deg,transparent,var(--rule) 12%,var(--rule) 88%,transparent);position:relative}
+.drawer::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:14px;transform:translate(-50%,-50%);border-radius:7px;background:var(--velvet);box-shadow:0 0 0 1px var(--gold),inset 0 0 0 3px var(--velvet),inset 0 0 0 4px var(--rule)}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 0 80px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,5.7vw,76px);margin-bottom:24px}
+.hero .lead{margin-bottom:34px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.micro{margin-top:14px;font-size:13.5px;color:var(--muted)}
+.inscription{margin-top:40px;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px;font-family:var(--engrave);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);border-radius:3px;box-shadow:var(--frame)}
+.inscription b{color:var(--gold);font-weight:700}
+.inscription .sep{width:5px;height:5px;transform:rotate(45deg);background:var(--gold-old)}
+
+/* the reliquary wheel: an engraved gold ring, twelve bezelled medallions, a glass oculus */
+.wheel{position:relative;aspect-ratio:1/1;max-width:560px;margin-left:auto;width:100%}
+.wheel .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+.wheel .ring circle,.wheel .ring line{fill:none;stroke:var(--gold);vector-effect:non-scaling-stroke}
+.wheel::before{content:"";position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle,#D4A84B26,transparent 68%)}
+.orb{position:absolute;left:0;top:0;border-radius:50%;overflow:hidden;background:var(--well);border:2px solid var(--gold);transform-origin:50% 50%;will-change:transform;z-index:1;padding:0;cursor:pointer;transition:border-color .2s ease}
 .orb img{width:100%;height:100%;object-fit:cover;display:block}
-.orb.center{box-shadow:var(--shadow),0 0 0 2px var(--accent),0 0 46px -6px var(--lilac)}
-.orb-caption{position:absolute;left:50%;top:69%;transform:translate(-50%,6px);z-index:5;margin:0;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s ease,transform .35s ease;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px)}
-.orb-caption.show{opacity:1;transform:translate(-50%,0)}
-.orb-caption b{display:block;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:-.01em}
-.orb-caption span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:480px){.orb-caption{top:64.5%;padding:4px 10px}.orb-caption b{font-size:12px}.orb-caption span{display:none}}
-@media (max-width:900px){.hero{padding-top:24px}.hero-grid{grid-template-columns:1fr;gap:28px}.constellation{order:-1;margin:0 auto;max-width:400px}}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 24%,#FFFFFF24,transparent 42%);box-shadow:inset 0 0 0 3px var(--velvet),inset 0 0 0 4.5px var(--gold-old),inset 0 -10px 24px -10px #000c}
+.orb:hover{border-color:var(--gold-hi)}
+.orb.center{border-width:3px;cursor:default}
+.orb .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#FFF6D833 48%,#FFF6D866 50%,#FFF6D833 52%,transparent 65%);transform:translateX(-120%);opacity:0}
+.orb.glint .sheen{animation:glint 1.1s cubic-bezier(.22,1,.36,1) .25s 1 both}
+@keyframes glint{0%{opacity:1;transform:translateX(-120%)}100%{opacity:1;transform:translateX(120%)}}
+.plaque{position:absolute;left:50%;top:71%;transform:translate(-50%,4px);z-index:6;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1);background:var(--velvet);border-radius:3px;padding:8px 18px 7px;box-shadow:0 0 0 1px var(--gold),inset 0 0 0 3px var(--velvet),inset 0 0 0 4px var(--rule)}
+.plaque.show{opacity:1;transform:translate(-50%,0)}
+.plaque b{display:block;font-family:var(--engrave);font-weight:700;font-size:15px;letter-spacing:.12em;color:var(--cream);text-transform:uppercase}
+.plaque span{display:block;margin-top:2px;font-family:var(--engrave);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:900px){.hero{padding-top:20px}.hero-grid{grid-template-columns:1fr;gap:32px}.wheel{order:-1;margin:0 auto;max-width:420px}}
+@media (max-width:600px){.hero{padding-top:16px}.hero-grid{gap:22px}.wheel{max-width:min(300px,80vw)}.hero h1{font-size:clamp(34px,9.6vw,42px);margin-bottom:14px}.hero .lead{font-size:16px;margin-bottom:22px}}
+@media (max-width:480px){.plaque{top:66%;padding:6px 12px 5px}.plaque b{font-size:12px}.plaque span{display:none}.inscription{display:grid;gap:6px;font-size:12px;letter-spacing:.12em;padding:12px 16px}.inscription .sep{display:none}.cta-row .btn{flex:1 1 100%}}
 
-/* faith strip */
-.faiths{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.faith-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.faith{display:flex;align-items:center;gap:12px}
-.faith .dot{width:10px;height:10px;border-radius:50%;flex:none}
-.faith b{display:block;font-weight:600;color:var(--ink);font-size:15px}
-.faith span{font-family:var(--mono);color:var(--muted);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
-@media (max-width:760px){.faith-row{grid-template-columns:repeat(2,1fr)}}
+/* ---------- Scripture shelf: four spines ---------- */
+.shelf{padding:30px 0}
+.spines{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.spine{display:flex;align-items:center;gap:14px}
+.spine i{width:12px;height:38px;border-radius:2px;flex:none;box-shadow:inset 0 5px 0 -3px var(--gold),inset 0 -5px 0 -3px var(--gold)}
+.spine b{display:block;font-family:var(--engrave);font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--cream)}
+.spine span{font-size:12.5px;color:var(--muted)}
+@media (max-width:760px){.spines{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.spines{grid-template-columns:1fr;gap:14px}}
 
-/* pillars */
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
-.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
-.pillar:hover{transform:translateY(-4px);border-color:var(--lilac)}
-.halo{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:radial-gradient(circle at 50% 45%,var(--accent-tint),transparent 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lilac) 60%,transparent),0 0 34px -10px var(--lilac);margin-bottom:12px;transition:box-shadow .3s}
-.halo svg{width:24px;height:24px}
-.pillar:hover .halo{box-shadow:inset 0 0 0 1px var(--lilac),0 0 44px -6px var(--lilac)}
-.pillar .tag{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.pillar h3{font-size:22px}
-.pillar p{font-size:15px;flex:1}
-.pillar .go{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:14px;border-top:1px solid var(--line);margin-top:8px}
-@media (max-width:860px){.pillars{grid-template-columns:1fr}}
 
-/* sacred texts */
-.alt{}
-.texts-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
-.tab{padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);background:var(--surface);transition:.2s}
-.tab{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.2;border-radius:14px}
-.tab .tab-faith{font-size:9px;letter-spacing:.14em;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
-.tab[aria-selected="true"]{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
-.reader{--tone:color-mix(in srgb,var(--c) 72%,var(--ink));background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.reader-top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.reader-top b{color:var(--tone);font-weight:500;display:flex;align-items:center;gap:8px}
-.reader-top b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
-.reader-body{padding:32px 28px 28px}
-.original{font-size:28px;line-height:1.7;margin-bottom:16px;color:var(--ink)}
+/* ---------- Sacred texts: the reading niche ---------- */
+.texts-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.tab{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:3px;color:var(--ink-soft);text-align:left;line-height:1.2;box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .2s ease,color .2s ease,background-color .2s ease}
+.tab i{width:8px;height:28px;border-radius:2px;background:var(--c);flex:none}
+.tab small{display:block;font-family:var(--engrave);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.tab span{font-family:var(--engrave);font-weight:700;font-size:13px;letter-spacing:.06em}
+.tab:hover{box-shadow:inset 0 0 0 1px var(--rule)}
+.tab[aria-selected="true"]{color:var(--cream);background:#D4A84B12;box-shadow:inset 0 0 0 1px var(--gold)}
+.reader{border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame);overflow:hidden}
+.reader-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 26px;border-bottom:1px solid var(--rule-soft)}
+.reader-top b{display:flex;align-items:center;gap:10px;font-family:var(--engrave);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+.reader-top b i{width:9px;height:9px;transform:rotate(45deg);background:var(--c)}
+.reader-top span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.reader-body{padding:34px 30px 30px}
+.original{font-size:29px;line-height:1.7;margin-bottom:18px;color:var(--cream)}
 .original[lang="ar"]{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right}
-.original[lang="he"]{font-family:"Noto Serif Hebrew",serif;direction:rtl;text-align:right}
 .original[lang="sa"]{font-family:"Noto Serif Devanagari",serif}
 .original[lang="grc"],.original[lang="pi"]{font-family:"Noto Serif",serif;font-size:23px}
-.translation{font-family:var(--quote);font-style:normal;font-weight:400;font-size:21px;line-height:1.55;color:var(--ink);margin-bottom:24px}
-.context{border-left:2px solid var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);padding:16px 18px;border-radius:0 14px 14px 0;font-size:14.5px}
-.context .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tone);margin-bottom:6px}
-.sample-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:14px}
+.translation{font-family:var(--quote);font-size:21px;line-height:1.55;color:var(--cream);margin-bottom:26px}
+.context{padding-top:18px;border-top:1px solid color-mix(in srgb,var(--c) 55%,transparent);font-size:15px}
+.context b{display:flex;align-items:center;gap:8px;font-family:var(--engrave);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.sample-note{font-size:13px;color:var(--muted);margin-top:14px}
 @media (max-width:900px){.texts-grid{grid-template-columns:1fr}}
 
-/* luminaries */
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:32px 0 36px}
-.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);background:var(--surface)}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.lum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.lum{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.lum:hover{transform:translateY(-4px);border-color:var(--lilac)}
-.lum .pic{aspect-ratio:1/1;background:var(--bg-deep);position:relative}
+/* ---------- The Luminaries: arched velvet niches ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:34px 0 40px}
+.chip{min-height:40px;padding:8px 16px;border-radius:3px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .2s ease,color .2s ease}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--rule);color:var(--cream)}
+.chip[aria-pressed="true"]{background:#D4A84B14;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold)}
+.lum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.lum{position:relative;display:flex;flex-direction:column;padding:10px 10px 0;border-radius:140px 140px 4px 4px;background:#0B0A0DE8;box-shadow:var(--frame);transition:box-shadow .3s ease}
+.lum .pic{position:relative;aspect-ratio:4/5;border-radius:130px 130px 2px 2px;overflow:hidden;background:var(--well)}
 .lum .pic img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#FFFDF7E6;color:#16120A}
-.badge.free::before{content:"● ";color:var(--spark)}
-.badge.prem{background:var(--primary);color:var(--on-accent)}
-.lum .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:3px;flex:1}
-.lum h3{font-size:17px;letter-spacing:-.02em}
-.lum .t{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.lum q{font-family:var(--quote);font-style:normal;font-weight:400;font-size:15px;color:var(--ink);margin-top:10px;line-height:1.6;flex:1}
-.lum .talk{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.lum-more{margin-top:32px;text-align:center}
+.badge{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;font-family:var(--engrave);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:2px;white-space:nowrap}
+.badge.free{background:#050508D9;color:var(--cream);box-shadow:inset 0 0 0 1px var(--rule)}
+.badge.free::before{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold)}
+.badge.prem{background:#050508E6;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.lum .info{padding:18px 10px 20px;display:flex;flex-direction:column;gap:4px;flex:1;text-align:center}
+.lum h3{font-size:18px;letter-spacing:-.02em}
+.lum .t{font-family:var(--engrave);font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);line-height:1.4}
+.lum q{font-family:var(--quote);font-size:15px;line-height:1.6;color:var(--cream);margin:12px 0 0;flex:1;quotes:"“" "”"}
+.lum .talk{margin-top:16px;display:inline-flex;justify-content:center;align-items:center;gap:8px;font-family:var(--engrave);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lum.lit{box-shadow:0 0 0 1px var(--gold),inset 0 0 0 5px var(--well),inset 0 0 0 6px var(--gold)}
+.lum .now{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:none;font-family:var(--engrave);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);background:var(--velvet);box-shadow:0 0 0 1px var(--gold);padding:3px 10px;border-radius:2px;white-space:nowrap;z-index:2}
+.lum.lit .now{display:block}
+.lum-more{margin-top:40px;text-align:center}
 @media (max-width:980px){.lum-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:700px){.lum-grid{grid-template-columns:repeat(2,1fr);gap:12px}.lum q{font-size:14px;line-height:1.55}}
+@media (max-width:700px) and (min-width:561px){.lum-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media (max-width:560px){.lum-grid{grid-template-columns:1fr;gap:16px}.lum{flex-direction:row;align-items:stretch;gap:14px;padding:10px;border-radius:4px}.lum .pic{flex:none;width:112px;aspect-ratio:auto;align-self:flex-start;height:146px;border-radius:56px 56px 2px 2px}.lum .badge{bottom:6px;font-size:9.5px;padding:3px 7px}.lum .info{padding:4px 2px 4px;text-align:left}.lum q{font-size:14.5px;margin-top:8px}.lum .talk{justify-content:flex-start;margin-top:12px;white-space:nowrap;font-size:10.5px;letter-spacing:.08em}.lum .now{left:66px}}
 
-/* how */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;counter-reset:s}
-.step{padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
-.step::before{counter-increment:s;content:counter(s,upper-roman);display:block;font-family:var(--serif);font-style:italic;font-size:46px;line-height:1;color:var(--accent);text-shadow:0 0 24px color-mix(in srgb,var(--lilac) 70%,transparent);margin-bottom:18px}
-.step h3{font-size:20px;margin-bottom:8px}
-.step p{font-size:15px}
-@media (max-width:860px){.steps{grid-template-columns:1fr}}
+/* ---------- How it works: one gold rail with three stations ---------- */
+.rail{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rail::before{content:"";position:absolute;top:31px;left:16%;right:16%;height:1px;background:var(--gold)}
+.station{position:relative;text-align:center;padding:0 10px}
+.station .knob{position:relative;z-index:1;width:62px;height:62px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:var(--velvet);font-family:var(--engrave);font-weight:700;font-size:20px;color:var(--gold);box-shadow:0 0 0 1px var(--gold),inset 0 0 0 5px var(--velvet),inset 0 0 0 6px var(--rule)}
+.station h3{font-size:20px;margin-bottom:8px}
+.station p{font-size:15.5px;max-width:30ch;margin:0 auto}
+@media (max-width:760px){.rail{grid-template-columns:1fr;gap:34px}.rail::before{top:0;bottom:0;left:30px;right:auto;width:1px;height:auto}.station{display:grid;grid-template-columns:62px 1fr;column-gap:20px;text-align:left;padding:0}.station .knob{margin:0;grid-row:span 2}.station p{margin:0}}
 
-/* conversation */
-.convo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-.chat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
-.chat-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.chat-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--lilac)}
-.chat-head b{display:block;color:var(--ink);font-size:15px}
-.chat-head span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.msg{max-width:86%;padding:13px 16px;border-radius:18px;font-size:15px;line-height:1.5}
-.msg.you{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}
-.msg.them{align-self:flex-start;background:var(--bg-deep);border:1px solid var(--line);border-bottom-left-radius:4px;font-family:var(--quote);font-style:normal;font-weight:400;font-size:16px;line-height:1.6;color:var(--ink)}
-.voice{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.voice i{display:inline-flex;gap:2px;align-items:center;height:16px}
-.voice i span{width:3px;background:var(--accent);border-radius:2px;animation:wave 1.2s ease-in-out infinite}
-.voice i span:nth-child(odd){animation-delay:-.6s}
-@keyframes wave{0%,100%{height:4px}50%{height:16px}}
+/* ---------- A sample conversation ---------- */
+.convo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+.chat{padding:24px;border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame);display:flex;flex-direction:column;gap:14px}
+.chat-head{display:flex;align-items:center;gap:14px;padding:4px 4px 16px;border-bottom:1px solid var(--rule-soft)}
+.chat-head img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.chat-head b{display:block;font-family:var(--engrave);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
+.chat-head span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+.msg{max-width:86%;padding:13px 16px;border-radius:4px;font-size:15px;line-height:1.55}
+.msg.you{align-self:flex-end;background:#D4A84B1F;color:var(--cream)}
+.msg.them{align-self:flex-start;background:var(--well-2);font-family:var(--quote);font-size:16px;line-height:1.6;color:var(--cream)}
+.voice{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.voice svg{width:42px;height:16px;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round}
 @media (max-width:900px){.convo-grid{grid-template-columns:1fr}}
 
-/* memorial — same galaxy background as the rest of the page */
-.memorial{color:var(--ink-soft)}
-.memorial h2 em{color:var(--accent)}
-.mem-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.mem-list{list-style:none;display:grid;gap:12px;margin:28px 0 32px}
-.mem-list li{display:flex;gap:12px;font-size:15px}
-.mem-list li::before{content:"✦";color:var(--lilac);flex:none}
-
-.consent{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.consent h3{font-size:18px;margin-bottom:12px;color:var(--ink)}
-.consent p{font-size:14.5px;margin-bottom:10px;color:var(--ink-soft)}
+/* ---------- Memorials ---------- */
+.mem-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.mem-list{list-style:none;display:grid;gap:12px;margin:28px 0 34px}
+.mem-list li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.mem-list li .i{color:var(--gold);font-size:13px;transform:translateY(1px)}
+.care{padding:30px;border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame)}
+.care .seal{width:52px;height:52px;margin-bottom:18px;border-radius:50%;display:grid;place-items:center;color:var(--gold);box-shadow:0 0 0 1px var(--gold),inset 0 0 0 4px var(--velvet),inset 0 0 0 5px var(--rule)}
+.care .seal .i{font-size:24px}
+.care h3{font-size:20px;margin-bottom:12px}
+.care p{font-size:15px;margin-bottom:10px}
 @media (max-width:900px){.mem-grid{grid-template-columns:1fr}}
 
-/* trust */
-.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
-.trust{padding:24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
-.trust .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent);margin-bottom:16px;font-size:16px}
-.trust h3{font-size:17px;margin-bottom:8px}
-.trust p{font-size:14.5px}
-@media (max-width:980px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.trust-grid{grid-template-columns:1fr}}
+/* ---------- Our promise: one engraved plaque ---------- */
+.charter{list-style:none;margin:44px auto 0;max-width:860px;padding:14px 44px;border-radius:4px;background:#0B0A0DE6;box-shadow:var(--frame)}
+.vow{display:grid;grid-template-columns:minmax(200px,.8fr) 1.4fr;gap:6px 32px;align-items:baseline;padding:22px 0}
+.vow + .vow{border-top:1px solid var(--rule-soft)}
+.vow h3{font-family:var(--engrave);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);line-height:1.4}
+.vow p{font-size:15.5px}
+@media (max-width:700px){.charter{padding:6px 24px}.vow{grid-template-columns:1fr}}
 
-/* pricing */
-.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin:28px 0 40px;background:var(--surface)}
-.toggle button{padding:8px 16px;border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
-.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:left}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;position:relative}
-.plan.pop{border:1.5px solid var(--accent);box-shadow:var(--shadow)}
-.plan .flag{position:absolute;top:-11px;left:24px;background:var(--accent);color:var(--on-accent);font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;padding:4px 10px;border-radius:999px}
-.plan h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.price{font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.04em;margin:12px 0 2px}
+/* ---------- Pricing: four niches in one cabinet ---------- */
+.switch{display:inline-flex;padding:4px;margin:30px 0 42px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--rule)}
+.switch button{min-height:38px;padding:8px 18px;border-radius:2px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.switch button[aria-pressed="true"]{background:#D4A84B14;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold)}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame)}
+.plan.pop{box-shadow:0 0 0 1px var(--gold),inset 0 0 0 5px var(--well),inset 0 0 0 6px var(--gold)}
+.plan .ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-family:var(--engrave);font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);background:var(--velvet);box-shadow:0 0 0 1px var(--gold);padding:4px 12px;border-radius:2px;white-space:nowrap}
+.plan h3{font-family:var(--engrave);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.price{font-size:42px;font-weight:600;color:var(--cream);letter-spacing:-.04em;margin:14px 0 2px;font-variant-numeric:tabular-nums}
 .price small{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
-.billed{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-height:18px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.plan ul{list-style:none;display:grid;gap:9px;font-size:14px;margin-bottom:24px;flex:1}
-.plan li{display:flex;gap:8px}
-.plan li::before{content:"→";color:var(--accent);font-family:var(--mono)}
+.billed{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);min-height:18px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--rule-soft);font-variant-numeric:tabular-nums}
+.plan ul{list-style:none;display:grid;gap:10px;font-size:14.5px;margin-bottom:26px;flex:1}
+.plan li{display:flex;gap:10px;align-items:baseline}
+.plan li .i{color:var(--gold);font-size:13px;transform:translateY(2px)}
 .plan .btn{width:100%}
-.founding{margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 26px;border-radius:var(--radius);border:1px dashed var(--lilac);background:var(--accent-tint);text-align:left}
-.founding b{color:var(--ink);font-size:17px}
-.founding p{font-size:14.5px}
-@media (max-width:1020px){.plans{grid-template-columns:repeat(2,1fr)}}
+.founding{margin-top:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 28px;border-radius:4px;text-align:left;background:#0B0A0DE6;box-shadow:var(--frame)}
+.founding b{display:block;font-family:var(--engrave);font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--cream)}
+.founding p{font-size:15px}
+@media (max-width:1020px){.plans{grid-template-columns:repeat(2,1fr);row-gap:28px}}
 @media (max-width:560px){.plans{grid-template-columns:1fr}}
 
-/* faq */
-.faq{max-width:780px;margin:40px auto 0}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:600;font-size:17px;color:var(--ink);display:flex;justify-content:space-between;gap:16px}
+/* ---------- FAQ ---------- */
+.faq{max-width:800px;margin:40px auto 0}
+.faq details{border-bottom:1px solid var(--rule-soft)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 4px;font-weight:600;font-size:18px;color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-size:20px;line-height:1;transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{font-size:15.5px;padding:0 0 22px}
+.faq summary .plus{position:relative;width:26px;height:26px;flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--rule)}
+.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--gold);transform:translate(-50%,-50%);transition:transform .25s ease}
+.faq summary .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary .plus::after{transform:translate(-50%,-50%) rotate(0deg)}
+.faq summary:hover{color:var(--gold-hi)}
+.faq details p{font-size:16px;padding:0 4px 24px;max-width:66ch}
 
-/* final cta */
-.final{padding:120px 0}
-.final h2{font-size:clamp(34px,5vw,58px)}
-.final .hero-ctas{justify-content:center;margin-top:32px}
+/* ---------- Final call ---------- */
+.final{padding:110px 0 120px}
+.final h2{font-size:clamp(34px,5vw,60px)}
+.final .cta-row{justify-content:center;margin-top:34px}
 
-/* footer */
-footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow:hidden}
-.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
-.byline{display:flex;flex-direction:column;gap:10px;max-width:360px}
-.byline .made{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
-.lofi-logo{height:16px;width:auto}
-.lofi-logo{filter:brightness(0) invert(1)}
-.foot nav{display:flex;flex-wrap:wrap;gap:22px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.foot nav a:hover{color:var(--accent)}
-.legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-/* footer wordmark: "Epic" solid + "Luminaries" as rising light, fading into the page edge */
-.wordmark{position:relative;isolation:isolate;text-align:center;margin-top:44px;line-height:.92;white-space:nowrap;font-size:clamp(38px,12.4vw,158px);user-select:none;padding-bottom:.06em;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%)}
-.wordmark::before{content:"";position:absolute;left:50%;bottom:-30%;width:72%;height:120%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,#D4A84B55,transparent 66%);filter:blur(12px);z-index:-1}
-.wordmark .w1{font-family:var(--font);font-weight:600;letter-spacing:-.05em;color:var(--ink)}
-.wordmark .w2{font-family:var(--serif);font-style:italic;letter-spacing:-.01em;padding-right:.08em;background:linear-gradient(100deg,#8A6A22 8%,#C99A3C 50%,#E2BE6A 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wordmark .w2{background-image:linear-gradient(100deg,#B8862B 8%,#D4A84B 50%,#FFF0C2 92%)}
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;overflow:hidden}
+.foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+.byline{display:flex;flex-direction:column;gap:12px;max-width:380px}
+.byline .made{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.lofi-logo{height:16px;width:auto;filter:brightness(0) invert(1)}
+.foot nav{display:flex;flex-wrap:wrap;gap:24px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.legal{margin-top:38px;padding-top:18px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--muted)}
+.wordmark{position:relative;text-align:center;margin-top:44px;line-height:.92;white-space:nowrap;font-size:clamp(38px,11vw,6rem);user-select:none;padding-bottom:.06em;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%)}
+.wordmark .w1{font-family:var(--font);font-weight:600;letter-spacing:-.04em;color:var(--cream)}
+.wordmark .w2{font-family:var(--serif);font-style:italic;letter-spacing:-.01em;padding-right:.08em;color:var(--gold)}
 
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.orb,.voice i span{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}body,header{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .galaxy::before,.galaxy .tw1,.galaxy .tw2,.galaxy .shoot,.orb.glint .sheen{animation:none}
+  .galaxy .shoot{display:none}
+  .btn .i,.plaque{transition:none}
+}
 </style>
 </head>
 <body>
+<!-- drawn icon set: one stroke weight, engraved line -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+</svg>
 <div class="galaxy" aria-hidden="true"><canvas class="st0"></canvas><canvas class="tw1"></canvas><canvas class="tw2"></canvas><span class="shoot"></span><span class="shoot s2"></span></div>
 
-<!-- 1 · NAV -->
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">EPIC LUMINARIES</a>
+    <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">Epic Luminaries</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#texts">Sacred Texts</a><a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
       <a class="signin" data-app="signin" href="#">Sign in</a>
-      <a class="btn btn-primary" data-app="start" href="#">Start free →</a>
+      <a class="btn btn-plate btn-small" data-app="start" href="#">Start free</a>
     </div>
   </div>
 </header>
 
 <main id="top">
 
-<!-- 2 · HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="mark"><i>I</i>Multi-faith · AI-powered</p>
-        <h1>Wisdom from every faith, <em>in conversation.</em></h1>
-        <p class="lead">Read the Bhagavad Gita, Quran, Bible and Dhammapada with AI context beside every verse. Then talk with 45 of history's greatest minds, by voice or text.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" data-app="start" href="#">Start free →</a>
-          <a class="btn btn-ghost" href="#luminaries">Meet the Luminaries</a>
-        </div>
-        <p class="micro">No credit card · 5 free conversations a month</p>
-        <div class="stats">
-          <div class="stat"><b>45</b><span>Luminaries</span></div>
-          <div class="stat"><b>4</b><span>Sacred texts</span></div>
-          <div class="stat"><b>7</b><span>Languages</span></div>
-        </div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title">Wisdom from every faith, <em>in conversation.</em></h1>
+      <p class="lead">Read the Bhagavad Gita, Quran, Bible and Dhammapada with AI context beside every verse. Then talk with 45 of history's greatest minds, by voice or text.</p>
+      <div class="cta-row">
+        <a class="btn btn-plate" data-app="start" href="#">Start free <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="#luminaries">Meet the Luminaries</a>
       </div>
-      <div class="constellation" id="constellation"></div>
+      <p class="micro">No credit card. 5 free conversations every month.</p>
+      <p class="inscription"><span><b class="num">45</b> Luminaries</span><i class="sep" aria-hidden="true"></i><span><b class="num">4</b> Scriptures</span><i class="sep" aria-hidden="true"></i><span><b class="num">7</b> Languages</span></p>
     </div>
+    <div class="wheel" id="wheel" role="group" aria-label="The Luminaries. Choose one to bring them forward."></div>
   </div>
 </section>
 
-<!-- 3 · FAITH STRIP -->
-<div class="faiths" aria-label="Sacred texts included">
-  <div class="wrap faith-row" id="faith-row"></div>
+<div class="drawer" aria-hidden="true"></div>
+<div class="shelf" aria-label="The four scriptures">
+  <div class="wrap spines" id="spines"></div>
 </div>
+<div class="drawer" aria-hidden="true"></div>
 
-<!-- 4 · THREE FEATURES -->
-<section>
-  <div class="wrap">
-    <div class="reveal">
-      <p class="mark"><i>II</i>One app, three ways in</p>
-      <h2>Read. Converse. <em>Remember.</em></h2>
-      <p class="lead">Start wherever you are: with a verse, a question, or someone you miss.</p>
+
+<section id="texts" aria-labelledby="texts-title">
+  <div class="wrap texts-grid">
+    <div>
+      <h2 id="texts-title">Every verse, with the <em>context</em> to understand it.</h2>
+      <p class="lead">The original words, a clear translation, and an AI guide that explains who is speaking, when, and why it still matters. Read in 7 languages.</p>
+      <div class="tabs" role="tablist" aria-label="Scriptures" id="tabs"></div>
+      <div style="margin-top:34px"><a class="btn btn-line" data-app="start" href="#">Read a chapter free <svg class="i"><use href="#i-arrow"/></svg></a></div>
     </div>
-    <div class="pillars">
-      <a class="pillar reveal" href="#texts">
-        <span class="halo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5.2 7.7 4.6 4 4.8v13c3.7-.2 6.3.4 8 1.7 1.7-1.3 4.3-1.9 8-1.7v-13c-3.7-.2-6.3.4-8 1.7z"/><path d="M12 6.5v13"/></svg></span><span class="tag">Study</span>
-        <h3>Read the sacred texts</h3>
-        <p>Four scriptures from Hinduism, Islam, Christianity and Buddhism, verse by verse, with translations and AI context that explains the history and meaning.</p>
-        <span class="go">Explore the texts →</span>
-      </a>
-      <a class="pillar reveal" href="#luminaries">
-        <span class="halo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4.5 19.5l1.2-4.1A7.5 7.5 0 1 1 20 11.5z"/><path d="M12.5 8.2v3.6M10.7 10h3.6"/></svg></span><span class="tag">Converse</span>
-        <h3>Talk to the Luminaries</h3>
-        <p>Ask Buddha about stillness, Einstein about wonder, Marcus Aurelius about hard days. 45 voices across 2,500 years.</p>
-        <span class="go">Meet them →</span>
-      </a>
-      <a class="pillar reveal" href="#memorials">
-        <span class="halo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 21h7M10 21v-8.5h4V21"/><path d="M12 10c-1.6-1-1.8-2.8 0-5.5 1.8 2.7 1.6 4.5 0 5.5z"/></svg></span><span class="tag">Remember</span>
-        <h3>Remember a loved one</h3>
-        <p>A private memorial that keeps the warmth and words of someone you've lost close by.</p>
-        <span class="go">How memorials work →</span>
-      </a>
+    <div>
+      <div class="reader" id="reader" role="tabpanel"></div>
+      <p class="sample-note">A sample of the reading view. The context text here is illustrative.</p>
     </div>
   </div>
 </section>
 
-<!-- 5 · SACRED TEXTS -->
-<section id="texts" class="alt">
-  <div class="wrap">
-    <div class="texts-grid">
-      <div class="reveal">
-        <p class="mark"><i>III</i>Sacred texts</p>
-        <h2>Every verse, with the <em>context</em> to understand it.</h2>
-        <p class="lead">The original words, a clear translation, and an AI guide that explains who is speaking, when, and why it still matters. Read in 7 languages.</p>
-        <div class="tabs" role="tablist" id="tabs"></div>
-        <div style="margin-top:32px"><a class="btn btn-primary" data-app="start" href="#">Read a chapter free →</a></div>
-      </div>
-      <div class="reveal">
-        <div class="reader" id="reader" role="tabpanel"></div>
-        <p class="sample-note">Sample of the reading view. Context text shown here is illustrative.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="drawer" aria-hidden="true"></div>
 
-<!-- 6 · LUMINARIES -->
-<section id="luminaries">
+<section id="luminaries" aria-labelledby="lum-title">
   <div class="wrap">
-    <div class="center reveal">
-      <p class="mark"><i>IV</i>Conversations across centuries</p>
-      <h2>Ask Rumi about love. Ask Einstein <em>about meaning.</em></h2>
+    <div class="center">
+      <h2 id="lum-title">Ask Rumi about love. Ask Einstein <em>about meaning.</em></h2>
       <p class="lead">Saints, scientists, poets and leaders, each with their own story, voice and way of seeing the world.</p>
     </div>
-    <div class="chips" role="group" aria-label="Filter Luminaries" id="chips"></div>
+    <div class="chips" role="group" aria-label="Filter the Luminaries" id="chips"></div>
     <div class="lum-grid" id="lum-grid"></div>
-    <div class="lum-more"><button class="btn btn-ghost" id="show-all">See all 45 Luminaries</button></div>
+    <div class="lum-more"><button class="btn btn-line" id="show-all">See all 45 Luminaries</button></div>
   </div>
 </section>
 
-<!-- 7 · HOW IT WORKS -->
-<section class="alt">
+<div class="drawer" aria-hidden="true"></div>
+
+<section aria-labelledby="how-title">
   <div class="wrap">
-    <div class="reveal">
-      <p class="mark"><i>V</i>How it works</p>
-      <h2>From first question to <em>daily practice.</em></h2>
+    <h2 id="how-title" class="center">From first question to <em>daily practice.</em></h2>
+    <ol class="rail" style="list-style:none">
+      <li class="station"><span class="knob" aria-hidden="true">I</span><h3>Choose where to begin</h3><p>Open a scripture, or pick a Luminary whose life speaks to what you're going through.</p></li>
+      <li class="station"><span class="knob" aria-hidden="true">II</span><h3>Ask anything</h3><p>Type or speak. Ask about a verse, a decision, grief, purpose. Answers come in their voice and spirit.</p></li>
+      <li class="station"><span class="knob" aria-hidden="true">III</span><h3>Go deeper over time</h3><p>Your reading progress and conversations stay with you, so every visit picks up where you left off.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="drawer" aria-hidden="true"></div>
+
+<section aria-labelledby="convo-title">
+  <div class="wrap convo-grid">
+    <div>
+      <h2 id="convo-title">Answers that come <em>in their own voice.</em></h2>
+      <p class="lead">Each Luminary answers from their own life, writings and era: gently, personally, and in their own voice on Scholar and Sage plans.</p>
     </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Choose where to begin</h3><p>Open a scripture, or pick a Luminary whose life speaks to what you're going through.</p></div>
-      <div class="step reveal"><h3>Ask anything</h3><p>Type or speak. Ask about a verse, a decision, grief, purpose. Answers come in their voice and spirit.</p></div>
-      <div class="step reveal"><h3>Go deeper over time</h3><p>Your reading progress and conversations stay with you, so every visit picks up where you left off.</p></div>
+    <div class="chat" aria-label="Sample conversation">
+      <div class="chat-head" id="chat-head"></div>
+      <div class="msg you">I keep worrying about things I can't control. How do you deal with that?</div>
+      <div class="msg them">“Ask first: is this within my power? If it is, act, and act well. If it is not, let it pass like weather. You have power over your mind, not outside events.”</div>
+      <div class="msg you">That's hard to do on a bad day.</div>
+      <div class="msg them">“It was hard for me too, on the frontier, in the cold. That is why I wrote it down each morning. Begin with one thing today that is yours to do.”</div>
+      <div class="voice"><svg viewBox="0 0 42 16" aria-hidden="true"><path d="M2 8h0M7 5v6M12 2v12M17 6v4M22 3v10M27 6v4M32 4v8M37 7v2"/></svg> A sample conversation. Voice is on Scholar and Sage.</div>
     </div>
   </div>
 </section>
 
-<!-- 9 · WHAT A CONVERSATION FEELS LIKE (replaces unverified testimonials) -->
-<section>
+<div class="drawer" aria-hidden="true"></div>
+
+<section id="memorials" aria-labelledby="mem-title">
+  <div class="wrap mem-grid">
+    <div>
+      <h2 id="mem-title">Their warmth. Their words. <em>One more conversation.</em></h2>
+      <p class="lead">Share a photo, a few memories and voice recordings of someone you've lost. Epic Luminaries creates a gentle, private tribute that listens and answers the way they might have.</p>
+      <ul class="mem-list">
+        <li><svg class="i"><use href="#i-star"/></svg>A Memorial Corner is included on the free plan</li>
+        <li><svg class="i"><use href="#i-star"/></svg>Memorial souls you can talk with on Scholar and Sage</li>
+        <li><svg class="i"><use href="#i-star"/></svg>Voice memorials on Sage, from recordings you provide</li>
+      </ul>
+      <a class="btn btn-line" href="#pricing">Create a memorial <svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+    <aside class="care">
+      <span class="seal"><svg class="i"><use href="#i-heart"/></svg></span>
+      <h3>Made with care</h3>
+      <p>A memorial is a way to remember, not a replacement for the person or for grief support.</p>
+      <p>Your memorials and conversations are private and encrypted. Only you can see them, and you can delete them at any time.</p>
+      <p>Please create memorials only for people you have the right to remember this way, such as close family.</p>
+    </aside>
+  </div>
+</section>
+
+<div class="drawer" aria-hidden="true"></div>
+
+<section aria-labelledby="vow-title">
   <div class="wrap">
-    <div class="convo-grid">
-      <div class="reveal">
-        <p class="mark"><i>VI</i>What it feels like</p>
-        <h2>Not a search engine. <em>A conversation.</em></h2>
-        <p class="lead">Each Luminary answers from their own life, writings and era: gently, personally, and in their own voice on Scholar and Sage plans.</p>
-      </div>
-      <div class="chat reveal" aria-label="Sample conversation">
-        <div class="chat-head" id="chat-head"></div>
-        <div class="msg you">I keep worrying about things I can't control. How do you deal with that?</div>
-        <div class="msg them">“Ask first: is this within my power? If it is, act, and act well. If it is not, let it pass like weather. You have power over your mind, not outside events.”</div>
-        <div class="msg you">That's hard to do on a bad day.</div>
-        <div class="msg them">“It was hard for me too, on the frontier, in the cold. That is why I wrote it down each morning. Begin with one thing today that is yours to do.”</div>
-        <div class="voice"><i aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></i> Sample conversation · voice on Scholar</div>
-      </div>
-    </div>
+    <h2 id="vow-title" class="center">Built with reverence for <em>every tradition.</em></h2>
+    <ul class="charter">
+      <li class="vow"><h3>Every faith, equally</h3><p>The Bhagavad Gita, Quran, Bible and Dhammapada are presented side by side, with the same care and respect.</p></li>
+      <li class="vow"><h3>A guide, not an authority</h3><p>AI context helps you understand. It doesn't issue religious rulings; for those, turn to your community and teachers.</p></li>
+      <li class="vow"><h3>Private by default</h3><p>Your conversations and memorials are encrypted and never shared.</p></li>
+      <li class="vow"><h3>Cancel anytime</h3><p>No contracts. Cancel from your profile in a few taps.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- 8 · MEMORIALS -->
-<section class="memorial" id="memorials">
-  <div class="wrap">
-    <div class="mem-grid">
-      <div class="reveal">
-        <p class="mark"><i>VII</i>Memorials</p>
-        <h2>Their warmth. Their words. <em>One more conversation.</em></h2>
-        <p class="lead">Share a photo, a few memories and voice recordings of someone you've lost. Epic Luminaries creates a gentle, private tribute that listens and answers the way they might have.</p>
-        <ul class="mem-list">
-          <li>A Memorial Corner is included on the free plan</li>
-          <li>Memorial souls you can talk with on Scholar and Sage</li>
-          <li>Voice memorials on Sage, from recordings you provide</li>
-        </ul>
-        <a class="btn btn-primary" href="#pricing">Create a memorial →</a>
-      </div>
-      <aside class="consent reveal">
-        <h3>Made with care</h3>
-        <p>A memorial is a way to remember, not a replacement for the person or for grief support.</p>
-        <p>Your memorials and conversations are private and encrypted. Only you can see them, and you can delete them at any time.</p>
-        <p>Please create memorials only for people you have the right to remember this way, such as close family.</p>
-      </aside>
-    </div>
-  </div>
-</section>
+<div class="drawer" aria-hidden="true"></div>
 
-<!-- 10 · REVERENCE & PRIVACY -->
-<section>
-  <div class="wrap">
-    <div class="reveal">
-      <p class="mark"><i>VIII</i>Our promise</p>
-      <h2>Built with reverence for <em>every tradition.</em></h2>
-    </div>
-    <div class="trust-grid">
-      <div class="trust reveal"><div class="ico">✦</div><h3>Every faith, equally</h3><p>The Bhagavad Gita, Quran, Bible and Dhammapada are presented side by side, with the same care and respect.</p></div>
-      <div class="trust reveal"><div class="ico">◎</div><h3>A guide, not an authority</h3><p>AI context helps you understand. It doesn't issue religious rulings; for those, turn to your community and teachers.</p></div>
-      <div class="trust reveal"><div class="ico">◈</div><h3>Private by default</h3><p>Your conversations and memorials are encrypted and never shared.</p></div>
-      <div class="trust reveal"><div class="ico">↺</div><h3>Cancel anytime</h3><p>No contracts. Cancel from your profile in a few taps.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 · PRICING -->
-<section id="pricing" class="alt">
+<section id="pricing" aria-labelledby="price-title">
   <div class="wrap center">
-    <p class="mark"><i>IX</i>Transparent pricing</p>
-    <h2>Free to begin. <em>Less than a coffee</em> to go further.</h2>
-    <div class="toggle" role="group" aria-label="Billing period">
+    <h2 id="price-title">Free to begin, and <em>less than a coffee</em> a month to go further.</h2>
+    <div class="switch" role="group" aria-label="Billing period">
       <button aria-pressed="true" data-period="m">Monthly</button>
-      <button aria-pressed="false" data-period="y">Yearly (–20%)</button>
+      <button aria-pressed="false" data-period="y">Yearly, save 20%</button>
     </div>
     <div class="plans" id="plans"></div>
     <div class="founding">
-      <div><b>Founding Seeker · $99 lifetime</b><p>Everything in Scholar, forever. Only 1,000 founding spots.</p></div>
-      <a class="btn btn-tag" data-app="pricing" href="#">Limited-time offer</a>
+      <div><b>Founding Seeker · $99 lifetime</b><p>Everything in Scholar, forever. Only 1,000 founding places.</p></div>
+      <a class="btn btn-line btn-small" data-app="pricing" href="#">Claim a founding place <svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- 12 · FAQ -->
-<section>
+<div class="drawer" aria-hidden="true"></div>
+
+<section aria-labelledby="faq-title">
   <div class="wrap">
-    <div class="center reveal">
-      <p class="mark"><i>X</i>Questions</p>
-      <h2>Before you <em>begin</em></h2>
-    </div>
+    <h2 id="faq-title" class="center">Before you <em>begin</em></h2>
     <div class="faq">
-      <details><summary>Are the Luminaries real people speaking?</summary><p>No. Each Luminary is an AI character built from that person's life, writings and era. They are a way to explore ideas, not the real person.</p></details>
-      <details><summary>How accurate are the translations and AI context?</summary><p>Translations come from established sources. AI context is written to explain history and meaning, but it can make mistakes, so treat it as a study companion rather than an authority.</p></details>
-      <details><summary>Is it respectful to my faith?</summary><p>Every text is presented with reverence and given the same care. If something feels wrong, you can report it from the reader and we'll review it.</p></details>
-      <details><summary>How do memorials work, and who can see them?</summary><p>You add a photo, memories and optional voice recordings. The memorial is private to your account, encrypted, and can be deleted at any time.</p></details>
-      <details><summary>What's included for free?</summary><p>The Explorer plan is free forever: 5 AI conversations a month, 2 sacred texts and a Memorial Corner. No credit card needed.</p></details>
-      <details><summary>Can I cancel anytime?</summary><p>Yes, cancel from your profile, no questions asked. Payments are handled securely, with all major cards, Apple Pay and Google Pay.</p></details>
+      <details><summary>Are the Luminaries real people speaking?<span class="plus" aria-hidden="true"></span></summary><p>No. Each Luminary is an AI character built from that person's life, writings and era. They are a way to explore ideas, not the real person.</p></details>
+      <details><summary>How accurate are the translations and AI context?<span class="plus" aria-hidden="true"></span></summary><p>Translations come from established sources. AI context is written to explain history and meaning, but it can make mistakes, so treat it as a study companion rather than an authority.</p></details>
+      <details><summary>Is it respectful to my faith?<span class="plus" aria-hidden="true"></span></summary><p>Every text is presented with reverence and given the same care. If something feels wrong, you can report it from the reader and we'll review it.</p></details>
+      <details><summary>How do memorials work, and who can see them?<span class="plus" aria-hidden="true"></span></summary><p>You add a photo, memories and optional voice recordings. The memorial is private to your account, encrypted, and can be deleted at any time.</p></details>
+      <details><summary>What's included for free?<span class="plus" aria-hidden="true"></span></summary><p>The Explorer plan is free forever: 5 AI conversations a month, 2 sacred texts and a Memorial Corner. No credit card needed.</p></details>
+      <details><summary>Can I cancel anytime?<span class="plus" aria-hidden="true"></span></summary><p>Yes, cancel from your profile, no questions asked. Payments are handled securely, with all major cards, Apple Pay and Google Pay.</p></details>
     </div>
   </div>
 </section>
 
-<!-- 13 · FINAL CTA -->
-<section class="final alt">
-  <div class="wrap center reveal">
-    <p class="mark"><i>XI</i>Let's begin</p>
-    <h2>Begin your first <em>conversation.</em></h2>
-    <p class="lead" style="margin-top:16px">Free forever on Explorer. No credit card needed.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" data-app="start" href="#">Start free →</a>
-      <a class="btn btn-ghost" href="#pricing">Compare plans</a>
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap center">
+    <h2 id="final-title">Begin your first <em>conversation.</em></h2>
+    <p class="lead">Free forever on Explorer. No credit card needed.</p>
+    <div class="cta-row">
+      <a class="btn btn-plate" data-app="start" href="#">Start free <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line" href="#pricing">Compare plans</a>
     </div>
   </div>
 </section>
 </main>
 
-<!-- 14 · FOOTER -->
 <footer>
   <div class="wrap">
     <div class="foot">
       <div class="byline">
-        <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">EPIC LUMINARIES</a>
+        <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">Epic Luminaries</a>
         <p>Wisdom without borders. All sacred texts presented with reverence.</p>
         <a class="made" href="https://lofistack.com/" target="_blank" rel="noopener">A product of <img class="lofi-logo" src="https://lofistack.com/lofistack_dark_nav.png" alt="LofiStack"></a>
       </div>
@@ -557,16 +522,15 @@ footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow
     const w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
     const css = getComputedStyle(document.documentElement);
     const col = [css.getPropertyValue("--star").trim(), css.getPropertyValue("--star-gold").trim(), css.getPropertyValue("--star-deep").trim()];
-    const dark = true;
     const ctxs = layers.map(c => { c.width = w * dpr; c.height = h * dpr; const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); return g; });
-    const n = Math.round(w * h / (dark ? 2600 : 4200));
+    const n = Math.round(w * h / 2600);
     for (let i = 0; i < n; i++) {
       const x = rand() * w, y = rand() * h, r = Math.pow(rand(), 3) * 1.5 + .35, pick = rand();
       const c = pick < .6 ? col[0] : pick < .88 ? col[1] : col[2];
       const g = ctxs[i % 5 === 0 ? 1 : i % 7 === 0 ? 2 : 0];
-      g.globalAlpha = (dark ? .45 : .25) + rand() * (dark ? .55 : .3);
+      g.globalAlpha = .45 + rand() * .55;
       g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-      if (r > 1.45 && dark) {                                    // a few bright stars get a soft glow + glint
+      if (r > 1.45) {                                            // a few bright stars get a soft glow + glint
         const gr = g.createRadialGradient(x, y, 0, x, y, r * 6);
         gr.addColorStop(0, c); gr.addColorStop(1, "transparent");
         g.globalAlpha = .35; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 6, 0, Math.PI * 2); g.fill();
@@ -587,9 +551,12 @@ const APP = {
 };
 document.querySelectorAll("[data-app]").forEach(a => a.href = APP[a.dataset.app] || SITE);
 
+const ARROW = '<svg class="i"><use href="#i-arrow"/></svg>';
+const STAR = '<svg class="i"><use href="#i-star"/></svg>';
+
 /* ---------- Data pulled from the live app (Character + SacredText) ---------- */
 const CDN = "https://res.cloudinary.com/dqomhqbxu/image/upload/";
-const img = (path, w=360) => CDN + `w_${w},h_${w},c_fill,g_face,f_auto,q_auto/` + path;
+const img = (path, w=360, h=w) => CDN + `w_${w},h_${h},c_fill,g_face,f_auto,q_auto/` + path;
 
 // [name, title, premium, categories, image path, quote]
 const L = [
@@ -643,26 +610,37 @@ const L = [
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const byName = n => L.find(l => l.name === n);
+let litName = "Buddha";
 
-/* hero orbit: the ring rotates slowly and, one by one, each Luminary glides into the centre */
+/* ---------- The reliquary wheel ----------
+   Twelve bezelled medallions orbit a glass oculus. One by one each Luminary is brought into the
+   oculus; a visitor can bring any of them forward. The shelf below marks the same figure as lit. */
 (() => {
-  const box = document.getElementById("constellation");
+  const box = document.getElementById("wheel");
   const CENTRE_FIRST = "Buddha";
-  // ring order around the circle (faiths and fields mixed)
   const RING = ["Albert Einstein","Rumi","Swami Vivekananda","Marie Curie","Hazrat Shah Jalal","Rabindranath Tagore","Mother Teresa","Lao Tzu","Kazi Nazrul Islam","Sri Ramakrishna","Marcus Aurelius"];
-  // who comes to the centre next, in turn
   const ORDER = ["Buddha","Swami Vivekananda","Rumi","Mother Teresa","Albert Einstein","Sri Ramakrishna","Hazrat Shah Jalal","Rabindranath Tagore","Kazi Nazrul Islam","Marie Curie","Lao Tzu","Marcus Aurelius"];
   const people = [CENTRE_FIRST, ...RING].map(byName);
-  box.setAttribute("role", "img");
-  box.setAttribute("aria-label", "Luminaries you can talk to: " + people.map(p => p.name).join(", "));
-  box.innerHTML = people.map(p => `<div class="orb"><img src="${img(p.path, 320)}" alt="" decoding="async"></div>`).join("")
-    + '<p class="orb-caption" aria-hidden="true"><b></b><span></span></p>';
-  const orbs = [...box.querySelectorAll(".orb")], cap = box.querySelector(".orb-caption");
-  const RING_R = .405, RING_D = .165, CENTRE_D = .34;          // as fractions of the box
-  const TURN_MS = 70000, SWAP_MS = 3600;                        // one full turn / time between swaps
+
+  // engraved ring: two circles and a band of tick marks (major every 30°)
+  let ticks = "";
+  for (let a = 0; a < 360; a += 6) {
+    const r = a * Math.PI / 180, major = a % 30 === 0;
+    const r1 = major ? 46.2 : 47, r2 = 48.4;
+    ticks += `<line x1="${50 + r1 * Math.cos(r)}" y1="${50 + r1 * Math.sin(r)}" x2="${50 + r2 * Math.cos(r)}" y2="${50 + r2 * Math.sin(r)}" stroke-opacity="${major ? .9 : .45}"/>`;
+  }
+  box.innerHTML = `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="49.2" stroke-opacity=".55"/><circle cx="50" cy="50" r="45.4" stroke-opacity=".35"/>
+      <circle cx="50" cy="50" r="40.5" stroke-opacity=".5" stroke-dasharray=".6 1.4"/>${ticks}</svg>`
+    + people.map(p => `<button class="orb" type="button" aria-label="Bring ${esc(p.name)} forward"><img src="${img(p.path, 320)}" alt="" decoding="async"><span class="sheen"></span></button>`).join("")
+    + '<p class="plaque" aria-live="polite"><b></b><span></span></p>';
+  const ringSvg = box.querySelector(".ring");
+  const orbs = [...box.querySelectorAll(".orb")], plaque = box.querySelector(".plaque");
+  const RING_R = .405, RING_D = .158, CENTRE_D = .36;           // as fractions of the box
+  const TURN_MS = 80000, SWAP_MS = 3800;                         // one full turn / time between arrivals
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let centre = 0, ring = RING.map((_, i) => i + 1), angle = -Math.PI / 2;
-  let size = box.clientWidth, last = performance.now(), hover = false, onScreen = true, raf = 0, snap = true;
+  let size = box.clientWidth, last = performance.now(), hover = false, onScreen = true, raf = 0, snap = true, timer = 0;
   const pos = people.map(() => ({x: .5, y: .5, s: RING_D}));
 
   const target = i => {
@@ -670,16 +648,22 @@ const byName = n => L.find(l => l.name === n);
     const a = angle + ring.indexOf(i) * 2 * Math.PI / ring.length;
     return {x: .5 + RING_R * Math.cos(a), y: .5 + RING_R * Math.sin(a), s: RING_D};
   };
-  const setCaption = () => {
-    cap.classList.remove("show");
+  const place = (i, d) => { const p = pos[i]; orbs[i].style.transform = `translate(${p.x * size - d / 2}px,${p.y * size - d / 2}px) scale(${p.s / CENTRE_D})`; };
+  const arrive = () => {
+    const p = people[centre];
+    plaque.classList.remove("show");
     setTimeout(() => {
-      const p = people[centre];
-      cap.querySelector("b").textContent = p.name;
-      cap.querySelector("span").textContent = p.title;
-      cap.classList.add("show");
+      plaque.querySelector("b").textContent = p.name;
+      plaque.querySelector("span").textContent = p.title;
+      plaque.classList.add("show");
     }, reduce ? 0 : 380);
+    orbs.forEach((o, i) => { o.classList.toggle("center", i === centre); o.classList.remove("glint"); o.setAttribute("aria-current", i === centre ? "true" : "false"); });
+    if (!reduce) { void orbs[centre].offsetWidth; orbs[centre].classList.add("glint"); }
+    litName = p.name;
+    document.dispatchEvent(new CustomEvent("luminary:lit", {detail: p.name}));
   };
-  const resize = () => { size = box.clientWidth; const d = CENTRE_D * size; orbs.forEach((o, i) => { const p = pos[i]; o.style.width = o.style.height = d + "px"; o.style.transform = `translate(${p.x * size - d / 2}px,${p.y * size - d / 2}px) scale(${p.s / CENTRE_D})`; }); };
+  const bring = n => { if (n === centre) return; ring[ring.indexOf(n)] = centre; centre = n; arrive(); if (reduce) requestAnimationFrame(frame); };
+  const resize = () => { size = box.clientWidth; const d = CENTRE_D * size; orbs.forEach((o, i) => { o.style.width = o.style.height = d + "px"; place(i, d); }); };
   const frame = now => {
     const dt = Math.min(64, now - last); last = now;
     if (!hover && !reduce) angle += dt * 2 * Math.PI / TURN_MS;
@@ -688,35 +672,37 @@ const byName = n => L.find(l => l.name === n);
     people.forEach((_, i) => {
       const t = target(i), p = pos[i];
       p.x += (t.x - p.x) * k; p.y += (t.y - p.y) * k; p.s += (t.s - p.s) * k;
-      orbs[i].style.transform = `translate(${p.x * size - d / 2}px,${p.y * size - d / 2}px) scale(${p.s / CENTRE_D})`;
+      place(i, d);
       orbs[i].style.zIndex = i === centre ? 4 : (p.s > RING_D + .02 ? 3 : 1);
-      orbs[i].classList.toggle("center", i === centre);
     });
+    ringSvg.style.transform = `rotate(${angle + Math.PI / 2}rad)`;
     snap = false;
     raf = (onScreen && !document.hidden && !reduce) ? requestAnimationFrame(frame) : 0;
   };
-  const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const start = () => { if (!raf && !reduce) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const next = () => {
     if (hover || !onScreen || document.hidden) return;
     const nextName = ORDER[(ORDER.indexOf(people[centre].name) + 1) % ORDER.length];
-    const n = people.findIndex(p => p.name === nextName);
-    ring[ring.indexOf(n)] = centre;   // the old centre takes the newcomer's place on the ring
-    centre = n;
-    setCaption();
+    bring(people.findIndex(p => p.name === nextName));
   };
+  const restart = () => { if (reduce) return; clearInterval(timer); timer = setInterval(next, SWAP_MS); };
 
-  resize(); setCaption(); requestAnimationFrame(frame);
+  orbs.forEach((o, i) => o.addEventListener("click", () => { bring(i); restart(); }));
+  resize(); arrive(); requestAnimationFrame(frame);
   if ("ResizeObserver" in window) new ResizeObserver(() => { resize(); if (reduce) requestAnimationFrame(frame); }).observe(box);
+  addEventListener("resize", resize);
   box.addEventListener("pointerenter", () => { hover = true; });
   box.addEventListener("pointerleave", () => { hover = false; });
+  box.addEventListener("focusin", () => { hover = true; });
+  box.addEventListener("focusout", () => { hover = false; });
   if (!reduce) {
-    setInterval(next, SWAP_MS);
+    restart();
     if ("IntersectionObserver" in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) start(); }).observe(box);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
   }
 })();
 
-/* faith strip + reader */
+/* ---------- Scripture shelf + reader ---------- */
 const TEXTS = [
   {key:"gita", name:"Bhagavad Gita", faith:"Hinduism", c:"#FF6B35", ch:18, ref:"Chapter 2 · Verse 47", lang:"sa",
    orig:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन",
@@ -735,27 +721,33 @@ const TEXTS = [
    tr:"“Hatred is never appeased by hatred in this world. By non-hatred alone is hatred appeased. This is an eternal law.”",
    ctx:"From the Pairs, the opening chapter of the Dhammapada: 423 verses of the Buddha's teaching, kept in the Pali Canon. It is one of the most quoted lines on letting go of resentment."}
 ];
-document.getElementById("faith-row").innerHTML = TEXTS.map(t =>
-  `<div class="faith"><span class="dot" style="background:${t.c}"></span><div><b>${t.name}</b><span>${t.faith} · ${t.ch} chapters</span></div></div>`).join("");
+document.getElementById("spines").innerHTML = TEXTS.map(t =>
+  `<div class="spine"><i style="background:${t.c}"></i><div><b>${t.name}</b><span>${t.faith} · <span class="num">${t.ch}</span> chapters</span></div></div>`).join("");
 
 const tabs = document.getElementById("tabs"), reader = document.getElementById("reader");
 tabs.innerHTML = TEXTS.map((t,i) =>
-  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" style="--c:${t.c}"><span class="tab-faith">${t.faith}</span>${t.name}</button>`).join("");
-function showText(i){
+  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" tabindex="${i===0?0:-1}" style="--c:${t.c}"><i aria-hidden="true"></i><span><small>${t.faith}</small>${t.name}</span></button>`).join("");
+function showText(i, focus){
   const t = TEXTS[i];
   reader.style.setProperty("--c", t.c);
   reader.setAttribute("aria-labelledby", "tab-"+t.key);
-  reader.innerHTML = `<div class="reader-top"><b>${t.faith} · ${t.name}</b><span>${t.ref}</span></div>
+  reader.innerHTML = `<div class="reader-top"><b><i aria-hidden="true"></i>${t.faith} · ${t.name}</b><span>${t.ref}</span></div>
     <div class="reader-body"><p class="original" lang="${t.lang}">${t.orig}</p>
     <p class="translation">${t.tr}</p>
-    <div class="context"><span class="tag">✦ AI context</span>${t.ctx}</div></div>`;
-  [...tabs.children].forEach((b,j) => b.setAttribute("aria-selected", j===i));
+    <div class="context"><b>${STAR} AI context</b>${t.ctx}</div></div>`;
+  [...tabs.children].forEach((b,j) => { b.setAttribute("aria-selected", j===i); b.tabIndex = j===i ? 0 : -1; });
+  if (focus) tabs.children[i].focus();
 }
 tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showText([...tabs.children].indexOf(b)); });
+tabs.addEventListener("keydown", e => {
+  const cur = [...tabs.children].findIndex(b => b.getAttribute("aria-selected") === "true");
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); showText((cur + (e.key === "ArrowRight" ? 1 : TEXTS.length - 1)) % TEXTS.length, true); }
+});
 showText(0);
 
-/* luminaries grid */
-const FEATURED = ["Albert Einstein","Buddha","Rumi","Marcus Aurelius","Rabindranath Tagore","Lao Tzu","Marie Curie","Mahatma Gandhi","Lalon Shah","Martin Luther King Jr.","Socrates","Leonardo da Vinci"];
+/* ---------- The Luminaries shelf ---------- */
+// the Featured shelf holds the same twelve as the wheel, so the lit figure always has a card
+const FEATURED = ["Buddha","Swami Vivekananda","Rumi","Mother Teresa","Albert Einstein","Sri Ramakrishna","Hazrat Shah Jalal","Rabindranath Tagore","Kazi Nazrul Islam","Marie Curie","Lao Tzu","Marcus Aurelius"];
 const FILTERS = ["Featured","Spiritual","Science","Arts","Leadership","All 45"];
 let filter = "Featured";
 const chips = document.getElementById("chips"), grid = document.getElementById("lum-grid"), showAll = document.getElementById("show-all");
@@ -765,56 +757,54 @@ function renderLum(){
              : filter === "All 45" ? L
              : L.filter(l => l.cats.includes(filter) && l.name !== "Genghis Khan");
   grid.innerHTML = list.map(l => `
-    <article class="lum">
-      <div class="pic"><img src="${img(l.path)}" alt="${esc(l.name)}" loading="lazy">
+    <article class="lum${l.name === litName ? " lit" : ""}" data-name="${esc(l.name)}">
+      <span class="now" aria-hidden="true">In the oculus</span>
+      <div class="pic"><img src="${img(l.path, 360, 450)}" alt="${esc(l.name)}" loading="lazy">
         <span class="badge ${l.premium?'prem':'free'}">${l.premium?'Premium':'Free'}</span></div>
       <div class="info"><h3>${esc(l.name)}</h3><span class="t">${esc(l.title)}</span>
-        <q>${esc(l.quote)}</q><a class="talk" href="${APP.start}">Start conversation →</a></div>
+        <q>${esc(l.quote)}</q><a class="talk" href="${APP.start}">Start a conversation ${ARROW}</a></div>
     </article>`).join("");
   [...chips.children].forEach(c => c.setAttribute("aria-pressed", c.textContent === filter));
   showAll.hidden = filter === "All 45";
 }
 chips.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c){ filter = c.textContent; renderLum(); } });
 showAll.addEventListener("click", () => { filter = "All 45"; renderLum(); });
+document.addEventListener("luminary:lit", e => grid.querySelectorAll(".lum").forEach(c => c.classList.toggle("lit", c.dataset.name === e.detail)));
 renderLum();
 
-/* chat header */
+/* ---------- Sample conversation ---------- */
 const ma = byName("Marcus Aurelius");
 document.getElementById("chat-head").innerHTML = `<img src="${img(ma.path,96)}" alt=""><div><b>Marcus Aurelius</b><span>Philosopher King · 121–180 AD</span></div>`;
 
-/* pricing (from /pricing; yearly = –20%) */
+/* ---------- Pricing (from /pricing; yearly saves 20%) ---------- */
 const PLANS = [
-  {name:"Explorer", m:0, cta:"Begin free", feats:["5 AI conversations / month","2 sacred texts","Basic Luminary profiles","1 Memorial Corner"]},
-  {name:"Seeker", m:4.99, cta:"Get Seeker", feats:["50 AI conversations / month","All 4 sacred texts","All 45 Luminaries","Reading progress sync","7 languages"]},
-  {name:"Scholar", m:14.99, pop:true, cta:"Get Scholar", feats:["Unlimited conversations","All texts + upcoming","Voice calls with Luminaries (30 min)","1 Memorial soul","Priority support"]},
-  {name:"Sage", m:29.99, cta:"Get Sage", feats:["Everything in Scholar","Voice calls (120 min)","Up to 5 Memorial souls","Voice memorials","Early access"]}
+  {name:"Explorer", m:0, cta:"Begin free", feats:["5 AI conversations a month","2 sacred texts","Basic Luminary profiles","1 Memorial Corner"]},
+  {name:"Seeker", m:4.99, cta:"Choose Seeker", feats:["50 AI conversations a month","All 4 sacred texts","All 45 Luminaries","Reading progress sync","7 languages"]},
+  {name:"Scholar", m:14.99, pop:true, cta:"Choose Scholar", feats:["Unlimited conversations","All texts, plus new ones","Voice calls with Luminaries (30 min)","1 Memorial soul","Priority support"]},
+  {name:"Sage", m:29.99, cta:"Choose Sage", feats:["Everything in Scholar","Voice calls (120 min)","Up to 5 Memorial souls","Voice memorials","Early access"]}
 ];
 let period = "m";
 const yearlyMonth = m => Math.floor(m*0.8*100)/100;
 function renderPlans(){
   document.getElementById("plans").innerHTML = PLANS.map(p => {
     const price = p.m === 0 ? "Free" : "$" + (period === "y" ? yearlyMonth(p.m) : p.m).toFixed(2);
-    const billed = p.m === 0 ? "Forever" : period === "y" ? `Billed $${(yearlyMonth(p.m)*12).toFixed(2)} yearly` : "Billed monthly";
-    return `<div class="plan${p.pop?' pop':''}">${p.pop?'<span class="flag">MOST POPULAR</span>':''}
+    const billed = p.m === 0 ? "Forever" : period === "y" ? `Billed $${(yearlyMonth(p.m)*12).toFixed(2)} a year` : "Billed monthly";
+    return `<div class="plan${p.pop?' pop':''}">${p.pop?'<span class="ribbon">Most popular</span>':''}
       <h3>${p.name}</h3><div class="price">${price}${p.m?'<small> /mo</small>':''}</div><div class="billed">${billed}</div>
-      <ul>${p.feats.map(f=>`<li>${f}</li>`).join("")}</ul>
-      <a class="btn ${p.pop?'btn-primary':'btn-ghost'}" href="${p.m===0?APP.start:APP.pricing}">${p.cta} →</a></div>`;
+      <ul>${p.feats.map(f=>`<li>${STAR}${f}</li>`).join("")}</ul>
+      <a class="btn ${p.m===0?'btn-plate':'btn-line'}" href="${p.m===0?APP.start:APP.pricing}">${p.cta}</a></div>`;
   }).join("");
 }
-document.querySelector(".toggle").addEventListener("click", e => {
+document.querySelector(".switch").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   period = b.dataset.period;
-  document.querySelectorAll(".toggle button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".switch button").forEach(x => x.setAttribute("aria-pressed", x === b));
   renderPlans();
 });
 renderPlans();
 
-/* footer TODO links */
+/* footer links still to be confirmed */
 document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click", e => e.preventDefault()));
-
-/* reveal on scroll */
-const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold:.12}) : null;
-document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 </script>
 </body>
 </html>

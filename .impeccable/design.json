@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T12:00:00Z",
+  "title": "Design System: Epic Luminaries",
+  "extensions": {
+    "colorMeta": {
+      "velvet": { "role": "neutral", "displayName": "Velvet", "canonical": "#050508", "tonalRamp": ["#0B0B0E", "#232428", "#3F3F43", "#5D5D61", "#7D7D80", "#9E9EA0", "#C4C4C5", "#EEEEEF"] },
+      "well": { "role": "neutral", "displayName": "Well", "canonical": "#0B0A0D", "tonalRamp": ["#0B0B0D", "#242326", "#403F42", "#5E5D60", "#7D7D7F", "#9E9EA0", "#C4C4C5", "#EEEEEE"] },
+      "well-2": { "role": "neutral", "displayName": "Deep Well", "canonical": "#111015", "tonalRamp": ["#0B0B0E", "#242328", "#403F44", "#5E5D61", "#7D7D80", "#9E9EA1", "#C4C4C6", "#EEEEEF"] },
+      "gold": { "role": "primary", "displayName": "Gilt Gold", "canonical": "#D4A84B", "tonalRamp": ["#110A00", "#312100", "#513C09", "#74591C", "#99782E", "#C09841", "#E4BF75", "#F6EEDD"] },
+      "gold-old": { "role": "primary", "displayName": "Old Gold", "canonical": "#8A6A22", "tonalRamp": ["#130900", "#332000", "#533B00", "#755914", "#977837", "#B69B64", "#D7C198", "#F3EEE5"] },
+      "gold-hi": { "role": "primary", "displayName": "Highlight Gold", "canonical": "#F0D48A", "tonalRamp": ["#0E0B05", "#2A2312", "#493F24", "#6A5C38", "#8D7C4E", "#B29C64", "#D9C286", "#F4EEDE"] },
+      "cream": { "role": "neutral", "displayName": "Cream", "canonical": "#F5F0E6", "tonalRamp": ["#0B0B0A", "#252422", "#41403D", "#5F5D59", "#807D78", "#A19E97", "#C7C4BC", "#EFEEEC"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#CFC6B4", "tonalRamp": ["#0C0B09", "#26241F", "#433F38", "#625D53", "#837D70", "#A59E8F", "#CBC3B3", "#F0EEEA"] },
+      "muted": { "role": "neutral", "displayName": "Muted Parchment", "canonical": "#A1977F", "tonalRamp": ["#0D0B06", "#282419", "#453F31", "#645D4C", "#857D68", "#A79E86", "#CBC4B1", "#F0EEEA"] },
+      "rule": { "role": "neutral", "displayName": "Gold Rule", "canonical": "#D4A84B59", "tonalRamp": ["#D4A84B14", "#D4A84B1F", "#D4A84B2E", "#D4A84B40", "#D4A84B59", "#D4A84B80", "#D4A84BB3", "#D4A84B"] },
+      "rule-soft": { "role": "neutral", "displayName": "Faint Gold Rule", "canonical": "#D4A84B2E", "tonalRamp": ["#D4A84B14", "#D4A84B1F", "#D4A84B2E", "#D4A84B40", "#D4A84B59", "#D4A84B80", "#D4A84BB3", "#D4A84B"] },
+      "plate-ink": { "role": "primary", "displayName": "Plate Ink", "canonical": "#1A1205", "tonalRamp": ["#100A03", "#2B2316", "#463F33", "#635D52", "#827C73", "#A29E96", "#C7C4BF", "#EFEEED"] },
+      "star-gold": { "role": "neutral", "displayName": "Star Gold", "canonical": "#E2BE6A", "tonalRamp": ["#0F0A02", "#2D2208", "#4D3E19", "#6F5B2C", "#937A3F", "#B99A54", "#E0C077", "#F5EEDD"] },
+      "scripture-saffron": { "role": "tertiary", "displayName": "Gita Saffron", "canonical": "#FF6B35", "tonalRamp": ["#1D0200", "#480800", "#721F00", "#9E370D", "#CC5021", "#FD6A34", "#FF9F77", "#FFE7DD"] },
+      "scripture-emerald": { "role": "tertiary", "displayName": "Quran Emerald", "canonical": "#00875A", "tonalRamp": ["#001105", "#002F16", "#004F2E", "#007048", "#289266", "#5FB28A", "#97D4B4", "#E5F2EB"] },
+      "scripture-lapis": { "role": "tertiary", "displayName": "Bible Lapis", "canonical": "#4A69BD", "tonalRamp": ["#030823", "#0F1F51", "#253B7A", "#3C58A5", "#5A79C9", "#7E9CE5", "#ABC3FC", "#E9EEFC"] },
+      "scripture-garnet": { "role": "tertiary", "displayName": "Dhammapada Garnet", "canonical": "#A63D40", "tonalRamp": ["#1F0002", "#4A020B", "#711D22", "#9B363A", "#BD5B5B", "#DA8280", "#F5AFAC", "#FAEAE9"] }
+    },
+    "gradients": [
+      { "name": "gold-leaf", "value": "linear-gradient(162deg,#F3DA94 0%,#D4A84B 34%,#B8862B 60%,#E6C06A 82%,#C99A3C 100%)", "purpose": "The struck gold-leaf plate on the free-start action only." },
+      { "name": "nebula", "value": "radial-gradient(ellipse 55% 40% at 12% 18%,#D4A84B21,transparent 70%),radial-gradient(ellipse 50% 38% at 88% 30%,#B8762A26,transparent 70%),radial-gradient(ellipse 65% 45% at 70% 88%,#8A6A2230,transparent 70%),radial-gradient(ellipse 40% 30% at 30% 62%,#E6C06A14,transparent 70%)", "purpose": "The faint gold-amber nebula of the fixed galaxy backdrop." }
+    ],
+    "unusedTokens": [
+      { "name": "--gold-mid", "value": "#B8862B", "note": "Declared on :root but referenced by no rule; the same value is hard-coded inside the gold-leaf gradient and --star-deep." }
+    ],
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Every section heading, balanced wrap." },
+      "headline-accent": { "displayName": "Headline accent", "purpose": "Gold Instrument Serif italic accent phrase inside a heading (<em>), plus the footer wordmark's second word." },
+      "title": { "displayName": "Title", "purpose": "Luminary names, rail steps, care card, FAQ questions." },
+      "body": { "displayName": "Body", "purpose": "Running copy in Soft Ink." },
+      "lead": { "displayName": "Lead", "purpose": "Section leads, max 58ch." },
+      "engraved-title": { "displayName": "Engraved title", "purpose": "Cinzel capitals for plan names, vow titles, the wheel plaque name." },
+      "label": { "displayName": "Label", "purpose": "Cinzel capitals for buttons, nav, chips, badges, ribbons, the stats inscription." },
+      "quote": { "displayName": "Quote", "purpose": "Verse translations; upright Noto Serif, never a thin italic." },
+      "quote-small": { "displayName": "Quote (small)", "purpose": "Luminary quotes in niches; 16px for chat replies." },
+      "original-script": { "displayName": "Original script", "purpose": "Sanskrit and Arabic verses; Greek and Pali in Noto Serif at 23px; Arabic right-to-left." },
+      "data": { "displayName": "Data", "purpose": "JetBrains Mono for verse references, dates and billing lines only." },
+      "price": { "displayName": "Price", "purpose": "Plan prices with tabular figures." }
+    },
+    "shadows": [
+      { "name": "niche-frame", "value": "0 0 0 1px #D4A84B59, inset 0 0 0 5px #0B0A0D, inset 0 0 0 6px #D4A84B2E", "purpose": "Default frame for every recessed niche (reader, chat, plans, care card, charter, Luminaries, inscription)." },
+      { "name": "lit-frame", "value": "0 0 0 1px #D4A84B, inset 0 0 0 5px #0B0A0D, inset 0 0 0 6px #D4A84B", "purpose": "Emphasis: the Most popular plan and the Luminary in the oculus." },
+      { "name": "bezel", "value": "0 0 0 1px #D4A84B, inset 0 0 0 3px #050508, inset 0 0 0 4px #D4A84B59", "purpose": "Plaques, drawer pull, memorial seal, rail stations (5/6px gaps on larger knobs)." },
+      { "name": "logo-medallion", "value": "0 0 0 1px #D4A84B, 0 0 0 3px #050508, 0 0 0 4px #D4A84B2E", "purpose": "The dark round medallion behind the gold animated logo." },
+      { "name": "plate-bevel", "value": "inset 0 0 0 1px #FFF3C455, inset 0 0 0 5px #7A5A1A66", "purpose": "Struck edge of the gold-leaf plate." },
+      { "name": "line-bevel", "value": "inset 0 0 0 1px #D4A84B, inset 0 0 0 4px #050508, inset 0 0 0 5px #D4A84B2E", "purpose": "Engraved outline button edge." },
+      { "name": "oculus-glass", "value": "inset 0 0 0 3px #050508, inset 0 0 0 4.5px #8A6A22, inset 0 -10px 24px -10px #000c", "purpose": "Inner bezel and bottom shade of every wheel medallion; the one blurred (inset) shadow in the system." }
+    ],
+    "motion": [
+      { "name": "ease-glide", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Arrow nudge, plaque rise, oculus sheen: decelerating, no overshoot." },
+      { "name": "state", "value": "200ms ease", "purpose": "Colour, wash and ring changes on buttons, chips, tabs, medallion rims." },
+      { "name": "wheel-turn", "value": "80000ms per revolution", "purpose": "Continuous slow rotation of the reliquary wheel; pauses on hover, focus, off screen." },
+      { "name": "wheel-swap", "value": "3800ms", "purpose": "Interval between Luminaries arriving in the oculus." },
+      { "name": "oculus-glint", "value": "1100ms ease-glide, 250ms delay, once", "purpose": "One sheen across the medallion that has just arrived." },
+      { "name": "plaque-reveal", "value": "opacity 350ms ease, transform 450ms ease-glide", "purpose": "Name plaque fades and rises 4px after an arrival." },
+      { "name": "nebula-drift", "value": "90s ease-in-out infinite alternate", "purpose": "Ambient galaxy drift." },
+      { "name": "twinkle", "value": "4.2s / 5.6s ease-in-out infinite", "purpose": "Two twinkling star layers." },
+      { "name": "shooting-star", "value": "11s / 17s linear infinite", "purpose": "Two occasional shooting stars across the galaxy." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Stops all galaxy animation, hides shooting stars, stops the wheel turning and auto-swapping; figures change only on click." }
+    ],
+    "breakpoints": [
+      { "name": "phone-narrow", "value": "480px" },
+      { "name": "phone", "value": "560px" },
+      { "name": "phone-wide", "value": "600px" },
+      { "name": "tablet-narrow", "value": "760px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "nav-collapse", "value": "960px" },
+      { "name": "desktop-narrow", "value": "1020px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold-leaf plate button",
+      "kind": "button",
+      "refersTo": "button-plate",
+      "description": "The struck gold-leaf plate. Free-start action only (Start free, Begin free).",
+      "html": "<a class=\"ds-btn-plate\" href=\"#\">Start free <svg class=\"ds-i\" viewBox=\"0 0 24 24\"><path d=\"M4 12h15M13.5 6.5 19 12l-5.5 5.5\"/></svg></a>",
+      "css": ".ds-btn-plate{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:3px;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none;background:linear-gradient(162deg,#F3DA94 0%,#D4A84B 34%,#B8862B 60%,#E6C06A 82%,#C99A3C 100%);color:#1A1205;box-shadow:inset 0 0 0 1px #FFF3C455,inset 0 0 0 5px #7A5A1A66;transition:filter .2s ease}.ds-btn-plate:hover{filter:brightness(1.08) saturate(1.05)}.ds-btn-plate:active{filter:brightness(.95)}.ds-btn-plate:focus-visible{outline:1.5px solid var(--gold,#D4A84B);outline-offset:4px}.ds-btn-plate .ds-i{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.22,1,.36,1)}.ds-btn-plate:hover .ds-i{transform:translateX(3px)}"
+    },
+    {
+      "name": "Engraved outline button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Every action that is not the free start: an engraved gold edge on velvet.",
+      "html": "<a class=\"ds-btn-line\" href=\"#\">Meet the Luminaries</a>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:3px;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none;background:transparent;color:var(--gold,#D4A84B);box-shadow:inset 0 0 0 1px var(--gold,#D4A84B),inset 0 0 0 4px var(--velvet,#050508),inset 0 0 0 5px var(--rule-soft,#D4A84B2E);transition:background-color .2s ease,color .2s ease}.ds-btn-line:hover{background:#D4A84B14;color:var(--gold-hi,#F0D48A)}.ds-btn-line:focus-visible{outline:1.5px solid var(--gold,#D4A84B);outline-offset:4px}"
+    },
+    {
+      "name": "Filter chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Luminary category filters and the billing switch: faint rule at rest, gold line when pressed.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Featured</button><button class=\"ds-chip\" aria-pressed=\"false\">Spiritual</button><button class=\"ds-chip\" aria-pressed=\"false\">Science</button></div>",
+      "css": ".ds-chips{display:flex;gap:10px;flex-wrap:wrap}.ds-chip{min-height:40px;padding:8px 16px;border:0;border-radius:3px;background:transparent;cursor:pointer;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft,#CFC6B4);box-shadow:inset 0 0 0 1px var(--rule-soft,#D4A84B2E);transition:box-shadow .2s ease,color .2s ease}.ds-chip:hover{box-shadow:inset 0 0 0 1px var(--rule,#D4A84B59);color:var(--cream,#F5F0E6)}.ds-chip[aria-pressed=\"true\"]{background:#D4A84B14;color:var(--gold-hi,#F0D48A);box-shadow:inset 0 0 0 1px var(--gold,#D4A84B)}.ds-chip:focus-visible{outline:1.5px solid var(--gold,#D4A84B);outline-offset:4px}"
+    },
+    {
+      "name": "Scripture tab",
+      "kind": "custom",
+      "refersTo": "chip",
+      "description": "A scripture's marker-colour spine beside its faith and name; selected gets a gold line.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\" style=\"--c:#FF6B35\"><i></i><span><small>Hinduism</small>Bhagavad Gita</span></button><button class=\"ds-tab\" aria-selected=\"false\" style=\"--c:#00875A\"><i></i><span><small>Islam</small>The Holy Quran</span></button></div>",
+      "css": ".ds-tabs{display:flex;gap:10px;flex-wrap:wrap}.ds-tab{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border:0;border-radius:3px;background:transparent;cursor:pointer;text-align:left;line-height:1.2;color:var(--ink-soft,#CFC6B4);box-shadow:inset 0 0 0 1px var(--rule-soft,#D4A84B2E);transition:box-shadow .2s ease,color .2s ease,background-color .2s ease}.ds-tab i{width:8px;height:28px;border-radius:2px;background:var(--c);flex:none}.ds-tab small{display:block;font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#A1977F)}.ds-tab span{font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:13px;letter-spacing:.06em}.ds-tab:hover{box-shadow:inset 0 0 0 1px var(--rule,#D4A84B59)}.ds-tab[aria-selected=\"true\"]{color:var(--cream,#F5F0E6);background:#D4A84B12;box-shadow:inset 0 0 0 1px var(--gold,#D4A84B)}.ds-tab:focus-visible{outline:1.5px solid var(--gold,#D4A84B);outline-offset:4px}"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky velvet bar: logo medallion and wordmark, Cinzel section links, Sign in, the small gold-leaf plate.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-medal\"></span>Epic Luminaries</a><span class=\"ds-links\"><a href=\"#\">Sacred Texts</a><a href=\"#\">Luminaries</a><a href=\"#\">Pricing</a></span><a class=\"ds-nav-cta\" href=\"#\">Start free</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 20px;background:#050508e6;border-bottom:1px solid var(--rule-soft,#D4A84B2E)}.ds-brand{display:flex;align-items:center;gap:12px;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.16em;color:var(--cream,#F5F0E6);text-decoration:none;white-space:nowrap}.ds-medal{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1E1A12,#050508 70%);box-shadow:0 0 0 1px var(--gold,#D4A84B),0 0 0 3px var(--velvet,#050508),0 0 0 4px var(--rule-soft,#D4A84B2E)}.ds-links{display:flex;gap:28px}.ds-links a{font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft,#CFC6B4);text-decoration:none;transition:color .2s ease}.ds-links a:hover{color:var(--gold,#D4A84B)}.ds-links a:focus-visible,.ds-brand:focus-visible,.ds-nav-cta:focus-visible{outline:1.5px solid var(--gold,#D4A84B);outline-offset:4px}.ds-nav-cta{display:inline-flex;align-items:center;min-height:38px;padding:9px 16px;border-radius:3px;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:linear-gradient(162deg,#F3DA94 0%,#D4A84B 34%,#B8862B 60%,#E6C06A 82%,#C99A3C 100%);color:#1A1205;box-shadow:inset 0 0 0 1px #FFF3C455,inset 0 0 0 5px #7A5A1A66}.ds-nav-cta:hover{filter:brightness(1.08)}"
+    },
+    {
+      "name": "Velvet niche (plan)",
+      "kind": "card",
+      "refersTo": "niche",
+      "description": "A recessed velvet niche with a gold-rule frame; the lit variant turns both rings full gold.",
+      "html": "<div class=\"ds-niche\"><h3>Seeker</h3><div class=\"ds-price\">$4.99<small> /mo</small></div><div class=\"ds-billed\">Billed monthly</div><p>50 AI conversations a month, all 4 sacred texts, all 45 Luminaries.</p></div><div class=\"ds-niche ds-lit\"><span class=\"ds-ribbon\">Most popular</span><h3>Scholar</h3><div class=\"ds-price\">$14.99<small> /mo</small></div><div class=\"ds-billed\">Billed monthly</div><p>Unlimited conversations and voice calls with Luminaries.</p></div>",
+      "css": ".ds-niche{position:relative;display:inline-block;vertical-align:top;width:260px;margin:14px 8px;padding:30px 26px 26px;border-radius:4px;background:#0B0A0DF0;color:var(--ink-soft,#CFC6B4);font-family:\"Space Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 0 0 1px var(--rule,#D4A84B59),inset 0 0 0 5px var(--well,#0B0A0D),inset 0 0 0 6px var(--rule-soft,#D4A84B2E);transition:box-shadow .3s ease}.ds-niche.ds-lit{box-shadow:0 0 0 1px var(--gold,#D4A84B),inset 0 0 0 5px var(--well,#0B0A0D),inset 0 0 0 6px var(--gold,#D4A84B)}.ds-niche h3{margin:0;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#D4A84B)}.ds-price{margin:14px 0 2px;font-size:42px;font-weight:600;letter-spacing:-.04em;color:var(--cream,#F5F0E6);font-variant-numeric:tabular-nums}.ds-price small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted,#A1977F)}.ds-billed{font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:11px;letter-spacing:.04em;color:var(--muted,#A1977F);margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--rule-soft,#D4A84B2E)}.ds-ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:2px;background:var(--velvet,#050508);box-shadow:0 0 0 1px var(--gold,#D4A84B);font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#D4A84B);white-space:nowrap}"
+    },
+    {
+      "name": "Luminary arched niche",
+      "kind": "card",
+      "refersTo": "niche",
+      "description": "Shrine-arch niche holding a portrait, Free/Premium badge, name, engraved title and an upright Noto Serif quote.",
+      "html": "<article class=\"ds-lum\"><div class=\"ds-pic\"><span class=\"ds-badge\">Free</span></div><div class=\"ds-info\"><h3>Marcus Aurelius</h3><span class=\"ds-t\">Philosopher King</span><q>You have power over your mind, not outside events.</q><a class=\"ds-talk\" href=\"#\">Start a conversation</a></div></article>",
+      "css": ".ds-lum{display:flex;flex-direction:column;width:240px;padding:10px 10px 0;border-radius:140px 140px 4px 4px;background:#0B0A0DE8;box-shadow:0 0 0 1px var(--rule,#D4A84B59),inset 0 0 0 5px var(--well,#0B0A0D),inset 0 0 0 6px var(--rule-soft,#D4A84B2E)}.ds-pic{position:relative;aspect-ratio:4/5;border-radius:130px 130px 2px 2px;background:radial-gradient(circle at 50% 35%,#2A2416,#0B0A0D 70%)}.ds-badge{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:2px;background:#050508D9;color:var(--cream,#F5F0E6);box-shadow:inset 0 0 0 1px var(--rule,#D4A84B59);font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}.ds-badge::before{content:\"\";width:5px;height:5px;transform:rotate(45deg);background:var(--gold,#D4A84B)}.ds-info{display:flex;flex-direction:column;gap:4px;padding:18px 10px 20px;text-align:center}.ds-info h3{margin:0;font-family:\"Space Grotesk\",\"Helvetica Neue\",Arial,sans-serif;font-weight:600;font-size:18px;letter-spacing:-.02em;color:var(--cream,#F5F0E6)}.ds-t{font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold,#D4A84B)}.ds-info q{margin-top:12px;font-family:\"Noto Serif\",Georgia,serif;font-size:15px;line-height:1.6;color:var(--cream,#F5F0E6)}.ds-talk{margin-top:16px;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#D4A84B);text-decoration:none}.ds-talk:hover{text-decoration:underline;text-decoration-color:var(--gold,#D4A84B);text-underline-offset:.28em}.ds-talk:focus-visible{outline:1.5px solid var(--gold,#D4A84B);outline-offset:4px}"
+    },
+    {
+      "name": "Engraved name plaque",
+      "kind": "custom",
+      "refersTo": "plaque",
+      "description": "Velvet tablet with a gold bezel under the oculus: name in Cream, title in Gold, Cinzel capitals.",
+      "html": "<p class=\"ds-plaque\"><b>Buddha</b><span>The Enlightened One</span></p>",
+      "css": ".ds-plaque{display:inline-block;margin:0;padding:8px 18px 7px;border-radius:3px;text-align:center;background:var(--velvet,#050508);box-shadow:0 0 0 1px var(--gold,#D4A84B),inset 0 0 0 3px var(--velvet,#050508),inset 0 0 0 4px var(--rule,#D4A84B59)}.ds-plaque b{display:block;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream,#F5F0E6)}.ds-plaque span{display:block;margin-top:2px;font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#D4A84B)}"
+    },
+    {
+      "name": "Bezel medallion (oculus)",
+      "kind": "custom",
+      "refersTo": "plaque",
+      "description": "A round portrait behind a gold bezel with glass highlight; the wheel's medallions and its oculus. Hover brightens the rim.",
+      "html": "<button class=\"ds-orb\" type=\"button\" aria-label=\"Bring forward\"><span class=\"ds-sheen\"></span></button>",
+      "css": ".ds-orb{position:relative;width:120px;height:120px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 38%,#3A3220,#0B0A0D 72%);border:3px solid var(--gold,#D4A84B);transition:border-color .2s ease}.ds-orb::after{content:\"\";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 24%,#FFFFFF24,transparent 42%);box-shadow:inset 0 0 0 3px var(--velvet,#050508),inset 0 0 0 4.5px var(--gold-old,#8A6A22),inset 0 -10px 24px -10px #000c}.ds-orb:hover{border-color:var(--gold-hi,#F0D48A)}.ds-orb:focus-visible{outline:1.5px solid var(--gold,#D4A84B);outline-offset:4px}.ds-sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#FFF6D833 48%,#FFF6D866 50%,#FFF6D833 52%,transparent 65%);transform:translateX(-120%)}.ds-orb:hover .ds-sheen{transition:transform 1.1s cubic-bezier(.22,1,.36,1);transform:translateX(120%)}@media (prefers-reduced-motion:reduce){.ds-orb:hover .ds-sheen{transition:none}}"
+    },
+    {
+      "name": "Drawer pull divider",
+      "kind": "custom",
+      "refersTo": "plaque",
+      "description": "The only section divider: a gold hairline fading at both ends with a bezelled velvet pull at the centre.",
+      "html": "<div class=\"ds-drawer\" aria-hidden=\"true\"></div>",
+      "css": ".ds-drawer{position:relative;height:1px;width:100%;margin:28px 0;background:linear-gradient(90deg,transparent,var(--rule,#D4A84B59) 12%,var(--rule,#D4A84B59) 88%,transparent)}.ds-drawer::after{content:\"\";position:absolute;left:50%;top:50%;width:46px;height:14px;transform:translate(-50%,-50%);border-radius:7px;background:var(--velvet,#050508);box-shadow:0 0 0 1px var(--gold,#D4A84B),inset 0 0 0 3px var(--velvet,#050508),inset 0 0 0 4px var(--rule,#D4A84B59)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reliquary of Luminaries",
+    "overview": "The whole page is one reliquary cabinet standing under a night sky. A fixed galaxy (velvet black, a faint gold-and-amber nebula, a hand-drawn star field) sits behind everything; on top of it, every Luminary and every scripture is kept like a treasure in a recessed velvet niche framed by a thin gold bezel. Gold is engraved, not painted: it arrives as hairline rules, double-ring bezels, inscriptional capitals and selected states. The one place gold becomes solid metal is the gold-leaf plate on the free-start action.\n\nThe signature object is the reliquary wheel: an engraved gold ring with tick marks, small bezelled medallions orbiting a large glass oculus, and an engraved name plaque under it. The wheel turns slowly and brings each Luminary into the oculus in turn; a visitor can bring any of them forward, and the Luminaries shelf marks the same figure as lit. It is the one authored moment of motion. Sections do not animate in, nothing bounces, and the cabinet is read top to bottom, drawer by drawer, with a drawer-pull divider between each.\n\nDensity is calm and generous: one centred column at most 1180px wide, wide section padding, two-column splits that collapse to one. This is a black-and-gold world only. There is no light theme and no theme toggle, and LofiStack's purple palette and signature decorations are not used here.",
+    "keyCharacteristics": [
+      "Velvet black, engraved gold, cream: three inks, plus the four scriptures' own marker colours.",
+      "Galaxy background fixed behind the whole page.",
+      "Recessed velvet niches with a gold lip instead of floating cards; depth from stacked rings, never blurred drop shadows.",
+      "Inscriptional capitals (Cinzel) for plaques, buttons, nav and engraved titles; Space Grotesk for headings and body.",
+      "The rotating reliquary wheel is the hero and the single authored motion; on phones it comes first.",
+      "The gold animated logo always sits on a dark round medallion with a gold bezel."
+    ],
+    "rules": [
+      { "name": "The Three Inks Rule", "body": "Velvet, gold and cream are the only inks. Every other neutral is a tint of one of them, and the four scripture colours are markers, never fills, text or backgrounds.", "section": "colors" },
+      { "name": "The Engraved Gold Rule", "body": "Gold is line, type and rim. A selected or pressed control gets a 1px gold line and at most an 8% gold wash (#D4A84B14); gold never becomes a filled panel.", "section": "colors" },
+      { "name": "The Gold Leaf Is Earned Rule", "body": "The gold-leaf plate is reserved for the free-start action (Start free, Begin free). Every other action, including paid plans, is an engraved outline.", "section": "colors" },
+      { "name": "The Night Only Rule", "body": "`color-scheme: dark`, theme colour velvet, no light theme and no toggle.", "section": "colors" },
+      { "name": "The Accent Word Rule", "body": "Instrument Serif italic appears only as the gold accent phrase inside a heading (and the footer wordmark's second word). Never for quotes, body, labels or buttons.", "section": "typography" },
+      { "name": "The Readable Verse Rule", "body": "Quotes, verses and Luminary replies are set in upright Noto Serif at 400, never smaller than 15px and never in a thin italic display face. The user found the thin italic unreadable.", "section": "typography" },
+      { "name": "The Mono Is Data Rule", "body": "JetBrains Mono is for small data only: verse references, dates, billing lines. It does not carry words that are not data.", "section": "typography" },
+      { "name": "The Inscription Rule", "body": "Anything engraved (plaques, buttons, nav, plan and vow names) is Cinzel 700 in capitals with open tracking (0.12–0.16em). Section headings stay in Space Grotesk.", "section": "typography" },
+      { "name": "The Drawer Rule", "body": "Sections are drawers in one cabinet: separated by a drawer-pull divider, never by background colour bands, and never animated in.", "section": "layout" },
+      { "name": "The Bezel Not Shadow Rule", "body": "Depth comes from 1px rings and velvet gaps with zero blur. If a shadow has a blur radius, it does not belong in this world (the oculus glass shading is the one inset exception).", "section": "elevation" },
+      { "name": "The Lit Frame Rule", "body": "Emphasis is never a glow or a lift: the niche's inner ring turns full gold.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep every surface on velvet (#050508) with the galaxy fixed behind the whole page.",
+      "**Do** frame every content block as a recessed niche: 1px gold-rule edge, velvet gap, fainter inner ring.",
+      "**Do** use the gold-leaf plate only for Start free / Begin free; every other action is the engraved outline button.",
+      "**Do** mark the current or recommended item by turning the niche's inner ring full gold (the lit frame), and keep a visible marker of who is in the oculus.",
+      "**Do** set quotes and verses in upright Noto Serif 400 at 15px or larger; set original scripture in its own script, Arabic right-to-left.",
+      "**Do** set plaques, buttons, nav, plan and vow names in Cinzel 700 capitals with 0.12–0.16em tracking.",
+      "**Do** keep the gold animated logo on its dark round medallion with a gold bezel.",
+      "**Do** put the wheel first on phones and let it be the only authored motion; stop every animation under reduced motion.",
+      "**Do** separate sections with the drawer-pull divider."
+    ],
+    "donts": [
+      "**Don't** add a light theme, a theme toggle or any light surface.",
+      "**Don't** use LofiStack's purple palette or its signature decorations.",
+      "**Don't** use blurred drop shadows, glows or lifts for depth or hover; use rings and gaps.",
+      "**Don't** fill a panel or card with gold; gold is line, type, rim and the one leaf plate.",
+      "**Don't** use the scripture marker colours for anything but their scripture's markers, and don't rank or lead with one faith's colour.",
+      "**Don't** set quotes or verses in Instrument Serif or any thin italic.",
+      "**Don't** use JetBrains Mono for anything that is not small data (references, dates, billing lines).",
+      "**Don't** animate sections in on scroll, and don't use bounce or overshoot easing.",
+      "**Don't** float cards on the galaxy without a niche frame.",
+      "**Don't** show an image of the Prophet Muhammad ﷺ."
+    ]
+  }
+}
