@@ -281,7 +281,7 @@ Depth is layered, not cast. Every raised or recessed object is built from stacke
 
 ## Shapes
 
-Engraved, nearly square corners on everything rectangular: 2px for tags (badges, ribbons, the "In the oculus" marker), 3px for plates (buttons, chips, tabs, plaques, the billing switch, the inscription), 4px for niches. Two shapes break the rectangle on purpose: the circle (wheel, medallions, logo medallion, rail stations, memorial seal, FAQ toggle) and the arch, the tall round-topped niche (140px top radius, 4px bottom) that holds each Luminary portrait and echoes a shrine alcove. On phones the arch becomes a small arched portrait (56px top radius) inside a square-cornered row. Small diamonds (squares rotated 45°) act as separators and markers.
+Engraved, nearly square corners on everything rectangular: 2px for tags (badges, ribbons), 3px for plates (buttons, chips, tabs, plaques, the billing switch, the inscription), 4px for niches. Two shapes break the rectangle on purpose: the circle (wheel, medallions, logo medallion, rail stations, memorial seal, FAQ toggle) and the arch, the tall round-topped niche (140px top radius, 4px bottom) that holds each Luminary portrait and echoes a shrine alcove. On phones the arch becomes a small arched portrait (56px top radius) inside a square-cornered row. Small diamonds (squares rotated 45°) act as separators and markers.
 
 ## Components
 
@@ -306,7 +306,7 @@ A coloured spine bar (the scripture's marker colour) beside a small faith label 
 - **Shadow Strategy:** the niche frame; the lit frame for emphasis (see Elevation & Depth).
 - **Border:** none beyond the frame rings; internal dividers are 1px Faint Gold Rule.
 - **Internal Padding:** 24–34px.
-- **Ribbon / marker:** a velvet tag with a 1px gold edge, Cinzel capitals at 10–10.5px, straddling the top edge ("Most popular", "In the oculus").
+- **Ribbon / marker:** a velvet tag with a 1px gold edge, Cinzel capitals at 10–10.5px, straddling the top edge ("Most popular").
 
 ### Navigation
 Sticky velvet bar (90% opacity) with a faint gold rule beneath. The logo medallion plus the "Epic Luminaries" wordmark in Cinzel capitals on the left, section links in Cinzel capitals (12.5px, Soft Ink, gold on hover, no underline), then Sign in and the small gold-leaf Start free plate. Footer links reuse the same label style. Other links underline in gold on hover with a 1px line.
@@ -332,7 +332,7 @@ A small drawn set (arrow, four-point star, heart) on a 24px grid with a single 1
 - **Do** keep every surface on velvet (#050508) with the galaxy fixed behind the whole page.
 - **Do** frame every content block as a recessed niche: 1px gold-rule edge, velvet gap, fainter inner ring.
 - **Do** use the gold-leaf plate only for Start free / Begin free; every other action is the engraved outline button.
-- **Do** mark the current or recommended item by turning the niche's inner ring full gold (the lit frame), and keep a visible marker of who is in the oculus.
+- **Do** mark the current or recommended item by turning the niche's inner ring full gold (the lit frame), so the Luminary in the oculus has its card ringed in gold, with no extra tag.
 - **Do** set quotes and verses in upright Noto Serif 400 at 15px or larger; set original scripture in its own script, Arabic right-to-left.
 - **Do** set plaques, buttons, nav, plan and vow names in Cinzel 700 capitals with 0.12–0.16em tracking.
 - **Do** keep the gold animated logo on its dark round medallion with a gold bezel.

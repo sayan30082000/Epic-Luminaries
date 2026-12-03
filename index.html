@@ -194,12 +194,10 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .lum q{font-family:var(--quote);font-size:15px;line-height:1.6;color:var(--cream);margin:12px 0 0;flex:1;quotes:"“" "”"}
 .lum .talk{margin-top:16px;display:inline-flex;justify-content:center;align-items:center;gap:8px;font-family:var(--engrave);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .lum.lit{box-shadow:0 0 0 1px var(--gold),inset 0 0 0 5px var(--well),inset 0 0 0 6px var(--gold)}
-.lum .now{position:absolute;top:-11px;left:50%;transform:translateX(-50%);display:none;font-family:var(--engrave);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);background:var(--velvet);box-shadow:0 0 0 1px var(--gold);padding:3px 10px;border-radius:2px;white-space:nowrap;z-index:2}
-.lum.lit .now{display:block}
 .lum-more{margin-top:40px;text-align:center}
-@media (max-width:980px){.lum-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:980px){.lum-grid{grid-template-columns:repeat(3,1fr)}.lum .talk{white-space:nowrap;font-size:10.5px;letter-spacing:.08em}}
 @media (max-width:700px) and (min-width:561px){.lum-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
-@media (max-width:560px){.lum-grid{grid-template-columns:1fr;gap:16px}.lum{flex-direction:row;align-items:stretch;gap:14px;padding:10px;border-radius:4px}.lum .pic{flex:none;width:112px;aspect-ratio:auto;align-self:flex-start;height:146px;border-radius:56px 56px 2px 2px}.lum .badge{bottom:6px;font-size:9.5px;padding:3px 7px}.lum .info{padding:4px 2px 4px;text-align:left}.lum q{font-size:14.5px;margin-top:8px}.lum .talk{justify-content:flex-start;margin-top:12px;white-space:nowrap;font-size:10.5px;letter-spacing:.08em}.lum .now{left:66px}}
+@media (max-width:560px){.lum-grid{grid-template-columns:1fr;gap:16px}.lum{flex-direction:row;align-items:stretch;gap:14px;padding:10px;border-radius:4px}.lum .pic{flex:none;width:112px;aspect-ratio:auto;align-self:flex-start;height:146px;border-radius:56px 56px 2px 2px}.lum .badge{bottom:6px;font-size:9.5px;padding:3px 7px}.lum .info{padding:4px 2px 4px;text-align:left}.lum q{font-size:14.5px;margin-top:8px}.lum .talk{justify-content:flex-start;margin-top:12px;white-space:nowrap;font-size:10.5px;letter-spacing:.08em}}
 
 /* ---------- How it works: one gold rail with three stations ---------- */
 .rail{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -759,7 +757,6 @@ function renderLum(){
              : L.filter(l => l.cats.includes(filter) && l.name !== "Genghis Khan");
   grid.innerHTML = list.map(l => `
     <article class="lum${l.name === litName ? " lit" : ""}" data-name="${esc(l.name)}">
-      <span class="now" aria-hidden="true">In the oculus</span>
       <div class="pic"><img src="${img(l.path, 360, 450)}" alt="${esc(l.name)}" loading="lazy">
         <span class="badge ${l.premium?'prem':'free'}">${l.premium?'Premium':'Free'}</span></div>
       <div class="info"><h3>${esc(l.name)}</h3><span class="t">${esc(l.title)}</span>
