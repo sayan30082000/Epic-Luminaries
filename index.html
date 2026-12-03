@@ -288,7 +288,8 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
 .foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
 .byline{display:flex;flex-direction:column;gap:12px;max-width:380px}
 .byline .made{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.lofi-logo{height:16px;width:auto;filter:brightness(0) invert(1)}
+/* LofiStack logo in its brand purple (lilac #B595FF, the purple LofiStack uses on dark grounds): their own logo file used as a mask */
+.lofi-logo{display:inline-block;height:16px;aspect-ratio:110/19;background:#B595FF;-webkit-mask:url("https://lofistack.com/lofistack_dark_nav.png") center/contain no-repeat;mask:url("https://lofistack.com/lofistack_dark_nav.png") center/contain no-repeat}
 .foot nav{display:flex;flex-wrap:wrap;gap:24px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .legal{margin-top:38px;padding-top:18px;border-top:1px solid var(--rule-soft);font-size:13px;color:var(--muted)}
 .wordmark{position:relative;text-align:center;margin-top:44px;line-height:.92;white-space:nowrap;font-size:clamp(38px,11vw,6rem);user-select:none;padding-bottom:.06em;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%)}
@@ -500,7 +501,7 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
       <div class="byline">
         <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">Epic Luminaries</a>
         <p>Wisdom without borders. All sacred texts presented with reverence.</p>
-        <a class="made" href="https://lofistack.com/" target="_blank" rel="noopener">A product of <img class="lofi-logo" src="https://lofistack.com/lofistack_dark_nav.png" alt="LofiStack"></a>
+        <a class="made" href="https://lofistack.com/" target="_blank" rel="noopener">A product of <span class="lofi-logo" role="img" aria-label="LofiStack"></span></a>
       </div>
       <nav aria-label="Footer">
         <a href="#" data-todo="about">About</a><a href="#" data-todo="help">Help</a><a href="#" data-todo="privacy">Privacy</a><a href="#" data-todo="terms">Terms</a><a href="#" data-todo="refund">Refund Policy</a>
