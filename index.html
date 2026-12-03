@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_32,h_32,c_pad,b_transparent/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_192,h_192,c_pad,b_transparent/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_148,h_148,c_pad,b_transparent/w_180,h_180,c_pad,b_rgb:0E0C14/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
-<meta name="theme-color" content="#4914AF">
+<meta name="theme-color" content="#050508">
 <script>
-  // Theme before first paint: saved choice, else the device setting.
+  // Theme before first paint: saved choice, else dark (the app's black + gold look).
   (function () {
     var t = null;
     try { t = localStorage.getItem("el-theme"); } catch (e) {}
-    if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (t !== "light" && t !== "dark") t = "dark";
     document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
@@ -28,30 +28,29 @@
   Links into the app are set in APP (script at the bottom) — confirm routes before launch.
 -->
 <style>
-/* ---------- LofiStack tokens ---------- */
+/* ---------- Colour tokens: black + gold, as in the Epic Luminaries app ---------- */
+/* light theme (cream + gold); dark is the default and is set on <html> */
 :root{
-  --primary:#4914AF; --deep:#351366; --lilac:#B595FF; --soft:#EADAFF; --spark:#0FA8A5;
-  --bg:#F7F6FA; --bg-deep:#F1EFF6; --surface:#FFFFFF; --ink:#1D1927; --ink-soft:#4A4458; --muted:#8A8497; --line:#1D19271A;
-  --accent:var(--primary); --on-accent:#FFFFFF; --accent-tint:#4914AF14;
-  --hero-grad:linear-gradient(180deg,#F7F6FA 0%,#F1EFF6 30%,#EDE6FF 62%,#F3EFFB 100%);
-  --header:#F7F6FAd9; --shadow:0 18px 50px -28px #351366550;
+  --primary:#9C6F16; --deep:#6E5110; --lilac:#C99A3C; --soft:#F3E3B5; --spark:#0097B8;
+  --bg:#FAF6EC; --bg-deep:#F3ECDC; --surface:#FFFFFF; --ink:#16120A; --ink-soft:#4A4234; --muted:#857A66; --line:#16120A1A;
+  --accent:var(--primary); --on-accent:#FFFDF7; --accent-tint:#9C6F1614;
+  --hero-grad:linear-gradient(180deg,#FAF6EC 0%,#F6EEDB 40%,#F1E4C4 78%,#F7F1E3 100%);
+  --header:#FAF6ECd9; --shadow:0 18px 50px -28px #6E511066;
   --font:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --serif:"Instrument Serif",Georgia,serif;
   --radius:22px; --max:1180px;
   color-scheme:light;
 }
+/* dark theme: the app's near-black #050508, gold #D4A84B, cream #F5F0E6, cyan #00D4FF */
 :root[data-theme="dark"]{
-  --bg:#0E0C14; --bg-deep:#15121D; --surface:#1A1624; --ink:#F5F5F5; --ink-soft:#C9C3D6; --muted:#8A8497; --line:#FFFFFF1A;
-  --accent:#B595FF; --on-accent:#1D1927; --accent-tint:#B595FF1A;
-  --hero-grad:radial-gradient(ellipse 80% 60% at 70% 30%,#4914AF40,transparent 70%),linear-gradient(180deg,#0E0C14,#120E1C);
-  --header:#0E0C14d9; --shadow:0 18px 50px -24px #000000aa;
+  --primary:#D4A84B; --deep:#8A6A22; --lilac:#D4A84B; --soft:#F3E3B5; --spark:#00D4FF;
+  --bg:#050508; --bg-deep:#0B0B10; --surface:#111117; --ink:#F5F0E6; --ink-soft:#CFC6B4; --muted:#8C8473; --line:#F5F0E61A;
+  --accent:#D4A84B; --on-accent:#140F04; --accent-tint:#D4A84B1A;
+  --hero-grad:radial-gradient(ellipse 80% 60% at 70% 30%,#D4A84B24,transparent 70%),linear-gradient(180deg,#050508,#0A0A0F);
+  --header:#050508d9; --shadow:0 18px 50px -24px #000000cc;
   color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-  --bg:#0E0C14; --bg-deep:#15121D; --surface:#1A1624; --ink:#F5F5F5; --ink-soft:#C9C3D6; --line:#FFFFFF1A;
-  --accent:#B595FF; --on-accent:#1D1927; --accent-tint:#B595FF1A; --header:#0E0C14d9; color-scheme:dark;
-}}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -77,11 +76,11 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .btn-primary:hover{background:var(--deep);border-color:var(--deep);color:#fff}
-:root[data-theme="dark"] .btn-primary:hover{background:#cbb5ff;border-color:#cbb5ff;color:var(--on-accent)}
+:root[data-theme="dark"] .btn-primary:hover{background:#E6C06A;border-color:#E6C06A;color:var(--on-accent)}
 .btn-ghost{border-color:var(--ink);color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:var(--bg)}
 .btn-tag{border-color:var(--lilac);color:var(--accent);padding:6px 12px;font-size:11px}
-.btn-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--spark);box-shadow:0 0 0 3px #0FA8A533}
+.btn-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--spark);box-shadow:0 0 0 3px color-mix(in srgb,var(--spark) 25%,transparent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 
 /* nav */
@@ -89,7 +88,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:500;letter-spacing:.14em;color:var(--ink);font-size:13px;white-space:nowrap}
 /* logo: dark medallion so the gold GIF animation (light sweep, then the name writing in) shows like on the app */
-.brand img{width:40px;height:40px;object-fit:contain;padding:3px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2A2238,#0E0C14 70%);box-shadow:0 0 0 1px #D4A84B55,0 4px 14px -6px #0E0C14aa}
+.brand img{width:40px;height:40px;object-fit:contain;padding:3px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1E1A12,#050508 70%);box-shadow:0 0 0 1px #D4A84B66,0 4px 14px -6px #000a}
 .nav-links{display:flex;gap:26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .nav-links a:hover{color:var(--accent)}
 .nav-cta{display:flex;gap:8px;align-items:center}
@@ -126,7 +125,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 /* hero orbit: positions are set by script (rotating ring + one person in the centre) */
 .constellation{position:relative;aspect-ratio:1/1;max-width:540px;margin-left:auto;width:100%}
 .constellation::before{content:"";position:absolute;inset:9.5%;border-radius:50%;border:1px dashed var(--lilac);opacity:.7}
-.constellation::after{content:"";position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#B595FF66,#B595FF14 55%,transparent 70%);filter:blur(8px)}
+.constellation::after{content:"";position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,#D4A84B55,#D4A84B12 55%,transparent 70%);filter:blur(8px)}
 .orb{position:absolute;left:0;top:0;border-radius:50%;overflow:hidden;border:2px solid var(--surface);background:var(--surface);box-shadow:0 10px 30px -12px #0008,0 0 0 1px var(--lilac);transform-origin:50% 50%;will-change:transform;z-index:1}
 .orb img{width:100%;height:100%;object-fit:cover;display:block}
 .orb.center{box-shadow:var(--shadow),0 0 0 2px var(--accent),0 0 46px -6px var(--lilac)}
@@ -192,9 +191,9 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 .lum:hover{transform:translateY(-4px);border-color:var(--lilac)}
 .lum .pic{aspect-ratio:1/1;background:var(--bg-deep);position:relative}
 .lum .pic img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#FFFFFFE6;color:#1D1927}
+.badge{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#FFFDF7E6;color:#16120A}
 .badge.free::before{content:"● ";color:var(--spark)}
-.badge.prem{background:var(--primary);color:#fff}
+.badge.prem{background:var(--primary);color:var(--on-accent)}
 .lum .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:3px;flex:1}
 .lum h3{font-size:17px;letter-spacing:-.02em}
 .lum .t{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -229,21 +228,21 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 @keyframes wave{0%,100%{height:4px}50%{height:16px}}
 @media (max-width:900px){.convo-grid{grid-template-columns:1fr}}
 
-/* memorial — deep brand band in both themes */
-.memorial{background:radial-gradient(ellipse 70% 80% at 20% 0%,#4914AF,transparent 70%),#1F0E40;color:#D9CCF2}
-.memorial .mark{color:#D9CCF2}
-.memorial .mark i{color:#fff;background:radial-gradient(circle at 50% 40%,#B595FF33,transparent 75%)}
-.memorial h2{color:#fff}
-.memorial h2 em{color:var(--lilac)}
+/* memorial — warm black + gold band in both themes */
+.memorial{background:radial-gradient(ellipse 70% 80% at 20% 0%,#D4A84B30,transparent 70%),#0B0905;color:#E8DFCC}
+.memorial .mark{color:#E8DFCC}
+.memorial .mark i{color:#E6C06A;background:radial-gradient(circle at 50% 40%,#D4A84B33,transparent 75%);box-shadow:inset 0 0 0 1px #D4A84B99,0 0 22px -6px #D4A84B}
+.memorial h2{color:#F5F0E6}
+.memorial h2 em{color:#E2BE6A}
 .mem-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .mem-list{list-style:none;display:grid;gap:12px;margin:28px 0 32px}
 .mem-list li{display:flex;gap:12px;font-size:15px}
-.mem-list li::before{content:"✦";color:var(--lilac);flex:none}
-.memorial .btn-primary{background:#fff;color:#1D1927;border-color:#fff}
-.memorial .btn-primary:hover{background:var(--lilac);border-color:var(--lilac);color:#1D1927}
-.consent{background:#FFFFFF0F;border:1px solid #FFFFFF26;border-radius:var(--radius);padding:26px}
-.consent h3{font-size:18px;margin-bottom:12px;color:#fff}
-.consent p{font-size:14.5px;margin-bottom:10px;color:#CBBFE3}
+.mem-list li::before{content:"✦";color:#D4A84B;flex:none}
+.memorial .btn-primary{background:#D4A84B;color:#140F04;border-color:#D4A84B}
+.memorial .btn-primary:hover{background:#E6C06A;border-color:#E6C06A;color:#140F04}
+.consent{background:#F5F0E60D;border:1px solid #D4A84B33;border-radius:var(--radius);padding:26px}
+.consent h3{font-size:18px;margin-bottom:12px;color:#F5F0E6}
+.consent p{font-size:14.5px;margin-bottom:10px;color:#D8CDB6}
 @media (max-width:900px){.mem-grid{grid-template-columns:1fr}}
 
 /* trust */
@@ -303,10 +302,10 @@ footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow
 .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 /* footer wordmark: "Epic" solid + "Luminaries" as rising light, fading into the page edge */
 .wordmark{position:relative;isolation:isolate;text-align:center;margin-top:44px;line-height:.92;white-space:nowrap;font-size:clamp(38px,12.4vw,158px);user-select:none;padding-bottom:.06em;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%)}
-.wordmark::before{content:"";position:absolute;left:50%;bottom:-30%;width:72%;height:120%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,#B595FF66,transparent 66%);filter:blur(12px);z-index:-1}
+.wordmark::before{content:"";position:absolute;left:50%;bottom:-30%;width:72%;height:120%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,#D4A84B55,transparent 66%);filter:blur(12px);z-index:-1}
 .wordmark .w1{font-family:var(--font);font-weight:600;letter-spacing:-.05em;color:var(--ink)}
-.wordmark .w2{font-family:var(--serif);font-style:italic;letter-spacing:-.01em;padding-right:.08em;background:linear-gradient(100deg,var(--primary) 8%,var(--lilac) 58%,#E4D6FF 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
-:root[data-theme="dark"] .wordmark .w2{background-image:linear-gradient(100deg,#8F6BFF 8%,var(--lilac) 52%,#F3ECFF 92%)}
+.wordmark .w2{font-family:var(--serif);font-style:italic;letter-spacing:-.01em;padding-right:.08em;background:linear-gradient(100deg,#8A6A22 8%,#C99A3C 50%,#E2BE6A 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] .wordmark .w2{background-image:linear-gradient(100deg,#B8862B 8%,#D4A84B 50%,#FFF0C2 92%)}
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}

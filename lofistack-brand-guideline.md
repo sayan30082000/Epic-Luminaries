@@ -3,7 +3,25 @@
 Source: https://lofistack.com/ — tokens read from the live site's CSS on 2026-12-02.
 Epic Luminaries is a LofiStack product, so its landing page (`index.html`) uses this system.
 
-## Colour
+> **Update 2026-12-03 — colours now follow the Epic Luminaries app, not LofiStack.**
+> The landing page keeps LofiStack's fonts, buttons and layout patterns, but its colours are the app's
+> black and gold. Dark is the default theme; the theme button switches to a cream-and-gold light theme.
+> The LofiStack purple palette in the "Colour" section below is kept for reference only.
+>
+> | Role | Dark (default) | Light |
+> |---|---|---|
+> | Background | #050508 | #FAF6EC |
+> | Alternate background | #0B0B10 | #F3ECDC |
+> | Card | #111117 | #FFFFFF |
+> | Text | #F5F0E6 (cream) | #16120A |
+> | Body text | #CFC6B4 | #4A4234 |
+> | Accent, buttons | **#D4A84B** (gold), dark text #140F04 | #9C6F16 (deep gold), cream text |
+> | Hover | #E6C06A | #6E5110 |
+> | Decorative gold (rings, stars, glows) | #D4A84B | #C99A3C |
+> | Spark (tiny dots) | #00D4FF (cyan) | #0097B8 |
+> | Memorials band (both themes) | #0B0905 with a gold glow, gold #E2BE6A accent words | same |
+
+## Colour (LofiStack, for reference)
 
 ### Brand
 | Token | Hex | Use |
