@@ -32,9 +32,11 @@
 /* light theme (cream + gold); dark is the default and is set on <html> */
 :root{
   --primary:#9C6F16; --deep:#6E5110; --lilac:#C99A3C; --soft:#F3E3B5; --spark:#0097B8;
-  --bg:#FAF6EC; --bg-deep:#F3ECDC; --surface:#FFFFFF; --ink:#16120A; --ink-soft:#4A4234; --muted:#857A66; --line:#16120A1A;
+  --bg:#FAF6EC; --bg-deep:#F3ECDC; --surface:#FFFFFFD9; --ink:#16120A; --ink-soft:#4A4234; --muted:#857A66; --line:#16120A1A;
   --accent:var(--primary); --on-accent:#FFFDF7; --accent-tint:#9C6F1614;
-  --hero-grad:linear-gradient(180deg,#FAF6EC 0%,#F6EEDB 40%,#F1E4C4 78%,#F7F1E3 100%);
+  --nebula:radial-gradient(ellipse 55% 40% at 12% 18%,#E3D3F566,transparent 70%),radial-gradient(ellipse 50% 38% at 88% 30%,#F1DDA880,transparent 70%),
+    radial-gradient(ellipse 65% 45% at 70% 88%,#D6E6F266,transparent 70%),radial-gradient(ellipse 40% 30% at 30% 62%,#F4D9C855,transparent 70%);
+  --star:#8A6A22; --star-gold:#B8862B; --star-cool:#4F7C9A;
   --header:#FAF6ECd9; --shadow:0 18px 50px -28px #6E511066;
   --font:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -45,9 +47,11 @@
 /* dark theme: the app's near-black #050508, gold #D4A84B, cream #F5F0E6, cyan #00D4FF */
 :root[data-theme="dark"]{
   --primary:#D4A84B; --deep:#8A6A22; --lilac:#D4A84B; --soft:#F3E3B5; --spark:#00D4FF;
-  --bg:#050508; --bg-deep:#0B0B10; --surface:#111117; --ink:#F5F0E6; --ink-soft:#CFC6B4; --muted:#8C8473; --line:#F5F0E61A;
+  --bg:#050508; --bg-deep:#0B0B10; --surface:#111117D9; --ink:#F5F0E6; --ink-soft:#CFC6B4; --muted:#8C8473; --line:#F5F0E61A;
   --accent:#D4A84B; --on-accent:#140F04; --accent-tint:#D4A84B1A;
-  --hero-grad:radial-gradient(ellipse 80% 60% at 70% 30%,#D4A84B24,transparent 70%),linear-gradient(180deg,#050508,#0A0A0F);
+  --nebula:radial-gradient(ellipse 55% 40% at 12% 18%,#3B2A6B59,transparent 70%),radial-gradient(ellipse 50% 38% at 88% 30%,#D4A84B26,transparent 70%),
+    radial-gradient(ellipse 65% 45% at 70% 88%,#0E4B6B47,transparent 70%),radial-gradient(ellipse 40% 30% at 30% 62%,#6B2A5A33,transparent 70%);
+  --star:#F5F0E6; --star-gold:#E2BE6A; --star-cool:#9FE8FF;
   --header:#050508d9; --shadow:0 18px 50px -24px #000000cc;
   color-scheme:dark;
 }
@@ -55,6 +59,19 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink-soft);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s,color .35s}
+/* galaxy backdrop: fixed behind the whole page (nebula glows + star canvases + a shooting star) */
+.galaxy{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--nebula),var(--bg);transition:background .4s}
+.galaxy::before{content:"";position:absolute;inset:-20%;background:var(--nebula);opacity:.55;animation:nebula-drift 90s ease-in-out infinite alternate}
+@keyframes nebula-drift{to{transform:translate(4%,-3%) rotate(6deg) scale(1.06)}}
+.galaxy canvas{position:absolute;inset:0;width:100%;height:100%}
+.galaxy .tw1{animation:twinkle-a 4.2s ease-in-out infinite}
+.galaxy .tw2{animation:twinkle-a 5.6s ease-in-out -2.3s infinite}
+@keyframes twinkle-a{50%{opacity:.15}}
+.galaxy .shoot{position:absolute;top:12%;left:-10%;width:160px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--star-gold),#fff);opacity:0;transform:rotate(-18deg);animation:shoot 11s linear 3s infinite}
+.galaxy .shoot.s2{top:34%;animation-duration:17s;animation-delay:9s}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-18deg)}2%{opacity:1}9%{opacity:0;transform:translate(70vw,-23vw) rotate(-18deg)}100%{opacity:0;transform:translate(70vw,-23vw) rotate(-18deg)}}
+:root:not([data-theme="dark"]) .galaxy .shoot{display:none}
+@media (prefers-reduced-motion:reduce){.galaxy::before,.galaxy .tw1,.galaxy .tw2,.galaxy .shoot{animation:none}.galaxy .shoot{display:none}}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -103,16 +120,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 @media (max-width:480px){.signin{display:none}.brand{font-size:11px;letter-spacing:.08em}.brand img{width:34px;height:34px;padding:2px}.nav-cta .btn{padding:10px 14px;font-size:11px}.theme-btn{width:36px;height:36px}}
 
 /* hero */
-.hero{padding:48px 0 72px;background:var(--hero-grad);overflow:hidden}
-/* scattered starfield (Epic Luminaries) instead of a uniform grid */
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;background-image:
- radial-gradient(1.6px 1.6px at 6% 18%,var(--lilac) 50%,transparent 52%),radial-gradient(1px 1px at 14% 62%,var(--lilac) 50%,transparent 52%),
- radial-gradient(2.2px 2.2px at 27% 9%,var(--accent) 50%,transparent 52%),radial-gradient(1px 1px at 38% 78%,var(--lilac) 50%,transparent 52%),
- radial-gradient(1.4px 1.4px at 47% 30%,var(--lilac) 50%,transparent 52%),radial-gradient(1px 1px at 55% 88%,var(--accent) 50%,transparent 52%),
- radial-gradient(2px 2px at 66% 14%,var(--lilac) 50%,transparent 52%),radial-gradient(1.2px 1.2px at 74% 56%,var(--lilac) 50%,transparent 52%),
- radial-gradient(1px 1px at 83% 8%,var(--accent) 50%,transparent 52%),radial-gradient(1.8px 1.8px at 91% 70%,var(--lilac) 50%,transparent 52%),
- radial-gradient(1px 1px at 97% 34%,var(--lilac) 50%,transparent 52%),radial-gradient(1.3px 1.3px at 21% 40%,var(--accent) 50%,transparent 52%);
- mask-image:linear-gradient(180deg,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+.hero{padding:48px 0 72px;overflow:hidden}
 .hero .mark{margin-bottom:26px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative}
 .hero h1{font-size:clamp(40px,6vw,76px);margin-bottom:24px}
@@ -137,7 +145,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 @media (max-width:900px){.hero{padding-top:24px}.hero-grid{grid-template-columns:1fr;gap:28px}.constellation{order:-1;margin:0 auto;max-width:400px}}
 
 /* faith strip */
-.faiths{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.faiths{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .faith-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .faith{display:flex;align-items:center;gap:12px}
 .faith .dot{width:10px;height:10px;border-radius:50%;flex:none}
@@ -159,7 +167,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 @media (max-width:860px){.pillars{grid-template-columns:1fr}}
 
 /* sacred texts */
-.alt{background:var(--bg-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alt{}
 .texts-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
 .tab{padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);background:var(--surface);transition:.2s}
@@ -228,21 +236,17 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 @keyframes wave{0%,100%{height:4px}50%{height:16px}}
 @media (max-width:900px){.convo-grid{grid-template-columns:1fr}}
 
-/* memorial — warm black + gold band in both themes */
-.memorial{background:radial-gradient(ellipse 70% 80% at 20% 0%,#D4A84B30,transparent 70%),#0B0905;color:#E8DFCC}
-.memorial .mark{color:#E8DFCC}
-.memorial .mark i{color:#E6C06A;background:radial-gradient(circle at 50% 40%,#D4A84B33,transparent 75%);box-shadow:inset 0 0 0 1px #D4A84B99,0 0 22px -6px #D4A84B}
-.memorial h2{color:#F5F0E6}
-.memorial h2 em{color:#E2BE6A}
+/* memorial — same galaxy background as the rest of the page */
+.memorial{color:var(--ink-soft)}
+.memorial h2 em{color:var(--accent)}
 .mem-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .mem-list{list-style:none;display:grid;gap:12px;margin:28px 0 32px}
 .mem-list li{display:flex;gap:12px;font-size:15px}
-.mem-list li::before{content:"✦";color:#D4A84B;flex:none}
-.memorial .btn-primary{background:#D4A84B;color:#140F04;border-color:#D4A84B}
-.memorial .btn-primary:hover{background:#E6C06A;border-color:#E6C06A;color:#140F04}
-.consent{background:#F5F0E60D;border:1px solid #D4A84B33;border-radius:var(--radius);padding:26px}
-.consent h3{font-size:18px;margin-bottom:12px;color:#F5F0E6}
-.consent p{font-size:14.5px;margin-bottom:10px;color:#D8CDB6}
+.mem-list li::before{content:"✦";color:var(--lilac);flex:none}
+
+.consent{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.consent h3{font-size:18px;margin-bottom:12px;color:var(--ink)}
+.consent p{font-size:14.5px;margin-bottom:10px;color:var(--ink-soft)}
 @media (max-width:900px){.mem-grid{grid-template-columns:1fr}}
 
 /* trust */
@@ -313,6 +317,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow
 </style>
 </head>
 <body>
+<div class="galaxy" aria-hidden="true"><canvas class="st0"></canvas><canvas class="tw1"></canvas><canvas class="tw2"></canvas><span class="shoot"></span><span class="shoot s2"></span></div>
 
 <!-- 1 · NAV -->
 <header>
@@ -572,6 +577,38 @@ footer{border-top:1px solid var(--line);padding:48px 0 0;font-size:14px;overflow
 </footer>
 
 <script>
+/* ---------- Galaxy star field ---------- */
+(() => {
+  const layers = [...document.querySelectorAll(".galaxy canvas")];
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // stable stars between redraws
+  const draw = () => {
+    seed = 7;
+    const w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    const css = getComputedStyle(document.documentElement);
+    const col = [css.getPropertyValue("--star").trim(), css.getPropertyValue("--star-gold").trim(), css.getPropertyValue("--star-cool").trim()];
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    const ctxs = layers.map(c => { c.width = w * dpr; c.height = h * dpr; const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); return g; });
+    const n = Math.round(w * h / (dark ? 2600 : 4200));
+    for (let i = 0; i < n; i++) {
+      const x = rand() * w, y = rand() * h, r = Math.pow(rand(), 3) * 1.5 + .35, pick = rand();
+      const c = pick < .72 ? col[0] : pick < .92 ? col[1] : col[2];
+      const g = ctxs[i % 5 === 0 ? 1 : i % 7 === 0 ? 2 : 0];
+      g.globalAlpha = (dark ? .45 : .25) + rand() * (dark ? .55 : .3);
+      g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      if (r > 1.45 && dark) {                                    // a few bright stars get a soft glow + glint
+        const gr = g.createRadialGradient(x, y, 0, x, y, r * 6);
+        gr.addColorStop(0, c); gr.addColorStop(1, "transparent");
+        g.globalAlpha = .35; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 6, 0, Math.PI * 2); g.fill();
+        g.globalAlpha = .5; g.fillRect(x - r * 4, y - .3, r * 8, .6); g.fillRect(x - .3, y - r * 4, .6, r * 8);
+      }
+    }
+  };
+  draw();
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 200); });
+  new MutationObserver(draw).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+})();
+
 /* ---------- Theme button ---------- */
 const root = document.documentElement, themeBtn = document.getElementById("theme-btn");
 function syncThemeBtn(){
