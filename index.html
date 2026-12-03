@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050508">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@500&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Hebrew:wght@500&family=Noto+Serif:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@500&family=Noto+Serif+Devanagari:wght@500&family=Noto+Serif+Hebrew:wght@500&family=Noto+Serif:wght@400;500&display=swap" rel="stylesheet">
 <!--
   DRAFT landing page for Epic Luminaries, styled with the LofiStack brand system.
   Brand tokens: lofistack-brand-guideline.md
@@ -32,6 +32,7 @@
   --font:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --serif:"Instrument Serif",Georgia,serif;
+  --quote:"Noto Serif",Georgia,"Times New Roman",serif;   /* readable serif for quotes and verses */
   --radius:22px; --max:1180px;
   color-scheme:dark;
 }
@@ -157,7 +158,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 .original[lang="he"]{font-family:"Noto Serif Hebrew",serif;direction:rtl;text-align:right}
 .original[lang="sa"]{font-family:"Noto Serif Devanagari",serif}
 .original[lang="grc"],.original[lang="pi"]{font-family:"Noto Serif",serif;font-size:23px}
-.translation{font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.3;color:var(--ink);margin-bottom:24px}
+.translation{font-family:var(--quote);font-style:normal;font-weight:400;font-size:21px;line-height:1.55;color:var(--ink);margin-bottom:24px}
 .context{border-left:2px solid var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);padding:16px 18px;border-radius:0 14px 14px 0;font-size:14.5px}
 .context .tag{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tone);margin-bottom:6px}
 .sample-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-top:14px}
@@ -178,11 +179,11 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 .lum .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:3px;flex:1}
 .lum h3{font-size:17px;letter-spacing:-.02em}
 .lum .t{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.lum q{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink);margin-top:10px;line-height:1.25;flex:1}
+.lum q{font-family:var(--quote);font-style:normal;font-weight:400;font-size:15px;color:var(--ink);margin-top:10px;line-height:1.6;flex:1}
 .lum .talk{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .lum-more{margin-top:32px;text-align:center}
 @media (max-width:980px){.lum-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:700px){.lum-grid{grid-template-columns:repeat(2,1fr);gap:12px}.lum q{font-size:16px}}
+@media (max-width:700px){.lum-grid{grid-template-columns:repeat(2,1fr);gap:12px}.lum q{font-size:14px;line-height:1.55}}
 
 /* how */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;counter-reset:s}
@@ -201,7 +202,7 @@ header{position:sticky;top:0;z-index:30;background:var(--header);backdrop-filter
 .chat-head span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .msg{max-width:86%;padding:13px 16px;border-radius:18px;font-size:15px;line-height:1.5}
 .msg.you{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}
-.msg.them{align-self:flex-start;background:var(--bg-deep);border:1px solid var(--line);border-bottom-left-radius:4px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35;color:var(--ink)}
+.msg.them{align-self:flex-start;background:var(--bg-deep);border:1px solid var(--line);border-bottom-left-radius:4px;font-family:var(--quote);font-style:normal;font-weight:400;font-size:16px;line-height:1.6;color:var(--ink)}
 .voice{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .voice i{display:inline-flex;gap:2px;align-items:center;height:16px}
 .voice i span{width:3px;background:var(--accent);border-radius:2px;animation:wave 1.2s ease-in-out infinite}
