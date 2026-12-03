@@ -27,7 +27,7 @@ Along the way, the page builds trust before asking for anything: it shows how th
 ## Features
 
 - 14 sections: hero, faith strip, sacred-text reader, Luminaries gallery with filters, how it works, sample conversation, memorials, promise, pricing (monthly/yearly), FAQ, final call to action, footer
-- Light and dark themes with a toggle in the header (follows the device setting until the visitor picks one)
+- Black-and-gold theme on one galaxy background: drifting gold nebula, twinkling stars and shooting stars behind every section
 - Responsive down to phone width
 - Real portraits and scripture data from the live app
 
