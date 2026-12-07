@@ -968,22 +968,18 @@ function layoutRing(instant){
 }
 const turnTo = i => { active = (i + PLANS.length) % PLANS.length; layoutRing(); };
 
-/* the ring moves on its own: one plan forward every few seconds while it is on screen.
-   It holds while the pointer is over it or focus is inside, and never runs for reduced motion. */
-const ringReduce = matchMedia("(prefers-reduced-motion: reduce)");
-let autoT = null, ringSeen = false, ringHover = false, ringFocus = false, ringDrag = false;
+/* the ring keeps moving on its own: one plan forward every 2.8 seconds while it is on screen.
+   It only holds while a card is being dragged, or while a keyboard user is focused inside it. */
+let autoT = null, ringSeen = false, ringKeys = false, ringDrag = false;
 function autoplay(){
   clearInterval(autoT); autoT = null;
-  if (ringReduce.matches || !ringSeen || ringHover || ringFocus || ringDrag) return;
-  autoT = setInterval(() => { if (!document.hidden) turnTo(active + 1); }, 3200);
+  if (!ringSeen || ringKeys || ringDrag) return;
+  autoT = setInterval(() => { if (!document.hidden) turnTo(active + 1); }, 2800);
 }
 const userTurn = i => { turnTo(i); autoplay(); };                  // a turn by the visitor restarts the timer
-new IntersectionObserver(es => { ringSeen = es[0].isIntersecting; autoplay(); }, {threshold: .35}).observe(stage);
-stage.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { ringHover = true; autoplay(); } });
-stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { ringHover = false; autoplay(); } });
-stage.addEventListener("focusin", () => { ringFocus = true; autoplay(); });
-stage.addEventListener("focusout", e => { if (!stage.contains(e.relatedTarget)) { ringFocus = false; autoplay(); } });
-ringReduce.addEventListener("change", autoplay);
+new IntersectionObserver(es => { ringSeen = es[0].isIntersecting; autoplay(); }, {threshold: .25}).observe(stage);
+stage.addEventListener("focusin", e => { ringKeys = e.target.matches(":focus-visible"); autoplay(); });
+stage.addEventListener("focusout", e => { if (!stage.contains(e.relatedTarget)) { ringKeys = false; autoplay(); } });
 
 /* the ring follows a drag (mouse or finger) and settles on the nearest plan when let go */
 let dragX = null, dragDx = 0, dragged = false;
