@@ -217,6 +217,36 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .station p{font-size:15.5px;max-width:30ch;margin:0 auto}
 @media (max-width:760px){.rail{grid-template-columns:1fr;gap:34px}.rail::before{top:0;bottom:0;left:30px;right:auto;width:1px;height:auto}.station{display:grid;grid-template-columns:62px 1fr;column-gap:20px;text-align:left;padding:0}.station .knob{margin:0;grid-row:span 2}.station p{margin:0}}
 
+/* ---------- The journey: how it works, conversation, memorials and promise as ONE section.
+   On wide screens it pins under the header and shifts from step to step as you scroll;
+   on narrow or short screens, and for reduced motion, the four steps simply stack. ---------- */
+.journey{position:relative;padding:0}
+.j-rail{display:none}
+.j-panel{padding:88px 0 96px;position:relative}
+.journey.pinned .j-sep{display:none}
+.journey.pinned .j-pin{position:sticky;top:var(--hdr,72px);height:calc(100vh - var(--hdr,72px));display:flex;flex-direction:column;overflow:hidden}
+.journey.pinned .j-rail{display:block;flex:none;width:100%;padding-top:26px}
+.journey.pinned .j-stage{position:relative;flex:1;min-height:0}
+.journey.pinned .j-panel{position:absolute;inset:0;padding:10px 0 22px;display:flex;align-items:center;opacity:0;visibility:hidden;transform:translateY(56px) scale(.98);filter:blur(8px);transition:opacity .5s ease,transform .8s cubic-bezier(.22,1,.36,1),filter .5s ease,visibility 0s linear .8s}
+.journey.pinned .j-panel.past{transform:translateY(-56px) scale(.98)}
+.journey.pinned .j-panel.on{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:.15s,.15s,.15s,0s}
+.journey.pinned .j-panel > .wrap{width:100%}
+.journey.pinned .rail{margin-top:46px}
+.journey.pinned .charter{margin-top:30px}
+.journey.pinned .vow{padding:18px 0}
+/* the step rail: a gold signal line that fills as you go, one diamond per step */
+.j-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;max-width:880px;margin:0 auto}
+.j-steps::before,.j-steps::after{content:"";position:absolute;top:7px;left:12.5%;height:1px}
+.j-steps::before{right:12.5%;background:var(--rule-soft)}
+.j-steps::after{width:calc(75% * var(--p,0));background:linear-gradient(90deg,var(--gold-old),var(--gold-hi));box-shadow:0 0 10px #D4A84B99}
+.j-steps li{display:flex;justify-content:center;padding:0 6px}
+.j-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;font-family:var(--engrave);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .3s ease}
+.j-step::before{content:"";width:9px;height:9px;margin-top:3px;transform:rotate(45deg);background:var(--velvet);box-shadow:0 0 0 1px var(--gold-old);transition:background-color .3s ease,box-shadow .3s ease}
+.j-step:hover{color:var(--cream)}
+.j-step.done::before{background:var(--gold-old);box-shadow:0 0 0 1px var(--gold)}
+.j-step.on{color:var(--gold-hi)}
+.j-step.on::before{background:var(--gold-hi);box-shadow:0 0 0 1px var(--gold-hi),0 0 0 5px #D4A84B26,0 0 14px #D4A84BAA}
+
 /* ---------- A sample conversation ---------- */
 .convo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
 .chat{padding:24px;border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame);display:flex;flex-direction:column;gap:14px}
@@ -408,71 +438,79 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
 
 <div class="drawer" aria-hidden="true"></div>
 
-<section aria-labelledby="how-title">
-  <div class="wrap">
-    <h2 id="how-title" class="center">From first question to <em>daily practice.</em></h2>
-    <ol class="rail" style="list-style:none">
-      <li class="station"><span class="knob" aria-hidden="true">I</span><h3>Choose where to begin</h3><p>Open a scripture, or pick a Luminary whose life speaks to what you're going through.</p></li>
-      <li class="station"><span class="knob" aria-hidden="true">II</span><h3>Ask anything</h3><p>Type or speak. Ask about a verse, a decision, grief, purpose. Answers come in their voice and spirit.</p></li>
-      <li class="station"><span class="knob" aria-hidden="true">III</span><h3>Go deeper over time</h3><p>Your reading progress and conversations stay with you, so every visit picks up where you left off.</p></li>
-    </ol>
-  </div>
-</section>
-
-<div class="drawer" aria-hidden="true"></div>
-
-<section aria-labelledby="convo-title">
-  <div class="wrap convo-grid">
-    <div>
-      <h2 id="convo-title">Answers that come <em>in their own voice.</em></h2>
-      <p class="lead">Each Luminary answers from their own life, writings and era: gently, personally, and in their own voice on Scholar and Sage plans.</p>
+<section class="journey" id="journey" aria-label="How it works, conversations, memorials and our promise">
+  <div class="j-pin">
+    <div class="j-rail wrap">
+      <ol class="j-steps" aria-label="Steps">
+        <li><button type="button" class="j-step" data-step="0">How it works</button></li>
+        <li><button type="button" class="j-step" data-step="1">In their voice</button></li>
+        <li><button type="button" class="j-step" data-step="2">Memorials</button></li>
+        <li><button type="button" class="j-step" data-step="3">Our promise</button></li>
+      </ol>
     </div>
-    <div class="chat" aria-label="Sample conversation">
-      <div class="chat-head" id="chat-head"></div>
-      <div class="msg you">I keep worrying about things I can't control. How do you deal with that?</div>
-      <div class="msg them">“Ask first: is this within my power? If it is, act, and act well. If it is not, let it pass like weather. You have power over your mind, not outside events.”</div>
-      <div class="msg you">That's hard to do on a bad day.</div>
-      <div class="msg them">“It was hard for me too, on the frontier, in the cold. That is why I wrote it down each morning. Begin with one thing today that is yours to do.”</div>
-      <div class="voice"><svg viewBox="0 0 42 16" aria-hidden="true"><path d="M2 8h0M7 5v6M12 2v12M17 6v4M22 3v10M27 6v4M32 4v8M37 7v2"/></svg> A sample conversation. Voice is on Scholar and Sage.</div>
+    <div class="j-stage">
+    <div class="j-panel" id="how" role="group" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title" class="center">From first question to <em>daily practice.</em></h2>
+        <ol class="rail" style="list-style:none">
+          <li class="station"><span class="knob" aria-hidden="true">I</span><h3>Choose where to begin</h3><p>Open a scripture, or pick a Luminary whose life speaks to what you're going through.</p></li>
+          <li class="station"><span class="knob" aria-hidden="true">II</span><h3>Ask anything</h3><p>Type or speak. Ask about a verse, a decision, grief, purpose. Answers come in their voice and spirit.</p></li>
+          <li class="station"><span class="knob" aria-hidden="true">III</span><h3>Go deeper over time</h3><p>Your reading progress and conversations stay with you, so every visit picks up where you left off.</p></li>
+        </ol>
+      </div>
     </div>
-  </div>
-</section>
-
-<div class="drawer" aria-hidden="true"></div>
-
-<section id="memorials" aria-labelledby="mem-title">
-  <div class="wrap mem-grid">
-    <div>
-      <h2 id="mem-title">Their warmth. Their words. <em>One more conversation.</em></h2>
-      <p class="lead">Share a photo, a few memories and voice recordings of someone you've lost. Epic Luminaries creates a gentle, private tribute that listens and answers the way they might have.</p>
-      <ul class="mem-list">
-        <li><svg class="i"><use href="#i-star"/></svg>A Memorial Corner is included on the free plan</li>
-        <li><svg class="i"><use href="#i-star"/></svg>Memorial souls you can talk with on Scholar and Sage</li>
-        <li><svg class="i"><use href="#i-star"/></svg>Voice memorials on Sage, from recordings you provide</li>
-      </ul>
-      <a class="btn btn-line" href="#pricing">Create a memorial <svg class="i"><use href="#i-arrow"/></svg></a>
+    <div class="drawer j-sep" aria-hidden="true"></div>
+    <div class="j-panel" id="conversation" role="group" aria-labelledby="convo-title">
+      <div class="wrap convo-grid">
+        <div>
+          <h2 id="convo-title">Answers that come <em>in their own voice.</em></h2>
+          <p class="lead">Each Luminary answers from their own life, writings and era: gently, personally, and in their own voice on Scholar and Sage plans.</p>
+        </div>
+        <div class="chat" aria-label="Sample conversation">
+          <div class="chat-head" id="chat-head"></div>
+          <div class="msg you">I keep worrying about things I can't control. How do you deal with that?</div>
+          <div class="msg them">“Ask first: is this within my power? If it is, act, and act well. If it is not, let it pass like weather. You have power over your mind, not outside events.”</div>
+          <div class="msg you">That's hard to do on a bad day.</div>
+          <div class="msg them">“It was hard for me too, on the frontier, in the cold. That is why I wrote it down each morning. Begin with one thing today that is yours to do.”</div>
+          <div class="voice"><svg viewBox="0 0 42 16" aria-hidden="true"><path d="M2 8h0M7 5v6M12 2v12M17 6v4M22 3v10M27 6v4M32 4v8M37 7v2"/></svg> A sample conversation. Voice is on Scholar and Sage.</div>
+        </div>
+      </div>
     </div>
-    <aside class="care">
-      <span class="seal"><svg class="i"><use href="#i-heart"/></svg></span>
-      <h3>Made with care</h3>
-      <p>A memorial is a way to remember, not a replacement for the person or for grief support.</p>
-      <p>Your memorials and conversations are private and encrypted. Only you can see them, and you can delete them at any time.</p>
-      <p>Please create memorials only for people you have the right to remember this way, such as close family.</p>
-    </aside>
-  </div>
-</section>
-
-<div class="drawer" aria-hidden="true"></div>
-
-<section aria-labelledby="vow-title">
-  <div class="wrap">
-    <h2 id="vow-title" class="center">Built with reverence for <em>every tradition.</em></h2>
-    <ul class="charter">
-      <li class="vow"><h3>Every faith, equally</h3><p>The Bhagavad Gita, Quran, Bible and Dhammapada are presented side by side, with the same care and respect.</p></li>
-      <li class="vow"><h3>A guide, not an authority</h3><p>AI context helps you understand. It doesn't issue religious rulings; for those, turn to your community and teachers.</p></li>
-      <li class="vow"><h3>Private by default</h3><p>Your conversations and memorials are encrypted and never shared.</p></li>
-      <li class="vow"><h3>Cancel anytime</h3><p>No contracts. Cancel from your profile in a few taps.</p></li>
-    </ul>
+    <div class="drawer j-sep" aria-hidden="true"></div>
+    <div class="j-panel" id="memorials" role="group" aria-labelledby="mem-title">
+      <div class="wrap mem-grid">
+        <div>
+          <h2 id="mem-title">Their warmth. Their words. <em>One more conversation.</em></h2>
+          <p class="lead">Share a photo, a few memories and voice recordings of someone you've lost. Epic Luminaries creates a gentle, private tribute that listens and answers the way they might have.</p>
+          <ul class="mem-list">
+            <li><svg class="i"><use href="#i-star"/></svg>A Memorial Corner is included on the free plan</li>
+            <li><svg class="i"><use href="#i-star"/></svg>Memorial souls you can talk with on Scholar and Sage</li>
+            <li><svg class="i"><use href="#i-star"/></svg>Voice memorials on Sage, from recordings you provide</li>
+          </ul>
+          <a class="btn btn-line" href="#pricing">Create a memorial <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+        <aside class="care">
+          <span class="seal"><svg class="i"><use href="#i-heart"/></svg></span>
+          <h3>Made with care</h3>
+          <p>A memorial is a way to remember, not a replacement for the person or for grief support.</p>
+          <p>Your memorials and conversations are private and encrypted. Only you can see them, and you can delete them at any time.</p>
+          <p>Please create memorials only for people you have the right to remember this way, such as close family.</p>
+        </aside>
+      </div>
+    </div>
+    <div class="drawer j-sep" aria-hidden="true"></div>
+    <div class="j-panel" id="promise" role="group" aria-labelledby="vow-title">
+      <div class="wrap">
+        <h2 id="vow-title" class="center">Built with reverence for <em>every tradition.</em></h2>
+        <ul class="charter">
+          <li class="vow"><h3>Every faith, equally</h3><p>The Bhagavad Gita, Quran, Bible and Dhammapada are presented side by side, with the same care and respect.</p></li>
+          <li class="vow"><h3>A guide, not an authority</h3><p>AI context helps you understand. It doesn't issue religious rulings; for those, turn to your community and teachers.</p></li>
+          <li class="vow"><h3>Private by default</h3><p>Your conversations and memorials are encrypted and never shared.</p></li>
+          <li class="vow"><h3>Cancel anytime</h3><p>No contracts. Cancel from your profile in a few taps.</p></li>
+        </ul>
+      </div>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -737,6 +775,55 @@ let litName = "Buddha";
   }
 })();
 
+/* ---------- The journey: one pinned section that shifts through its four steps in order as you scroll ---------- */
+(() => {
+  const j = document.getElementById("journey"); if (!j) return;
+  const panels = [...j.querySelectorAll(".j-panel")], steps = [...j.querySelectorAll(".j-step")], n = panels.length;
+  const stage = j.querySelector(".j-stage"), header = document.querySelector("header");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let pinned = false, cur = -1;
+  const hdr = () => header.offsetHeight;
+  const seg = () => innerHeight * .8;                       // scroll distance for each step
+  function decide(){
+    j.classList.remove("pinned"); j.style.removeProperty("height"); pinned = false; cur = -1;
+    panels.forEach(p => { p.classList.remove("on", "past"); p.removeAttribute("aria-hidden"); });
+    if (reduce.matches || innerWidth < 900) return;
+    j.style.setProperty("--hdr", hdr() + "px");
+    j.classList.add("pinned");
+    const need = Math.max(...panels.map(p => p.firstElementChild.offsetHeight)) + 32;
+    if (need > stage.clientHeight) { j.classList.remove("pinned"); return; }   // a step would not fit: stack instead
+    pinned = true;
+    j.style.height = (innerHeight - hdr() + n * seg()) + "px";
+    update();
+  }
+  function update(){
+    if (!pinned) return;
+    const t = (hdr() - j.getBoundingClientRect().top) / seg();
+    const i = Math.max(0, Math.min(n - 1, Math.floor(t)));
+    j.style.setProperty("--p", Math.max(0, Math.min(1, t / (n - 1))).toFixed(4));
+    if (i === cur) return;
+    cur = i;
+    panels.forEach((p, k) => { p.classList.toggle("on", k === i); p.classList.toggle("past", k < i); p.setAttribute("aria-hidden", k !== i); });
+    steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("done", k < i); k === i ? s.setAttribute("aria-current", "step") : s.removeAttribute("aria-current"); });
+  }
+  const goTo = (i, smooth = true) => scrollTo({top: scrollY + j.getBoundingClientRect().top - hdr() + (i + .35) * seg(), behavior: smooth && !reduce.matches ? "smooth" : "auto"});
+  steps.forEach((s, k) => s.addEventListener("click", () => goTo(k)));
+  // links into the journey (the Memorials nav link) land on their step while it is pinned
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || !pinned || a.hash.length < 2) return;
+    const p = document.getElementById(a.hash.slice(1))?.closest(".j-panel"); if (!p) return;
+    e.preventDefault(); history.pushState(null, "", a.hash); goTo(panels.indexOf(p));
+  });
+  addEventListener("scroll", update, {passive: true});
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(decide, 150); });
+  reduce.addEventListener("change", decide);
+  decide();
+  document.fonts.ready.then(() => {
+    decide();
+    const p = location.hash.length > 1 && document.getElementById(location.hash.slice(1))?.closest(".j-panel");
+    if (p && pinned) goTo(panels.indexOf(p), false);
+  });
+})();
 /* ---------- Scripture shelf + reader ---------- */
 const TEXTS = [
   {key:"gita", name:"Bhagavad Gita", faith:"Hinduism", ch:18, ref:"Chapter 2 · Verse 47", lang:"sa",
