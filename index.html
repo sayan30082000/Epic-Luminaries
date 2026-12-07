@@ -968,16 +968,20 @@ function layoutRing(instant){
 }
 const turnTo = i => { active = (i + PLANS.length) % PLANS.length; layoutRing(); };
 
-/* the ring keeps moving on its own: one plan forward every 2.8 seconds while it is on screen.
-   It only holds while a card is being dragged, or while a keyboard user is focused inside it. */
-let autoT = null, ringSeen = false, ringKeys = false, ringDrag = false;
+/* the ring keeps moving on its own: one plan forward every 2 seconds while it is on screen.
+   It holds while the mouse is over the pricing section (and starts again when it leaves),
+   while a card is being dragged, or while a keyboard user is focused inside it. */
+let autoT = null, ringSeen = false, ringHover = false, ringKeys = false, ringDrag = false;
 function autoplay(){
   clearInterval(autoT); autoT = null;
-  if (!ringSeen || ringKeys || ringDrag) return;
-  autoT = setInterval(() => { if (!document.hidden) turnTo(active + 1); }, 2800);
+  if (!ringSeen || ringHover || ringKeys || ringDrag) return;
+  autoT = setInterval(() => { if (!document.hidden) turnTo(active + 1); }, 2000);
 }
 const userTurn = i => { turnTo(i); autoplay(); };                  // a turn by the visitor restarts the timer
 new IntersectionObserver(es => { ringSeen = es[0].isIntersecting; autoplay(); }, {threshold: .25}).observe(stage);
+const pricingSec = document.getElementById("pricing");
+pricingSec.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { ringHover = true; autoplay(); } });
+pricingSec.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { ringHover = false; autoplay(); } });
 stage.addEventListener("focusin", e => { ringKeys = e.target.matches(":focus-visible"); autoplay(); });
 stage.addEventListener("focusout", e => { if (!stage.contains(e.relatedTarget)) { ringKeys = false; autoplay(); } });
 
