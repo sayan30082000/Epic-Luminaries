@@ -119,7 +119,7 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .inscription .sep{width:5px;height:5px;transform:rotate(45deg);background:var(--gold-old)}
 
 /* the reliquary wheel: an engraved gold ring, twelve bezelled medallions, a glass oculus */
-.wheel{position:relative;aspect-ratio:1/1;max-width:560px;margin-left:auto;width:100%}
+.wheel{position:relative;aspect-ratio:1/1;max-width:560px;margin-left:auto;width:100%;margin-bottom:74px}  /* room below the ring for the name plaque */
 .wheel .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
 .wheel .ring circle,.wheel .ring line{fill:none;stroke:var(--gold);vector-effect:non-scaling-stroke}
 .wheel::before{content:"";position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle,#D4A84B26,transparent 68%)}
@@ -131,13 +131,13 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .orb .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#FFF6D833 48%,#FFF6D866 50%,#FFF6D833 52%,transparent 65%);transform:translateX(-120%);opacity:0}
 .orb.glint .sheen{animation:glint 1.1s cubic-bezier(.22,1,.36,1) .25s 1 both}
 @keyframes glint{0%{opacity:1;transform:translateX(-120%)}100%{opacity:1;transform:translateX(120%)}}
-.plaque{position:absolute;left:50%;top:71%;transform:translate(-50%,4px);z-index:6;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1);background:var(--velvet);border-radius:3px;padding:8px 18px 7px;box-shadow:0 0 0 1px var(--gold),inset 0 0 0 3px var(--velvet),inset 0 0 0 4px var(--rule)}
-.plaque.show{opacity:1;transform:translate(-50%,0)}
+.plaque{position:absolute;left:50%;top:100%;transform:translate(-50%,18px);z-index:6;text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1);background:var(--velvet);border-radius:3px;padding:8px 18px 7px;box-shadow:0 0 0 1px var(--gold),inset 0 0 0 3px var(--velvet),inset 0 0 0 4px var(--rule)}
+.plaque.show{opacity:1;transform:translate(-50%,12px)}
 .plaque b{display:block;font-family:var(--engrave);font-weight:700;font-size:15px;letter-spacing:.12em;color:var(--cream);text-transform:uppercase}
 .plaque span{display:block;margin-top:2px;font-family:var(--engrave);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 @media (max-width:900px){.hero{padding-top:20px}.hero-grid{grid-template-columns:1fr;gap:32px}.wheel{order:-1;margin:0 auto;max-width:420px}}
 @media (max-width:600px){.hero{padding-top:16px}.hero-grid{gap:22px}.wheel{max-width:min(300px,80vw)}.hero h1{font-size:clamp(34px,9.6vw,42px);margin-bottom:14px}.hero .lead{font-size:16px;margin-bottom:22px}}
-@media (max-width:480px){.plaque{top:66%;padding:6px 12px 5px}.plaque b{font-size:12px}.plaque span{display:none}.inscription{display:grid;gap:6px;font-size:12px;letter-spacing:.12em;padding:12px 16px}.inscription .sep{display:none}.cta-row .btn{flex:1 1 100%}}
+@media (max-width:480px){.wheel{margin-bottom:58px}.plaque{padding:6px 12px 5px}.plaque b{font-size:12px}.plaque span{display:none}.inscription{display:grid;gap:6px;font-size:12px;letter-spacing:.12em;padding:12px 16px}.inscription .sep{display:none}.cta-row .btn{flex:1 1 100%}}
 
 /* ---------- Scripture shelf: four spines ---------- */
 .shelf{padding:30px 0}
@@ -369,7 +369,7 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
 <section id="luminaries" aria-labelledby="lum-title">
   <div class="wrap">
     <div class="center">
-      <h2 id="lum-title">Ask Rumi about love. Ask Einstein <em>about meaning.</em></h2>
+      <h2 id="lum-title">Ask Rumi <em>about love.</em> Ask Einstein <em>about meaning.</em></h2>
       <p class="lead">Saints, scientists, poets and leaders, each with their own story, voice and way of seeing the world.</p>
     </div>
     <div class="chips" role="group" aria-label="Filter the Luminaries" id="chips"></div>
