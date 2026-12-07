@@ -762,9 +762,11 @@ const wave = (i, n) => `<span class="wave" aria-hidden="true">${Array.from({leng
 document.getElementById("spines").innerHTML = TEXTS.map((t, i) =>
   `<div class="spine">${wave(i, 9)}<div><b>${t.name}</b><span>${t.faith} · <span class="num">${t.ch}</span> chapters</span></div></div>`).join("");
 
+/* the tab waves all share one resting shape; only the selected tab's wave moves, starting from that shape */
+const TAB_WAVE = `<span class="wave" aria-hidden="true">${[.45, .75, 1, .75, .45].map((h, k) => `<i style="--h:${h};--d:${(k * .12).toFixed(2)}s"></i>`).join("")}</span>`;
 const tabs = document.getElementById("tabs"), reader = document.getElementById("reader");
 tabs.innerHTML = TEXTS.map((t,i) =>
-  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" tabindex="${i===0?0:-1}" >${wave(i, 5)}<span><small>${t.faith}</small>${t.name}</span></button>`).join("");
+  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" tabindex="${i===0?0:-1}" >${TAB_WAVE}<span><small>${t.faith}</small>${t.name}</span></button>`).join("");
 function showText(i, focus){
   const t = TEXTS[i];
   reader.setAttribute("aria-labelledby", "tab-"+t.key);
