@@ -349,9 +349,20 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
 .lofi-logo{display:inline-block;height:26px;aspect-ratio:110/19;background:#FFFFFF;-webkit-mask:url("https://lofistack.com/lofistack_dark_nav.png") center/contain no-repeat;mask:url("https://lofistack.com/lofistack_dark_nav.png") center/contain no-repeat}
 .foot nav{display:flex;flex-wrap:wrap;gap:24px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .legal{margin-top:38px;padding-top:18px;border-top:1px solid var(--rule-soft);font-size:14.5px;color:var(--cream)}
-.wordmark{position:relative;text-align:center;margin-top:44px;line-height:.92;white-space:nowrap;font-size:clamp(38px,11vw,6rem);user-select:none;padding-bottom:.06em;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%)}
-.wordmark .w1{font-family:var(--font);font-weight:600;letter-spacing:-.04em;color:var(--cream)}
-.wordmark .w2{font-family:var(--serif);font-style:italic;letter-spacing:-.01em;padding-right:.08em;color:var(--gold)}
+/* the wordmark: raised 3D gold lettering. A stack of copies behind the face gives it depth, the whole
+   block tilts toward the pointer (and sways gently on its own), and a beam of light sweeps the face. */
+.wordmark{position:relative;text-align:center;margin-top:64px;padding:.12em 0 .3em;line-height:.92;white-space:nowrap;font-size:clamp(38px,11vw,6rem);user-select:none;perspective:900px;perspective-origin:50% 30%}
+.wm-3d{position:relative;display:inline-block;transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,0deg));will-change:transform}
+.wm-3d > span{display:block}
+.wm-3d .w1{font-family:var(--font);font-weight:600;letter-spacing:-.04em}
+.wm-3d .w2{font-family:var(--serif);font-style:italic;letter-spacing:-.01em;padding-right:.08em}
+.wm-layer{position:absolute;inset:0;color:var(--c);transform:translateZ(calc(var(--i) * -.018em));pointer-events:none}
+.wm-layer.back{text-shadow:0 .14em .3em #000000d9}
+.wm-face{position:relative;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,transparent 38%,#FFF6DCE6 49%,#FFF6DC00 58%),linear-gradient(180deg,#FBEBB8 0%,#E8C574 30%,#C08E31 55%,#F2D58C 72%,#9A7426 100%);
+  background-size:260% 100%,100% 100%;background-position:160% 0,0 0;background-repeat:no-repeat;animation:wm-sweep 6.5s cubic-bezier(.45,0,.25,1) 1.2s infinite}
+@keyframes wm-sweep{0%{background-position:160% 0,0 0}55%,100%{background-position:-60% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.wm-face{animation:none}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -582,7 +593,7 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
       </nav>
     </div>
     <div class="legal">© 2026 Epic Luminaries. All rights reserved.</div>
-    <div class="wordmark" aria-hidden="true"><span class="w1">Epic</span> <span class="w2">Luminaries</span></div>
+    <div class="wordmark" aria-hidden="true"><div class="wm-3d"><span class="wm-face"><span class="w1">Epic</span> <span class="w2">Luminaries</span></span></div></div>
   </div>
 </footer>
 
@@ -1032,6 +1043,44 @@ document.fonts && document.fonts.ready.then(() => layoutRing(true));
 
 /* footer links still to be confirmed */
 document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click", e => e.preventDefault()));
+/* ---------- Footer wordmark in 3D gold: depth layers, pointer tilt and a slow idle sway ---------- */
+(() => {
+  const box = document.querySelector(".wm-3d"); if (!box) return;
+  const face = box.querySelector(".wm-face"), DEPTH = 16;
+  // copies behind the face, from warm gold just under the face to deep bronze at the back
+  const mix = (a, b, t) => a.map((v, k) => Math.round(v + (b[k] - v) * t));
+  for (let i = DEPTH; i >= 1; i--) {
+    const l = face.cloneNode(true); l.className = "wm-layer" + (i === DEPTH ? " back" : "");
+    const [r, g, b] = mix([176, 128, 44], [46, 31, 9], (i - 1) / (DEPTH - 1));
+    l.style.setProperty("--i", i); l.style.setProperty("--c", `rgb(${r},${g},${b})`);
+    box.insertBefore(l, face);
+  }
+  const footer = document.querySelector("footer");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;                                              // stays at its resting tilt
+  let tx = 0, ty = 0, on = false, rx = 8, ry = 0, run = false, t = 0, last = 0;
+  footer.addEventListener("pointermove", e => {
+    const r = box.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+    ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+    on = true;
+  });
+  footer.addEventListener("pointerleave", () => { on = false; });
+  function frame(now){
+    if (!run) return;
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; t += dt;
+    const goalY = on ? tx * 18 : Math.sin(t * .45) * 9;              // turn toward the pointer, or sway
+    const goalX = on ? 8 - ty * 10 : 8 + Math.sin(t * .32) * 3;
+    const e = Math.min(1, dt * 4);
+    ry += (goalY - ry) * e; rx += (goalX - rx) * e;
+    box.style.setProperty("--ry", ry.toFixed(2) + "deg"); box.style.setProperty("--rx", rx.toFixed(2) + "deg");
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting && !run) { run = true; last = performance.now(); requestAnimationFrame(frame); }
+    if (!es[0].isIntersecting) run = false;
+  }).observe(footer);
+})();
 </script>
 </body>
 </html>

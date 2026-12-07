@@ -32,6 +32,7 @@ Along the way, the page builds trust before asking for anything: it shows how th
 - **The reliquary wheel:** 12 Luminaries in gold medallions turn around a glass centre window; each comes forward in turn, or click any one to bring them forward, and their card below is ringed in gold
 - Sections: hero wheel, scripture shelf, sacred-text reader, Luminaries gallery with filters, one pinned "journey" section that shifts through how it works, a sample conversation, memorials and our promise as you scroll, pricing as a curved 3D plan carousel (with a monthly/yearly switch), FAQ, final call to action, footer
 - One galaxy background behind every section: drifting gold nebula, twinkling stars and shooting stars
+- A 3D gold footer wordmark: raised gold lettering that tilts toward the pointer, sways gently on its own and catches a slow sweep of light
 - Responsive down to phone width
 - Real portraits and scripture data from the live app
 
