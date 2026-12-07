@@ -139,22 +139,31 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 @media (max-width:600px){.hero{padding-top:16px}.hero-grid{gap:22px}.wheel{max-width:min(300px,80vw)}.hero h1{font-size:clamp(34px,9.6vw,42px);margin-bottom:14px}.hero .lead{font-size:16px;margin-bottom:22px}}
 @media (max-width:480px){.wheel{margin-bottom:58px}.plaque{padding:6px 12px 5px}.plaque b{font-size:12px}.plaque span{display:none}.inscription{display:grid;gap:6px;font-size:12px;letter-spacing:.12em;padding:12px 16px}.inscription .sep{display:none}.cta-row .btn{flex:1 1 100%}}
 
-/* ---------- Scripture shelf: four spines ---------- */
+/* ---------- Scripture shelf: four voice channels. One gold for every faith; each text "speaks" as a live gold waveform ---------- */
 .shelf{padding:30px 0}
-.spines{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.spine{display:flex;align-items:center;gap:14px}
-.spine i{width:12px;height:38px;border-radius:2px;flex:none;box-shadow:inset 0 5px 0 -3px var(--gold),inset 0 -5px 0 -3px var(--gold)}
+.spines{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.spine{position:relative;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:3px;background:#0B0A0DB3;box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .3s ease,background-color .3s ease}
+.spine::before,.spine::after{content:"";position:absolute;width:10px;height:10px;border:0 solid var(--gold);opacity:.75;pointer-events:none}
+.spine::before{top:5px;left:5px;border-width:1px 0 0 1px}
+.spine::after{bottom:5px;right:5px;border-width:0 1px 1px 0}
+.spine:hover{background:#D4A84B0D;box-shadow:inset 0 0 0 1px var(--gold),0 0 30px -10px #D4A84B80}
+.wave{display:flex;align-items:center;gap:3px;height:38px;flex:none;transition:filter .3s ease}
+.wave i{width:3px;height:100%;border-radius:2px;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-old));transform:scaleY(var(--h));animation:speak 1.4s ease-in-out var(--d) infinite alternate}
+@keyframes speak{to{transform:scaleY(calc(var(--h) * .3 + .1))}}
+.spine:hover .wave{filter:drop-shadow(0 0 6px #D4A84BA6)}
 .spine b{display:block;font-family:var(--engrave);font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--cream)}
-.spine span{font-size:12.5px;color:var(--muted)}
+.spine span{font-size:13.5px;color:var(--ink-soft)}
 @media (max-width:760px){.spines{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.spines{grid-template-columns:1fr;gap:14px}}
+@media (max-width:480px){.spines{grid-template-columns:1fr;gap:12px}}
 
 
 /* ---------- Sacred texts: the reading niche ---------- */
 .texts-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .tab{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:3px;color:var(--ink-soft);text-align:left;line-height:1.2;box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .2s ease,color .2s ease,background-color .2s ease}
-.tab i{width:8px;height:28px;border-radius:2px;background:var(--c);flex:none}
+.tab .wave{height:26px;gap:2px}
+.tab .wave i{width:2px}
+.tab:not([aria-selected="true"]) .wave i{animation:none;opacity:.5}
 .tab small{display:block;font-family:var(--engrave);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .tab span{font-family:var(--engrave);font-weight:700;font-size:13px;letter-spacing:.06em}
 .tab:hover{box-shadow:inset 0 0 0 1px var(--rule)}
@@ -162,7 +171,7 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .reader{border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame);overflow:hidden}
 .reader-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 26px;border-bottom:1px solid var(--rule-soft)}
 .reader-top b{display:flex;align-items:center;gap:10px;font-family:var(--engrave);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
-.reader-top b i{width:9px;height:9px;transform:rotate(45deg);background:var(--c)}
+.reader-top b i{width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
 .reader-top span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
 .reader-body{padding:34px 30px 30px}
 .original{font-size:29px;line-height:1.7;margin-bottom:18px;color:var(--cream)}
@@ -170,7 +179,7 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .original[lang="sa"]{font-family:"Noto Serif Devanagari",serif}
 .original[lang="grc"],.original[lang="pi"]{font-family:"Noto Serif",serif;font-size:23px}
 .translation{font-family:var(--quote);font-size:21px;line-height:1.55;color:var(--cream);margin-bottom:26px}
-.context{padding-top:18px;border-top:1px solid color-mix(in srgb,var(--c) 55%,transparent);font-size:15px}
+.context{padding-top:18px;border-top:1px solid var(--rule);font-size:15px}
 .context b{display:flex;align-items:center;gap:8px;font-family:var(--engrave);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .sample-note{font-size:15px;color:var(--cream);margin-top:14px}
 @media (max-width:900px){.texts-grid{grid-template-columns:1fr}}
@@ -317,6 +326,7 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
   .galaxy::before,.galaxy .tw1,.galaxy .tw2,.galaxy .shoot,.orb.glint .sheen{animation:none}
   .galaxy .shoot{display:none}
   .btn .i,.plaque{transition:none}
+  .wave i{animation:none}
 }
 </style>
 </head>
@@ -729,32 +739,34 @@ let litName = "Buddha";
 
 /* ---------- Scripture shelf + reader ---------- */
 const TEXTS = [
-  {key:"gita", name:"Bhagavad Gita", faith:"Hinduism", c:"#FF6B35", ch:18, ref:"Chapter 2 · Verse 47", lang:"sa",
+  {key:"gita", name:"Bhagavad Gita", faith:"Hinduism", ch:18, ref:"Chapter 2 · Verse 47", lang:"sa",
    orig:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन",
    tr:"“You have a right to your actions, but never to their fruits.”",
    ctx:"Krishna's counsel to Arjuna on the battlefield of Kurukshetra. It is the heart of karma yoga: act fully and rightly, and release the anxiety of outcomes."},
-  {key:"quran", name:"The Holy Quran", faith:"Islam", c:"#00875A", ch:114, ref:"Surah Ash-Sharh 94:5", lang:"ar",
+  {key:"quran", name:"The Holy Quran", faith:"Islam", ch:114, ref:"Surah Ash-Sharh 94:5", lang:"ar",
    orig:"فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
    tr:"“For indeed, with hardship comes ease.”",
    ctx:"Revealed in Makkah during a difficult period for the Prophet Muhammad ﷺ. The promise is repeated in the next verse, which scholars read as emphasis: ease accompanies hardship."},
-  {key:"bible", name:"The Holy Bible", faith:"Christianity", c:"#4A69BD", ch:66, ref:"John 13:34", lang:"grc",
+  {key:"bible", name:"The Holy Bible", faith:"Christianity", ch:66, ref:"John 13:34", lang:"grc",
    orig:"Ἐντολὴν καινὴν δίδωμι ὑμῖν, ἵνα ἀγαπᾶτε ἀλλήλους",
    tr:"“A new commandment I give unto you, that ye love one another.”",
    ctx:"Spoken by Jesus to his disciples at the Last Supper, the night before the crucifixion. It is “new” in its measure: love one another as he had loved them."},
-  {key:"dhammapada", name:"The Dhammapada", faith:"Buddhism", c:"#A63D40", ch:26, ref:"Chapter 1 · Verse 5", lang:"pi",
+  {key:"dhammapada", name:"The Dhammapada", faith:"Buddhism", ch:26, ref:"Chapter 1 · Verse 5", lang:"pi",
    orig:"Na hi verena verāni, sammantīdha kudācanaṃ; averena ca sammanti, esa dhammo sanantano.",
    tr:"“Hatred is never appeased by hatred in this world. By non-hatred alone is hatred appeased. This is an eternal law.”",
    ctx:"From the Pairs, the opening chapter of the Dhammapada: 423 verses of the Buddha's teaching, kept in the Pali Canon. It is one of the most quoted lines on letting go of resentment."}
 ];
-document.getElementById("spines").innerHTML = TEXTS.map(t =>
-  `<div class="spine"><i style="background:${t.c}"></i><div><b>${t.name}</b><span>${t.faith} · <span class="num">${t.ch}</span> chapters</span></div></div>`).join("");
+/* a gold voice waveform: each text gets its own bar pattern, bars start out of step so it reads as speech */
+const wave = (i, n) => `<span class="wave" aria-hidden="true">${Array.from({length:n}, (_, k) =>
+  `<i style="--h:${(.28 + .72 * Math.abs(Math.sin((k + 1) * (i + 2) * .83))).toFixed(2)};--d:${(-(k * .19 + i * .37)).toFixed(2)}s"></i>`).join("")}</span>`;
+document.getElementById("spines").innerHTML = TEXTS.map((t, i) =>
+  `<div class="spine">${wave(i, 9)}<div><b>${t.name}</b><span>${t.faith} · <span class="num">${t.ch}</span> chapters</span></div></div>`).join("");
 
 const tabs = document.getElementById("tabs"), reader = document.getElementById("reader");
 tabs.innerHTML = TEXTS.map((t,i) =>
-  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" tabindex="${i===0?0:-1}" style="--c:${t.c}"><i aria-hidden="true"></i><span><small>${t.faith}</small>${t.name}</span></button>`).join("");
+  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" tabindex="${i===0?0:-1}" >${wave(i, 5)}<span><small>${t.faith}</small>${t.name}</span></button>`).join("");
 function showText(i, focus){
   const t = TEXTS[i];
-  reader.style.setProperty("--c", t.c);
   reader.setAttribute("aria-labelledby", "tab-"+t.key);
   reader.innerHTML = `<div class="reader-top"><b><i aria-hidden="true"></i>${t.faith} · ${t.name}</b><span>${t.ref}</span></div>
     <div class="reader-body"><p class="original" lang="${t.lang}">${t.orig}</p>

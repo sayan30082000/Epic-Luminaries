@@ -16,11 +16,7 @@
       "rule": { "role": "neutral", "displayName": "Gold Rule", "canonical": "#D4A84B59", "tonalRamp": ["#D4A84B14", "#D4A84B1F", "#D4A84B2E", "#D4A84B40", "#D4A84B59", "#D4A84B80", "#D4A84BB3", "#D4A84B"] },
       "rule-soft": { "role": "neutral", "displayName": "Faint Gold Rule", "canonical": "#D4A84B2E", "tonalRamp": ["#D4A84B14", "#D4A84B1F", "#D4A84B2E", "#D4A84B40", "#D4A84B59", "#D4A84B80", "#D4A84BB3", "#D4A84B"] },
       "plate-ink": { "role": "primary", "displayName": "Plate Ink", "canonical": "#1A1205", "tonalRamp": ["#100A03", "#2B2316", "#463F33", "#635D52", "#827C73", "#A29E96", "#C7C4BF", "#EFEEED"] },
-      "star-gold": { "role": "neutral", "displayName": "Star Gold", "canonical": "#E2BE6A", "tonalRamp": ["#0F0A02", "#2D2208", "#4D3E19", "#6F5B2C", "#937A3F", "#B99A54", "#E0C077", "#F5EEDD"] },
-      "scripture-saffron": { "role": "tertiary", "displayName": "Gita Saffron", "canonical": "#FF6B35", "tonalRamp": ["#1D0200", "#480800", "#721F00", "#9E370D", "#CC5021", "#FD6A34", "#FF9F77", "#FFE7DD"] },
-      "scripture-emerald": { "role": "tertiary", "displayName": "Quran Emerald", "canonical": "#00875A", "tonalRamp": ["#001105", "#002F16", "#004F2E", "#007048", "#289266", "#5FB28A", "#97D4B4", "#E5F2EB"] },
-      "scripture-lapis": { "role": "tertiary", "displayName": "Bible Lapis", "canonical": "#4A69BD", "tonalRamp": ["#030823", "#0F1F51", "#253B7A", "#3C58A5", "#5A79C9", "#7E9CE5", "#ABC3FC", "#E9EEFC"] },
-      "scripture-garnet": { "role": "tertiary", "displayName": "Dhammapada Garnet", "canonical": "#A63D40", "tonalRamp": ["#1F0002", "#4A020B", "#711D22", "#9B363A", "#BD5B5B", "#DA8280", "#F5AFAC", "#FAEAE9"] }
+      "star-gold": { "role": "neutral", "displayName": "Star Gold", "canonical": "#E2BE6A", "tonalRamp": ["#0F0A02", "#2D2208", "#4D3E19", "#6F5B2C", "#937A3F", "#B99A54", "#E0C077", "#F5EEDD"] }
     },
     "gradients": [
       { "name": "gold-leaf", "value": "linear-gradient(162deg,#F3DA94 0%,#D4A84B 34%,#B8862B 60%,#E6C06A 82%,#C99A3C 100%)", "purpose": "The struck gold-leaf plate on the free-start action only." },
@@ -104,8 +100,8 @@
       "name": "Scripture tab",
       "kind": "custom",
       "refersTo": "chip",
-      "description": "A scripture's marker-colour spine beside its faith and name; selected gets a gold line.",
-      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\" style=\"--c:#FF6B35\"><i></i><span><small>Hinduism</small>Bhagavad Gita</span></button><button class=\"ds-tab\" aria-selected=\"false\" style=\"--c:#00875A\"><i></i><span><small>Islam</small>The Holy Quran</span></button></div>",
+      "description": "A small gold voice waveform beside the faith and name; selected gets a gold line and its waveform moves.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\" style=\"--c:#D4A84B\"><i></i><span><small>Hinduism</small>Bhagavad Gita</span></button><button class=\"ds-tab\" aria-selected=\"false\" style=\"--c:#D4A84B\"><i></i><span><small>Islam</small>The Holy Quran</span></button></div>",
       "css": ".ds-tabs{display:flex;gap:10px;flex-wrap:wrap}.ds-tab{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border:0;border-radius:3px;background:transparent;cursor:pointer;text-align:left;line-height:1.2;color:var(--ink-soft,#CFC6B4);box-shadow:inset 0 0 0 1px var(--rule-soft,#D4A84B2E);transition:box-shadow .2s ease,color .2s ease,background-color .2s ease}.ds-tab i{width:8px;height:28px;border-radius:2px;background:var(--c);flex:none}.ds-tab small{display:block;font-family:\"JetBrains Mono\",ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#A1977F)}.ds-tab span{font-family:\"Cinzel\",\"Trajan Pro\",Georgia,serif;font-weight:700;font-size:13px;letter-spacing:.06em}.ds-tab:hover{box-shadow:inset 0 0 0 1px var(--rule,#D4A84B59)}.ds-tab[aria-selected=\"true\"]{color:var(--cream,#F5F0E6);background:#D4A84B12;box-shadow:inset 0 0 0 1px var(--gold,#D4A84B)}.ds-tab:focus-visible{outline:1.5px solid var(--gold,#D4A84B);outline-offset:4px}"
     },
     {

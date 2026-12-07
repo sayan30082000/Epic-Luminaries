@@ -15,10 +15,6 @@ colors:
   rule-soft: "#D4A84B2E"
   plate-ink: "#1A1205"
   star-gold: "#E2BE6A"
-  scripture-saffron: "#FF6B35"
-  scripture-emerald: "#00875A"
-  scripture-lapis: "#4A69BD"
-  scripture-garnet: "#A63D40"
 typography:
   display:
     fontFamily: "Space Grotesk, Helvetica Neue, Arial, sans-serif"
@@ -190,12 +186,8 @@ A night-cabinet palette: near-black velvet, one family of golds used as line and
 - **Old Gold** (#8A6A22): the dim gold of things that recede: the inner bezel of medallions, diamond separators in the stats inscription, and the scrollbar thumb.
 - **Plate Ink** (#1A1205): the only text colour allowed on the gold-leaf plate.
 
-### Tertiary
-The four scripture markers. They belong to their scriptures, not to the interface, and appear only as markers: the book-spine bars on the scripture shelf, the colour bar in each scripture tab, the diamond in the reader header and the rule above the AI context.
-- **Gita Saffron** (#FF6B35): Bhagavad Gita, Hinduism.
-- **Quran Emerald** (#00875A): The Holy Quran, Islam.
-- **Bible Lapis** (#4A69BD): The Holy Bible, Christianity.
-- **Dhammapada Garnet** (#A63D40): The Dhammapada, Buddhism.
+### Scripture markers
+No faith gets its own colour. Every scripture is marked the same way, in gold: a gold voice waveform (gold-hi to old gold bars that rise and fall like speech) on the scripture shelf and in each scripture tab, a gold diamond in the reader header and a gold rule above the AI context. One gold for every faith is part of treating them equally.
 
 ### Neutral
 - **Velvet** (#050508): the page, the header (at 90% opacity), plaques, ribbons, medallion gaps and the gap ring inside every bezel.
@@ -257,7 +249,7 @@ A single centred column (max 1180px, 20px gutters) read as one vertical line of 
 
 Content sections use asymmetric two-column splits (roughly 0.9fr / 1.1fr or 1.1fr / 0.9fr, 48–52px gap) that collapse to one column at 900px. The hero is a 45/55 split: headline, lead, the plate and outline buttons and the engraved stats inscription on the left, the wheel (max 560px, square) on the right. At 900px and below the wheel moves above the headline and shrinks (420px, then min(300px, 80vw) at 600px), so the wheel is the first thing a phone shows.
 
-Grids: the scripture shelf is four spines (2 at 760px, 1 at 480px); the Luminaries shelf is four arched niches (3 at 980px, 2 at 700px, then single-column horizontal rows with the portrait on the left at 560px); pricing is four niches (2 at 1020px, 1 at 560px). How-it-works is a gold rail with three round stations that turns vertical at 760px. The header is sticky, 72px tall; its section links hide at 960px and Sign in hides at 480px, leaving the logo and the Start free plate.
+Grids: the scripture shelf is four voice channels, framed tiles with gold corner brackets and a live gold waveform (2 at 760px, 1 at 480px); the Luminaries shelf is four arched niches (3 at 980px, 2 at 700px, then single-column horizontal rows with the portrait on the left at 560px); pricing is four niches (2 at 1020px, 1 at 560px). How-it-works is a gold rail with three round stations that turns vertical at 760px. The header is sticky, 72px tall; its section links hide at 960px and Sign in hides at 480px, leaving the logo and the Start free plate.
 
 ### Named Rules
 **The Drawer Rule.** Sections are drawers in one cabinet: separated by a drawer-pull divider, never by background colour bands, and never animated in.
@@ -298,7 +290,7 @@ Struck metal and engraved outline: two variants, one job each.
 - **State:** hover strengthens the rule and turns text Cream; pressed (`aria-pressed`) gets a 1px gold line, an 8% gold wash and Highlight Gold text. The billing switch uses the same pressed treatment inside a gold-rule tray.
 
 ### Scripture tabs
-A coloured spine bar (the scripture's marker colour) beside a small faith label and the scripture name in Cinzel. Resting: faint rule outline; selected: 1px gold line and a faint gold wash, text Cream. Arrow keys move between tabs.
+A small gold waveform (five bars, moving only on the selected tab) beside a small faith label and the scripture name in Cinzel. Resting: faint rule outline; selected: 1px gold line and a faint gold wash, text Cream. Arrow keys move between tabs.
 
 ### Cards / Containers (velvet niches)
 - **Corner Style:** 4px (arched for Luminaries).
