@@ -30,7 +30,7 @@ Along the way, the page builds trust before asking for anything: it shows how th
 
 - **"Reliquary of Luminaries" design:** every Luminary and scripture kept like a treasure in gold-rimmed velvet niches, on black and gold only
 - **The reliquary wheel:** 12 Luminaries in gold medallions turn around a glass centre window; each comes forward in turn, or click any one to bring them forward, and their card below is ringed in gold
-- Sections: hero wheel, scripture shelf, sacred-text reader, Luminaries gallery with filters, how it works, sample conversation, memorials, our promise, pricing (monthly/yearly), FAQ, final call to action, footer
+- Sections: hero wheel, scripture shelf, sacred-text reader, Luminaries gallery with filters, how it works, sample conversation, memorials, our promise, pricing as a curved 3D plan carousel (with a grid view and monthly/yearly switch), FAQ, final call to action, footer
 - One galaxy background behind every section: drifting gold nebula, twinkling stars and shooting stars
 - Responsive down to phone width
 - Real portraits and scripture data from the live app

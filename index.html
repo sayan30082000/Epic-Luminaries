@@ -242,11 +242,42 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .vow p{font-size:15.5px}
 @media (max-width:700px){.charter{padding:6px 24px}.vow{grid-template-columns:1fr}}
 
-/* ---------- Pricing: four niches in one cabinet ---------- */
-.switch{display:inline-flex;padding:4px;margin:30px 0 42px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--rule)}
+/* ---------- Pricing: the plans on a turning ring (carousel), or laid out as a cabinet (grid) ---------- */
+.price-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 26px;margin:30px 0 4px}
+.switch{display:inline-flex;padding:4px;border-radius:3px;box-shadow:inset 0 0 0 1px var(--rule)}
+.viewtoggle{display:inline-flex;gap:6px}
+.viewtoggle button{width:44px;height:40px;display:grid;place-items:center;border-radius:3px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--rule-soft);transition:color .2s ease,box-shadow .2s ease}
+.viewtoggle button:hover{color:var(--cream)}
+.viewtoggle button[aria-pressed="true"]{color:var(--gold-hi);background:#D4A84B14;box-shadow:inset 0 0 0 1px var(--gold)}
+.viewtoggle svg{width:24px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
+.ring-stage{--card-w:min(352px,78vw);position:relative;overflow:hidden;perspective:1500px;perspective-origin:50% 42%;padding:40px 0 18px;touch-action:pan-y;outline:none;-webkit-user-select:none;user-select:none}
+.ring-stage:focus-visible{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.plans.ring{position:relative;transform-style:preserve-3d;height:var(--ring-h,560px)}
+.plans.ring .plan{position:absolute;top:0;left:50%;width:var(--card-w);height:var(--ring-h,auto);margin-left:calc(var(--card-w) / -2);text-align:left;cursor:pointer;backface-visibility:hidden;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s ease}
+.plans.ring .plan.active{cursor:default}
+.plans.ring .plan::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:linear-gradient(var(--shade-dir,90deg),#05050800 10%,#050508e6 100%);opacity:var(--shade,0);transition:opacity .6s ease}
+.crosshair{position:absolute;left:50%;top:22px;width:calc(var(--card-w) + 36px);height:calc(var(--ring-h,560px) + 36px);transform:translateX(-50%);pointer-events:none;z-index:30;box-shadow:inset 0 0 0 1px #D4A84B26}
+.crosshair .c{position:absolute;width:22px;height:22px}
+.crosshair .c::before,.crosshair .c::after{content:"";position:absolute;background:var(--gold)}
+.crosshair .c::before{left:50%;top:0;bottom:0;width:1px}
+.crosshair .c::after{top:50%;left:0;right:0;height:1px}
+.crosshair .tl{left:-11px;top:-11px}.crosshair .tr{right:-11px;top:-11px}.crosshair .bl{left:-11px;bottom:-11px}.crosshair .br{right:-11px;bottom:-11px}
+.ring-caption{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:22px;text-align:center}
+.ring-caption .txt{min-width:240px}
+.ring-caption .txt b{display:block;font-family:var(--engrave);font-weight:700;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+.ring-caption .txt span{display:block;margin-top:2px;font-size:15px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.ring-nav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--gold);box-shadow:0 0 0 1px var(--rule),inset 0 0 0 4px var(--velvet),inset 0 0 0 5px var(--rule-soft);transition:color .2s ease,box-shadow .2s ease}
+.ring-nav:hover{color:var(--gold-hi);box-shadow:0 0 0 1px var(--gold),inset 0 0 0 4px var(--velvet),inset 0 0 0 5px var(--rule)}
+.ring-nav .i{font-size:18px}
+.ring-nav.prev .i{transform:scaleX(-1)}
+/* grid view: the same plans as one cabinet */
+.ring-stage.grid{overflow:visible;padding:30px 20px 0;max-width:var(--max);margin:0 auto}
+.ring-stage.grid .crosshair{display:none}
+.ring-stage.grid + .wrap .ring-caption{display:none}
+.plans.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(206px,1fr));gap:18px;text-align:left;align-items:stretch}
+@media (prefers-reduced-motion:reduce){.plans.ring .plan,.plans.ring .plan::after{transition:none}}
 .switch button{min-height:38px;padding:8px 18px;border-radius:2px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .switch button[aria-pressed="true"]{background:#D4A84B14;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold)}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:left;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame)}
 .plan.pop{box-shadow:0 0 0 1px var(--gold),inset 0 0 0 5px var(--well),inset 0 0 0 6px var(--gold)}
 .plan .ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-family:var(--engrave);font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);background:var(--velvet);box-shadow:0 0 0 1px var(--gold);padding:4px 12px;border-radius:2px;white-space:nowrap}
@@ -258,11 +289,7 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .plan li{display:flex;gap:10px;align-items:baseline}
 .plan li .i{color:var(--gold);font-size:13px;transform:translateY(2px)}
 .plan .btn{width:100%}
-.founding{margin-top:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 28px;border-radius:4px;text-align:left;background:#0B0A0DE6;box-shadow:var(--frame)}
-.founding b{display:block;font-family:var(--engrave);font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--cream)}
-.founding p{font-size:15px}
-@media (max-width:1020px){.plans{grid-template-columns:repeat(2,1fr);row-gap:28px}}
-@media (max-width:560px){.plans{grid-template-columns:1fr}}
+@media (max-width:560px){.plans.grid{grid-template-columns:1fr}.ring-caption{gap:12px}.ring-caption .txt{min-width:0}.ring-caption .txt b{font-size:16px}}
 
 /* ---------- FAQ ---------- */
 .faq{max-width:800px;margin:40px auto 0}
@@ -453,14 +480,26 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
 <section id="pricing" aria-labelledby="price-title">
   <div class="wrap center">
     <h2 id="price-title">Free to begin, and <em>less than a coffee</em> a month to go further.</h2>
-    <div class="switch" role="group" aria-label="Billing period">
-      <button aria-pressed="true" data-period="m">Monthly</button>
-      <button aria-pressed="false" data-period="y">Yearly, save 20%</button>
+    <div class="price-bar">
+      <div class="switch" role="group" aria-label="Billing period">
+        <button aria-pressed="true" data-period="m">Monthly</button>
+        <button aria-pressed="false" data-period="y">Yearly, save 20%</button>
+      </div>
+      <div class="viewtoggle" role="group" aria-label="How to show the plans">
+        <button type="button" aria-pressed="true" data-view="ring" aria-label="Carousel"><svg viewBox="0 0 26 16" aria-hidden="true"><rect x="7.5" y="1.5" width="11" height="13" rx="1"/><path d="M4 3.5v9M1.5 5.5v5M22 3.5v9M24.5 5.5v5"/></svg></button>
+        <button type="button" aria-pressed="false" data-view="grid" aria-label="Grid"><svg viewBox="0 0 26 16" aria-hidden="true"><rect x="3" y="1.5" width="9" height="5.5" rx=".8"/><rect x="14" y="1.5" width="9" height="5.5" rx=".8"/><rect x="3" y="9" width="9" height="5.5" rx=".8"/><rect x="14" y="9" width="9" height="5.5" rx=".8"/></svg></button>
+      </div>
     </div>
-    <div class="plans" id="plans"></div>
-    <div class="founding">
-      <div><b>Founding Seeker · $99 lifetime</b><p>Everything in Scholar, forever. Only 1,000 founding places.</p></div>
-      <a class="btn btn-line btn-small" data-app="pricing" href="#">Claim a founding place <svg class="i"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="ring-stage" id="ring-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Plans. Use the left and right arrow keys to turn.">
+    <div class="crosshair" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+    <div class="plans ring" id="plans"></div>
+  </div>
+  <div class="wrap">
+    <div class="ring-caption">
+      <button type="button" class="ring-nav prev" aria-label="Previous plan"><svg class="i"><use href="#i-arrow"/></svg></button>
+      <p class="txt" aria-live="polite"><b id="cap-name"></b><span id="cap-price"></span></p>
+      <button type="button" class="ring-nav next" aria-label="Next plan"><svg class="i"><use href="#i-arrow"/></svg></button>
     </div>
   </div>
 </section>
@@ -779,27 +818,97 @@ const PLANS = [
   {name:"Explorer", m:0, cta:"Begin free", feats:["5 AI conversations a month","2 sacred texts","Basic Luminary profiles","1 Memorial Corner"]},
   {name:"Seeker", m:4.99, cta:"Choose Seeker", feats:["50 AI conversations a month","All 4 sacred texts","All 45 Luminaries","Reading progress sync","7 languages"]},
   {name:"Scholar", m:14.99, pop:true, cta:"Choose Scholar", feats:["Unlimited conversations","All texts, plus new ones","Voice calls with Luminaries (30 min)","1 Memorial soul","Priority support"]},
-  {name:"Sage", m:29.99, cta:"Choose Sage", feats:["Everything in Scholar","Voice calls (120 min)","Up to 5 Memorial souls","Voice memorials","Early access"]}
+  {name:"Sage", m:29.99, cta:"Choose Sage", feats:["Everything in Scholar","Voice calls (120 min)","Up to 5 Memorial souls","Voice memorials","Early access"]},
+  {name:"Founding Seeker", once:99, cta:"Claim a founding place", feats:["Everything in Scholar, forever","Never pay again","Founding member badge","A say in new features","Only 1,000 places"]}
 ];
-let period = "m";
+let period = "m", active = 0, view = "ring";
 const yearlyMonth = m => Math.floor(m*0.8*100)/100;
+const plansEl = document.getElementById("plans"), stage = document.getElementById("ring-stage");
+const priceOf = p => {
+  if (p.once) return {price:"$" + p.once, small:" once", billed:"One payment, no renewals", cap:"$99 once · Scholar, forever"};
+  if (p.m === 0) return {price:"Free", small:"", billed:"Forever", cap:"Free forever · no card needed"};
+  const v = period === "y" ? yearlyMonth(p.m) : p.m;
+  return {price:"$" + v.toFixed(2), small:" /mo", billed: period === "y" ? `Billed $${(v*12).toFixed(2)} a year` : "Billed monthly",
+          cap:`$${v.toFixed(2)} a month` + (period === "y" ? " · billed yearly" : "")};
+};
 function renderPlans(){
-  document.getElementById("plans").innerHTML = PLANS.map(p => {
-    const price = p.m === 0 ? "Free" : "$" + (period === "y" ? yearlyMonth(p.m) : p.m).toFixed(2);
-    const billed = p.m === 0 ? "Forever" : period === "y" ? `Billed $${(yearlyMonth(p.m)*12).toFixed(2)} a year` : "Billed monthly";
-    return `<div class="plan${p.pop?' pop':''}">${p.pop?'<span class="ribbon">Most popular</span>':''}
-      <h3>${p.name}</h3><div class="price">${price}${p.m?'<small> /mo</small>':''}</div><div class="billed">${billed}</div>
+  plansEl.innerHTML = PLANS.map((p, i) => {
+    const q = priceOf(p);
+    return `<div class="plan${p.pop?' pop':''}" data-i="${i}">${p.pop?'<span class="ribbon">Most popular</span>':''}
+      <h3>${p.name}</h3><div class="price">${q.price}${q.small?`<small>${q.small}</small>`:''}</div><div class="billed">${q.billed}</div>
       <ul>${p.feats.map(f=>`<li>${STAR}${f}</li>`).join("")}</ul>
       <a class="btn ${p.m===0?'btn-plate':'btn-line'}" href="${p.m===0?APP.start:APP.pricing}">${p.cta}</a></div>`;
   }).join("");
+  layoutRing(true);
 }
+/* the ring: each plan sits at an offset d from the focused one (-2..2, wrapping); side plans turn away and recede */
+function layoutRing(instant){
+  const cards = [...plansEl.children], n = cards.length;
+  plansEl.className = "plans " + view;
+  stage.classList.toggle("grid", view === "grid");
+  if (view === "grid") {
+    cards.forEach(c => { c.style.cssText = ""; c.classList.remove("active"); c.removeAttribute("aria-hidden"); c.querySelectorAll("a").forEach(a => a.removeAttribute("tabindex")); });
+    return;
+  }
+  const w = cards[0].offsetWidth, narrow = innerWidth < 600;
+  const gap = w * (narrow ? .86 : .92), turn = narrow ? 26 : 34, depth = narrow ? 120 : 170;
+  cards.forEach(c => { c.style.height = "auto"; });                     // measure natural heights, then make every plan the tallest
+  stage.style.setProperty("--ring-h", Math.max(...cards.map(c => c.offsetHeight)) + "px");
+  cards.forEach(c => { c.style.height = ""; });
+  cards.forEach((c, i) => {
+    let d = ((i - active) % n + n) % n; if (d > n / 2) d -= n;
+    const prev = c.dataset.d === undefined ? d : +c.dataset.d;
+    if (instant || Math.abs(d - prev) > 2) { c.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transition = ""; })); }
+    c.dataset.d = d;
+    c.style.transform = `translateX(${d * gap}px) translateZ(${-Math.abs(d) * depth}px) rotateY(${-d * turn}deg)`;
+    c.style.opacity = Math.abs(d) >= 2 ? .5 : 1;
+    c.style.zIndex = 10 - Math.abs(d);
+    c.style.setProperty("--shade", Math.min(.85, Math.abs(d) * .42));
+    c.style.setProperty("--shade-dir", d < 0 ? "270deg" : "90deg");
+    c.classList.toggle("active", d === 0);
+    c.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+    c.querySelectorAll("a").forEach(a => d === 0 ? a.removeAttribute("tabindex") : a.setAttribute("tabindex", "-1"));
+  });
+  const p = PLANS[active];
+  document.getElementById("cap-name").textContent = p.name;
+  document.getElementById("cap-price").textContent = priceOf(p).cap;
+}
+const turnTo = i => { active = (i + PLANS.length) % PLANS.length; layoutRing(); };
+let dragX = null, dragged = false;
+plansEl.addEventListener("click", e => {
+  const c = e.target.closest(".plan");
+  if (view !== "ring" || !c) return;
+  if (dragged || !c.classList.contains("active")) { e.preventDefault(); if (!dragged) turnTo(+c.dataset.i); }
+  dragged = false;
+}, true);
+stage.addEventListener("pointerdown", e => { if (view === "ring") { dragX = e.clientX; dragged = false; } });
+stage.addEventListener("pointerup", e => {
+  if (dragX === null) return;
+  const dx = e.clientX - dragX; dragX = null;
+  if (Math.abs(dx) > 45) { dragged = true; turnTo(active + (dx < 0 ? 1 : -1)); }
+});
+stage.addEventListener("keydown", e => {
+  if (view !== "ring") return;
+  if (e.key === "ArrowRight") { e.preventDefault(); turnTo(active + 1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); turnTo(active - 1); }
+});
+document.querySelector(".ring-nav.prev").addEventListener("click", () => turnTo(active - 1));
+document.querySelector(".ring-nav.next").addEventListener("click", () => turnTo(active + 1));
+document.querySelector(".viewtoggle").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  view = b.dataset.view;
+  document.querySelectorAll(".viewtoggle button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  layoutRing(true);
+});
 document.querySelector(".switch").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   period = b.dataset.period;
   document.querySelectorAll(".switch button").forEach(x => x.setAttribute("aria-pressed", x === b));
   renderPlans();
 });
+let ringT; addEventListener("resize", () => { clearTimeout(ringT); ringT = setTimeout(() => layoutRing(true), 120); });
 renderPlans();
+document.fonts && document.fonts.ready.then(() => layoutRing(true));
 
 /* footer links still to be confirmed */
 document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click", e => e.preventDefault()));
