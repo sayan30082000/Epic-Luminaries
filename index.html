@@ -254,8 +254,9 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .ring-stage:focus-visible{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .plans.ring{position:relative;transform-style:preserve-3d;height:var(--ring-h,560px)}
 .plans.ring .plan{position:absolute;top:0;left:50%;width:var(--card-w);height:var(--ring-h,auto);margin-left:calc(var(--card-w) / -2);text-align:left;cursor:pointer;backface-visibility:hidden;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s ease}
+.plans.ring .plan{background:#0B0A0D}
 .plans.ring .plan.active{cursor:default}
-.plans.ring .plan::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:linear-gradient(var(--shade-dir,90deg),#05050800 10%,#050508e6 100%);opacity:var(--shade,0);transition:opacity .6s ease}
+.plans.ring .plan::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:linear-gradient(var(--shade-dir,90deg),#05050800 45%,#050508e6 100%);opacity:var(--shade,0);transition:opacity .6s ease}
 .crosshair{position:absolute;left:50%;top:22px;width:calc(var(--card-w) + 36px);height:calc(var(--ring-h,560px) + 36px);transform:translateX(-50%);pointer-events:none;z-index:30;box-shadow:inset 0 0 0 1px #D4A84B26}
 .crosshair .c{position:absolute;width:22px;height:22px}
 .crosshair .c::before,.crosshair .c::after{content:"";position:absolute;background:var(--gold)}
@@ -861,9 +862,9 @@ function layoutRing(instant){
     if (instant || Math.abs(d - prev) > 2) { c.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transition = ""; })); }
     c.dataset.d = d;
     c.style.transform = `translateX(${d * gap}px) translateZ(${-Math.abs(d) * depth}px) rotateY(${-d * turn}deg)`;
-    c.style.opacity = Math.abs(d) >= 2 ? .5 : 1;
+    c.style.opacity = 1;
     c.style.zIndex = 10 - Math.abs(d);
-    c.style.setProperty("--shade", Math.min(.85, Math.abs(d) * .42));
+    c.style.setProperty("--shade", Math.abs(d) * .14);
     c.style.setProperty("--shade-dir", d < 0 ? "270deg" : "90deg");
     c.classList.toggle("active", d === 0);
     c.setAttribute("aria-hidden", d === 0 ? "false" : "true");
