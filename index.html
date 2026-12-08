@@ -298,9 +298,9 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .final h2{font-size:clamp(34px,5vw,60px)}
 .final .cta-row{justify-content:center;margin-top:34px}
 
-/* ---------- Above the footer: "The Eternal Wisdom". A gold celestial sphere in four orbits of light,
-   drawn in 3D by the module at the end of the page. Animation only: no words or links in it. ---------- */
-.cosmos-stage{position:relative;height:clamp(560px,88vh,880px);overflow:hidden;isolation:isolate}
+/* ---------- Footer animation: "The Eternal Wisdom". A gold celestial sphere in four orbits of light,
+   drawn in 3D by the module at the end of the page, in the middle of the footer. ---------- */
+.cosmos-stage{position:relative;height:clamp(620px,86vh,880px);overflow:hidden;isolation:isolate}
 /* the scene fades in from the page above and out into the footer below */
 .cosmos-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
 .cosmos-stage.gl .cosmos-gl{opacity:1}
@@ -309,11 +309,24 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .cosmos-stage.gl .cosmos-fallback{opacity:0}
 .cosmos-fallback .globe{position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF1C4 0%,#E8C574 18%,#B8862B 46%,#5C3F12 76%,#1E1408 100%);box-shadow:0 0 90px 14px #D4A84B33,inset -18px -24px 60px #050508b3}
 .cosmos-fallback i{position:absolute;inset:var(--in);border-radius:50%;box-shadow:0 0 0 1px #D4A84B99;transform:rotate(var(--r)) scaleY(var(--s))}
-@media (max-width:600px){.cosmos-stage{height:clamp(440px,70vh,600px)}}
+@media (max-width:899px){.cosmos-stage{height:clamp(400px,100vw,620px)}}
 @media (prefers-reduced-motion:reduce){.cosmos-gl,.cosmos-fallback{transition:none}}
 
 /* ---------- Footer ---------- */
-footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;overflow:hidden}
+footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow:hidden}
+/* the sphere fills the top of the footer; the details sit on its left and right (stacked under it on narrow screens) */
+.foot-cosmos{position:relative}
+.foot-right{display:flex;flex-direction:column;gap:0}
+@media (min-width:900px){
+  .foot-cosmos > .foot{position:absolute;inset:0;z-index:1;align-items:center;flex-wrap:nowrap;pointer-events:none}
+  .foot-cosmos > .foot > *{pointer-events:auto}
+  .foot-cosmos .byline{max-width:260px}
+  .foot-right{align-items:flex-end;text-align:right;max-width:340px}
+  .foot-right .legal{white-space:nowrap}
+  .foot-right nav{flex-direction:column;align-items:flex-end;gap:16px}
+}
+@media (max-width:899px){.foot-cosmos > .foot{padding-top:6px}}
+@media (min-width:600px) and (max-width:899px){.foot-cosmos > .foot{flex-wrap:nowrap}.foot-right{align-items:flex-end;text-align:right}.foot-right nav{flex-direction:column;align-items:flex-end;gap:14px}}
 .foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
 .byline{display:flex;flex-direction:column;gap:12px;max-width:380px}
 .byline .made{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--cream)}
@@ -530,24 +543,27 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
 </section>
 </main>
 
-<div class="cosmos-stage" aria-hidden="true">
-  <canvas class="cosmos-gl"></canvas>
-  <div class="cosmos-fallback" aria-hidden="true"><span class="globe"></span><i style="--in:9%;--r:-16deg;--s:.3"></i><i style="--in:5%;--r:24deg;--s:.26"></i><i style="--in:2%;--r:-58deg;--s:.36"></i><i style="--in:0%;--r:62deg;--s:.22"></i></div>
-</div>
-
 <footer>
-  <div class="wrap">
-    <div class="foot">
+  <div class="foot-cosmos">
+    <div class="cosmos-stage" aria-hidden="true">
+      <canvas class="cosmos-gl"></canvas>
+      <div class="cosmos-fallback" aria-hidden="true"><span class="globe"></span><i style="--in:9%;--r:-16deg;--s:.3"></i><i style="--in:5%;--r:24deg;--s:.26"></i><i style="--in:2%;--r:-58deg;--s:.36"></i><i style="--in:0%;--r:62deg;--s:.22"></i></div>
+    </div>
+    <div class="wrap foot">
       <div class="byline">
         <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">Epic Luminaries</a>
         <p>Wisdom without borders, presented with reverence.</p>
         <a class="made" href="https://lofistack.com/" target="_blank" rel="noopener">A product of <span class="lofi-logo" role="img" aria-label="LofiStack"></span></a>
       </div>
-      <nav aria-label="Footer">
-        <a href="#" data-todo="about">About</a><a href="#" data-todo="help">Help</a><a href="#" data-todo="privacy">Privacy</a><a href="#" data-todo="terms">Terms</a><a href="#" data-todo="refund">Refund Policy</a>
-      </nav>
+      <div class="foot-right">
+        <nav aria-label="Footer">
+          <a href="#" data-todo="about">About</a><a href="#" data-todo="help">Help</a><a href="#" data-todo="privacy">Privacy</a><a href="#" data-todo="terms">Terms</a><a href="#" data-todo="refund">Refund Policy</a>
+        </nav>
+        <div class="legal">© 2026 Epic Luminaries. All rights reserved.</div>
+      </div>
     </div>
-    <div class="legal">© 2026 Epic Luminaries. All rights reserved.</div>
+  </div>
+  <div class="wrap">
     <div class="wordmark" aria-hidden="true"><div class="wm-3d"><span class="wm-face"><span class="w1">Epic</span> <span class="w2">Luminaries</span></span></div></div>
   </div>
 </footer>
@@ -806,6 +822,8 @@ let litName = "Buddha";
     decide();
     const p = location.hash.length > 1 && document.getElementById(location.hash.slice(1))?.closest(".j-panel");
     if (p && pinned) goTo(panels.indexOf(p), false);
+    // the journey's height was only just set, so a link straight to a later section (#pricing) is re-aimed
+    else if (location.hash.length > 1 && !p) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: "instant"});
   });
 })();
 /* ---------- The Luminaries shelf ---------- */
@@ -904,19 +922,16 @@ function layoutRing(instant){
 const turnTo = i => { active = (i + PLANS.length) % PLANS.length; layoutRing(); };
 
 /* the ring keeps moving on its own: one plan forward every 2 seconds while it is on screen.
-   It holds while the mouse is over the pricing section (and starts again when it leaves),
-   while a card is being dragged, or while a keyboard user is focused inside it. */
-let autoT = null, ringSeen = false, ringHover = false, ringKeys = false, ringDrag = false;
+   It keeps turning even with the mouse over it; it holds only while a card is being dragged,
+   or while a keyboard user is focused inside it. */
+let autoT = null, ringSeen = false, ringKeys = false, ringDrag = false;
 function autoplay(){
   clearInterval(autoT); autoT = null;
-  if (!ringSeen || ringHover || ringKeys || ringDrag) return;
+  if (!ringSeen || ringKeys || ringDrag) return;
   autoT = setInterval(() => { if (!document.hidden) turnTo(active + 1); }, 2000);
 }
 const userTurn = i => { turnTo(i); autoplay(); };                  // a turn by the visitor restarts the timer
 new IntersectionObserver(es => { ringSeen = es[0].isIntersecting; autoplay(); }, {threshold: .25}).observe(stage);
-const pricingSec = document.getElementById("pricing");
-pricingSec.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { ringHover = true; autoplay(); } });
-pricingSec.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { ringHover = false; autoplay(); } });
 stage.addEventListener("focusin", e => { ringKeys = e.target.matches(":focus-visible"); autoplay(); });
 stage.addEventListener("focusout", e => { if (!stage.contains(e.relatedTarget)) { ringKeys = false; autoplay(); } });
 
@@ -1010,7 +1025,7 @@ document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click"
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
-/* ---------- Above the footer: "The Eternal Wisdom". A gold celestial sphere in four orbits of light ----------
+/* ---------- Footer animation: "The Eternal Wisdom". A gold celestial sphere in four orbits of light ----------
    One engraved gold sphere (constellations lit in its surface), four gold orbit rings, each carrying a
    lit jewel, and a field of gold stars and orbit dust. As it scrolls in, GSAP ScrollTrigger brings the camera
    down from far above and the rings open out of a single plane into their orbits. The sphere turns on its
@@ -1220,11 +1235,11 @@ function cosmos(){
   const st = {p: reduce ? 1 : 0};
   let manual = false;
   if (!reduce && gs) {
-    gs.timeline({scrollTrigger: {trigger: stage, start: "top bottom", end: "top top", scrub: 1.2}}).to(st, {p: 1, ease: "none"});
+    gs.timeline({scrollTrigger: {trigger: stage, start: "top bottom", end: "bottom bottom", scrub: 1.2}}).to(st, {p: 1, ease: "none"});
     const refresh = () => ScrollTrigger.refresh();
     addEventListener("load", refresh); document.fonts && document.fonts.ready.then(refresh);
   } else if (!reduce) manual = true;                                // GSAP missing: follow the scroll by hand
-  const scrollP = () => { const r = stage.getBoundingClientRect(); return Math.min(1, Math.max(0, 1 - r.top / innerHeight)); };
+  const scrollP = () => { const r = stage.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight - r.top) / r.height)); };
 
   // ---- the mouse: the scene leans toward it (mouse only; touch gets a slow drift instead)
   const ptr = {x: 0, y: 0, tx: 0, ty: 0};
@@ -1267,7 +1282,9 @@ function cosmos(){
     if (composer) { composer.setPixelRatio(dpr); composer.setSize(W, H); }
     camera.aspect = W / H; camera.updateProjectionMatrix();
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    D = Math.max(3.7 / t, (camera.aspect < 1 ? 3.3 : 4.1) / (t * camera.aspect));   // keep sphere and rings in frame
+    // on wide screens the footer details sit either side, so the rings are kept to the middle of the stage
+    const sides = matchMedia("(min-width: 900px)").matches, ringPx = Math.min(H * (sides ? .42 : .46), W * (sides ? .21 : .47));
+    D = 3.7 * H / (2 * t * ringPx);
     stars.material.uniforms.uScale.value = dust.material.uniforms.uScale.value = 30 * H / 900 * dpr;
     if (!run) still();
   }
