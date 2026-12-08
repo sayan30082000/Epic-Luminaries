@@ -308,7 +308,7 @@ footer .final{padding:96px 0 0}                /* the closing call to action ope
 /* no WebGL (or the 3D library could not load): a still sphere and four rings drawn in CSS */
 .cosmos-fallback{position:absolute;left:50%;top:50%;width:min(78vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .9s ease}
 .cosmos-stage.gl .cosmos-fallback{opacity:0}
-.cosmos-fallback .globe{position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF1C4 0%,#E8C574 18%,#B8862B 46%,#5C3F12 76%,#1E1408 100%);box-shadow:0 0 90px 14px #D4A84B33,inset -18px -24px 60px #050508b3}
+.cosmos-fallback .globe{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF1C4 0%,#E8C574 18%,#B8862B 46%,#5C3F12 76%,#1E1408 100%);box-shadow:0 0 90px 14px #D4A84B33,inset -18px -24px 60px #050508b3}
 .cosmos-fallback i{position:absolute;inset:var(--in);border-radius:50%;box-shadow:0 0 0 1px #D4A84B99;transform:rotate(var(--r)) scaleY(var(--s))}
 @media (min-width:900px){.cosmos-stage{height:clamp(400px,var(--stage-h,86vh),880px)}}   /* --stage-h: set by the script so the sphere sits mid-screen at the end of the page */
 @media (max-width:899px){.cosmos-stage{height:clamp(340px,90vw,620px)}}
@@ -549,7 +549,7 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
   <div class="foot-cosmos">
     <div class="cosmos-stage" aria-hidden="true">
       <canvas class="cosmos-gl"></canvas>
-      <div class="cosmos-fallback" aria-hidden="true"><span class="globe"></span><i style="--in:0%;--r:90deg;--s:.42"></i><i style="--in:0%;--r:30deg;--s:.42"></i><i style="--in:0%;--r:-30deg;--s:.42"></i></div>
+      <div class="cosmos-fallback" aria-hidden="true"><span class="globe"></span><i style="--in:0%;--r:90deg;--s:.55"></i><i style="--in:0%;--r:30deg;--s:.55"></i><i style="--in:0%;--r:-30deg;--s:.55"></i></div>
     </div>
     <div class="wrap foot">
       <div class="byline">
@@ -1101,7 +1101,7 @@ function cosmos(){
 
   // ---- the sphere's surface, drawn once: an engraved celestial globe. Grooves go in the bump map;
   //      the stars and their constellation lines go in the glow map, so they shine out of the gold.
-  const R = 1.5;
+  const R = 1.25;                                                  // the nucleus: well inside the clear middle of the orbits
   const surface = (() => {
     const W = small ? 1024 : 2048, H = W / 2, s = W / 1024;
     const bump = document.createElement("canvas"), lit = document.createElement("canvas");
@@ -1155,9 +1155,11 @@ function cosmos(){
   const halo = glow(R * 5, .5), aura = glow(R * 13, .14, 0xb8862b);
   world.add(aura, halo, globe);
 
-  // ---- three orbits, as in the atom diagram: each a circle tipped back so it reads as a long ellipse round the
-  //      nucleus (short axis ORBIT_FLAT of the long one), turned 60 degrees from the next: one upright, two crossing it
-  const ORBIT_R = 4.2, ORBIT_FLAT = .42, TIP = Math.asin(ORBIT_FLAT);
+  // ---- three orbits, as in the atom diagram: long ellipses round the nucleus, turned 60 degrees from each other
+  //      (one upright, two crossing it). Each ellipse is ORBIT_R long and ORBIT_B wide either side of the centre, and
+  //      leans only ORBIT_D in depth, so it reads as 3D but its inner edge always stays clear of the nucleus.
+  const ORBIT_R = 4.2, ORBIT_B = 2.3, ORBIT_D = 1, ORBIT_L = Math.hypot(ORBIT_B, ORBIT_D);
+  const orbitAt = (a, v) => v.set(Math.cos(a) * ORBIT_R, Math.sin(a) * ORBIT_B, Math.sin(a) * ORBIT_D);
   const RINGS = [
     {r: ORBIT_R, angle: Math.PI / 2,  speed:  .17, at: .4},
     {r: ORBIT_R, angle: Math.PI / 6,  speed: -.14, at: 2.3},
@@ -1200,19 +1202,20 @@ function cosmos(){
     return sp;
   };
   const orbits = RINGS.map((o, i) => {
-    const pivot = new THREE.Group(), tip = new THREE.Group(), spin = new THREE.Group();   // turn in the screen > tip back > go round
-    tip.rotation.x = TIP; spin.rotation.y = o.at;
+    // the ring: a circle squashed to the ellipse (squash the depth axis, then lean it up into the screen)
+    const pivot = new THREE.Group(), tip = new THREE.Group(), spin = new THREE.Group();
+    tip.rotation.x = -Math.atan2(ORBIT_B, ORBIT_D); spin.scale.set(1, 1, ORBIT_L / ORBIT_R);
     const band = new THREE.Mesh(new THREE.TorusGeometry(o.r, .017, 10, 320).rotateX(Math.PI / 2), ringMat);
     const hair = new THREE.Mesh(new THREE.TorusGeometry(o.r + .075, .004, 6, 320).rotateX(Math.PI / 2), hairMat);
     spin.add(band, hair);
-    for (let k = 0, n = PER[i]; k < n; k++) {                         // Luminaries spaced evenly round the ring, each in a soft glow
-      const a = (k / n + i * .13) * Math.PI * 2, x = Math.cos(a) * o.r, z = Math.sin(a) * o.r;
-      const soft = glow(medalSize * 1.9, .45, 0xffd27a), m = medal();
-      soft.position.set(x, 0, z); m.position.set(x, 0, z);
-      spin.add(soft, m);
-    }
     tip.add(spin); pivot.add(tip); world.add(pivot);
-    return {...o, pivot, spin, i};
+    const riders = [];                                              // Luminaries spaced evenly round the ellipse, each in a soft glow
+    for (let k = 0, n = PER[i]; k < n; k++) {
+      const soft = glow(medalSize * 1.9, .45, 0xffd27a), m = medal();
+      pivot.add(soft, m);                                           // not inside the squashed ring, so the frames stay round
+      riders.push({soft, m, at: (k / n + i * .13) * Math.PI * 2});
+    }
+    return {...o, pivot, riders, turn: o.at, i};
   });
 
   // ---- particles: one draw call for the star field, one for the dust that circles in the orbits
@@ -1311,8 +1314,9 @@ function cosmos(){
     orbits.forEach(o => {                                           // the orbits fan out from one, one after another
       const ei = ease(clamp((clamp(st.p) - o.i * .08) / .76));
       o.pivot.rotation.z = lerp(Math.PI / 2, o.angle, ei);
-      o.pivot.scale.setScalar(.55 + .45 * ei);
-      o.spin.rotation.y += o.speed * dt;
+      o.pivot.scale.setScalar(.8 + .2 * ei);                        // never small enough to touch the nucleus
+      o.turn += o.speed * dt;
+      o.riders.forEach(r => { orbitAt(r.at + o.turn, r.m.position); r.soft.position.copy(r.m.position); });
     });
     dust.rotation.y += dt * .025; stars.rotation.y = time * .004;
     stars.material.uniforms.uTime.value = dust.material.uniforms.uTime.value = time;
