@@ -1,6 +1,6 @@
 # Epic Luminaries — Landing Page
 
-Draft landing page for **Epic Luminaries**, a multi-faith AI app: read the Bhagavad Gita, Quran, Bible and Dhammapada with AI context, and talk with 45 of history's greatest minds. A product of LofiStack.
+Draft landing page for **Epic Luminaries**, a multi-faith AI app: talk with 45 of history's greatest minds. A product of LofiStack.
 
 **🔗 Live site: https://sayan30082000.github.io/Epic-Luminaries/**
 
@@ -10,7 +10,6 @@ This site is the front door to Epic Luminaries. It gives visitors one clear prom
 
 It is for people who want to:
 
-- **Read** the Bhagavad Gita (Hinduism), Quran (Islam), Bible (Christianity) and Dhammapada (Buddhism) with a translation and AI context beside every verse
 - **Converse** with 45 of history's great minds (saints, scientists, poets and leaders) by voice or text
 - **Remember** someone they have lost through a private, gentle memorial
 
@@ -28,13 +27,14 @@ Along the way, the page builds trust before asking for anything: it shows how th
 
 ## Features
 
-- **"Reliquary of Luminaries" design:** every Luminary and scripture kept like a treasure in gold-rimmed velvet niches, on black and gold only
+- **"Reliquary of Luminaries" design:** every Luminary kept like a treasure in gold-rimmed velvet niches, on black and gold only
 - **The reliquary wheel:** 12 Luminaries in gold medallions turn around a glass centre window; each comes forward in turn, or click any one to bring them forward, and their card below is ringed in gold
-- Sections: hero wheel, scripture shelf, sacred-text reader, Luminaries gallery with filters, one pinned "journey" section that shifts through how it works, a sample conversation, memorials and our promise as you scroll, pricing as a curved 3D plan carousel (with a monthly/yearly switch), FAQ, final call to action, footer
+- Sections: hero wheel, Luminaries gallery with filters, one pinned "journey" section that shifts through how it works, a sample conversation, memorials and our promise as you scroll, pricing as a curved 3D plan carousel (with a monthly/yearly switch), FAQ, final call to action, footer
 - One galaxy background behind every section: drifting gold nebula, twinkling stars and shooting stars
 - A 3D gold footer wordmark: raised gold lettering that tilts toward the pointer, sways gently on its own and catches a slow sweep of light
+- Above the footer, "The Eternal Wisdom" (Three.js + GSAP ScrollTrigger), animation only: an engraved gold celestial sphere in four gold orbits of light with thousands of gold stars, soft bloom, mouse parallax and a scroll-driven camera. Phones and weaker devices get fewer particles and no bloom, reduced motion gets one still frame, and without WebGL a CSS gold sphere stands in
 - Responsive down to phone width
-- Real portraits and scripture data from the live app
+- Real portraits from the live app
 
 ## Run locally
 

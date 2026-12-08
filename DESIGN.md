@@ -186,15 +186,12 @@ A night-cabinet palette: near-black velvet, one family of golds used as line and
 - **Old Gold** (#8A6A22): the dim gold of things that recede: the inner bezel of medallions, diamond separators in the stats inscription, and the scrollbar thumb.
 - **Plate Ink** (#1A1205): the only text colour allowed on the gold-leaf plate.
 
-### Scripture markers
-No faith gets its own colour. Every scripture is marked the same way, in gold: a gold voice waveform (gold-hi to old gold bars that rise and fall like speech) on the scripture shelf and in each scripture tab, a gold diamond in the reader header and a gold rule above the AI context. One gold for every faith is part of treating them equally.
-
 ### Neutral
 - **Velvet** (#050508): the page, the header (at 90% opacity), plaques, ribbons, medallion gaps and the gap ring inside every bezel.
-- **Well** (#0B0A0D): the floor of every niche (reader, chat, plans, memorial card, charter, Luminary niches), usually at 90–95% opacity so the galaxy breathes through.
+- **Well** (#0B0A0D): the floor of every niche (chat, plans, memorial card, charter, Luminary niches), usually at 90–95% opacity so the galaxy breathes through.
 - **Deep Well** (#111015): the one step lighter than a niche floor; used only for the Luminary's reply bubble in the sample conversation.
 - **Cream** (#F5F0E6): headings, names, verses, quotes, translations, prices and anything that must read first.
-- **Soft Ink** (#CFC6B4): body copy, leads, nav links and resting chips and tabs.
+- **Soft Ink** (#CFC6B4): body copy, leads, nav links and resting chips.
 - **Muted Parchment** (#A1977F): secondary text: micro-copy under buttons, sample notes, chapter counts, billing lines, footer legal.
 - **Gold Rule** (#D4A84B at 35% alpha) and **Faint Gold Rule** (#D4A84B at 18% alpha): hairline dividers, niche frames, resting chip and tab outlines, section borders. Faint is the default divider; the stronger rule marks a hover or an inner bezel.
 - **Star Gold** (#E2BE6A): galaxy only (stars and the shooting-star trail), alongside cream stars and a deep gold star tone.
@@ -226,7 +223,7 @@ No faith gets its own colour. Every scripture is marked the same way, in gold: a
 - **Headline** (600, clamp(30px, 4.2vw, 48px), 1.08, -0.03em): every section heading, balanced wrap; the closing call scales up to 60px.
 - **Headline accent** (Instrument Serif italic 400, gold): the accent phrase inside a display or headline, set as `<em>`.
 - **Title** (600, 18–20px, -0.02em): Luminary names, rail steps, the memorial care card, FAQ questions (18px).
-- **Engraved title** (Cinzel 700, 15px, 0.12–0.14em, uppercase): plan names, vow titles, the wheel plaque name, scripture names on the shelf (14px, 0.06em, mixed case).
+- **Engraved title** (Cinzel 700, 15px, 0.12–0.14em, uppercase): plan names, vow titles, the wheel plaque name.
 - **Body** (400, 16px, 1.6): running copy in Soft Ink; 15–15.5px inside niches. Leads run 17.5px at max 58ch; FAQ answers max 66ch.
 - **Label** (Cinzel 700, 11.5–13px, 0.12–0.16em, uppercase): buttons, nav, chips, switch, badges, ribbons, the stats inscription, Luminary titles, "Start a conversation" links.
 - **Quote** (Noto Serif 400, 21px, 1.55): verse translations; 15px in Luminary niches; 16px for the Luminary's chat replies. Always upright.
@@ -235,7 +232,7 @@ No faith gets its own colour. Every scripture is marked the same way, in gold: a
 - **Price** (Space Grotesk 600, 42px, -0.04em, tabular figures): plan prices; all counts use tabular figures.
 
 ### Named Rules
-**The Accent Word Rule.** Instrument Serif italic appears only as the gold accent phrase inside a heading (and the footer wordmark's second word). Never for quotes, body, labels or buttons.
+**The Accent Word Rule.** Instrument Serif italic appears only as the gold accent phrase inside a heading. Never for quotes, body, labels or buttons.
 
 **The Readable Verse Rule.** Quotes, verses and Luminary replies are set in upright Noto Serif at 400, never smaller than 15px and never in a thin italic display face. The user found the thin italic unreadable.
 
@@ -249,7 +246,7 @@ A single centred column (max 1180px, 20px gutters) read as one vertical line of 
 
 Content sections use asymmetric two-column splits (roughly 0.9fr / 1.1fr or 1.1fr / 0.9fr, 48–52px gap) that collapse to one column at 900px. The hero is a 45/55 split: headline, lead, the plate and outline buttons and the engraved stats inscription on the left, the wheel (max 560px, square) on the right. At 900px and below the wheel moves above the headline and shrinks (420px, then min(300px, 80vw) at 600px), so the wheel is the first thing a phone shows.
 
-Grids: the scripture shelf is four voice channels, framed tiles with gold corner brackets and a live gold waveform (2 at 760px, 1 at 480px); the Luminaries shelf is four arched niches (3 at 980px, 2 at 700px, then single-column horizontal rows with the portrait on the left at 560px); pricing is four niches (2 at 1020px, 1 at 560px). How-it-works is a gold rail with three round stations that turns vertical at 760px. The header is sticky, 72px tall; its section links hide at 960px and Sign in hides at 480px, leaving the logo and the Start free plate.
+Grids: the Luminaries shelf is four arched niches (3 at 980px, 2 at 700px, then single-column horizontal rows with the portrait on the left at 560px); pricing is four niches (2 at 1020px, 1 at 560px). How-it-works is a gold rail with three round stations that turns vertical at 760px. The header is sticky, 72px tall; its section links hide at 960px and Sign in hides at 480px, leaving the logo and the Start free plate.
 
 ### Named Rules
 **The Drawer Rule.** Sections are drawers in one cabinet: separated by a drawer-pull divider, never by background colour bands, and never animated in.
@@ -259,7 +256,7 @@ Grids: the scripture shelf is four voice channels, framed tiles with gold corner
 Depth is layered, not cast. Every raised or recessed object is built from stacked zero-blur rings: a 1px gold or gold-rule edge, a velvet gap, then a fainter inner ring. This reads as a bezel around a recessed velvet well. Nothing floats on a blurred drop shadow. The galaxy behind the page supplies the only atmosphere: a slowly drifting gold-amber nebula and a canvas star field.
 
 ### Shadow Vocabulary
-- **Niche frame** (`box-shadow: 0 0 0 1px var(--rule), inset 0 0 0 5px var(--well), inset 0 0 0 6px var(--rule-soft)`): the default for every niche (reader, chat, plans, memorial card, charter, founding bar, Luminary niches) and the stats inscription.
+- **Niche frame** (`box-shadow: 0 0 0 1px var(--rule), inset 0 0 0 5px var(--well), inset 0 0 0 6px var(--rule-soft)`): the default for every niche (chat, plans, memorial card, charter, founding bar, Luminary niches) and the stats inscription.
 - **Lit frame** (`box-shadow: 0 0 0 1px var(--gold), inset 0 0 0 5px var(--well), inset 0 0 0 6px var(--gold)`): the same niche with both rings in full gold; marks the "Most popular" plan and the Luminary currently in the oculus.
 - **Bezel** (`box-shadow: 0 0 0 1px var(--gold), inset 0 0 0 3px var(--velvet), inset 0 0 0 4px var(--rule)`): plaques, the drawer pull, the memorial seal and rail stations (5/6px gaps on the larger knobs).
 - **Logo medallion** (`box-shadow: 0 0 0 1px var(--gold), 0 0 0 3px var(--velvet), 0 0 0 4px var(--rule-soft)`): the round dark medallion behind the gold animated logo.
@@ -289,9 +286,6 @@ Struck metal and engraved outline: two variants, one job each.
 - **Style:** transparent with a faint gold rule inset, Cinzel capitals at 12px in Soft Ink, 40px tall.
 - **State:** hover strengthens the rule and turns text Cream; pressed (`aria-pressed`) gets a 1px gold line, an 8% gold wash and Highlight Gold text. The billing switch uses the same pressed treatment inside a gold-rule tray.
 
-### Scripture tabs
-A small gold waveform (five bars, moving only on the selected tab) beside a small faith label and the scripture name in Cinzel. Resting: faint rule outline; selected: 1px gold line and a faint gold wash, text Cream. Arrow keys move between tabs.
-
 ### Cards / Containers (velvet niches)
 - **Corner Style:** 4px (arched for Luminaries).
 - **Background:** Well at 90–95% opacity.
@@ -308,9 +302,6 @@ An engraved gold ring (two solid circles, one dotted, tick marks every 6° with 
 
 ### Engraved Plaque
 A velvet tablet with a gold bezel holding Cinzel capitals: used for the wheel's name plaque; the stats inscription is its framed inline sibling (gold numerals, diamond separators).
-
-### Scripture Reader
-A niche with a header line (marker diamond, faith and scripture name in Cinzel, verse reference in mono), the original verse in its own script, the translation in Noto Serif, and an AI context block under a rule in the scripture's colour, labelled with a star icon in gold Cinzel capitals.
 
 ### Drawer Pull
 A gold hairline fading out at both ends with a small rounded velvet pull (bezelled) at the centre; the only section divider.

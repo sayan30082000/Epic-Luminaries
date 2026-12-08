@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epic Luminaries — Wisdom from every faith, in conversation</title>
-<meta name="description" content="Read the Bhagavad Gita, Quran, Bible and Dhammapada with AI context, and talk with 45 of history's greatest minds. Free to start. A LofiStack product.">
+<meta name="description" content="Talk with 45 of history's greatest minds, by voice or text, and keep the voices of loved ones close. Free to start. A LofiStack product.">
 <!-- Favicon: still first frame of the gold logo, trimmed (the animated GIF is 8.4 MB, too heavy for an icon) -->
 <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_32,h_32,c_pad,b_transparent/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_192,h_192,c_pad,b_transparent/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png">
@@ -139,50 +139,6 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 @media (max-width:600px){.hero{padding-top:16px}.hero-grid{gap:22px}.wheel{max-width:min(300px,80vw)}.hero h1{font-size:clamp(34px,9.6vw,42px);margin-bottom:14px}.hero .lead{font-size:16px;margin-bottom:22px}}
 @media (max-width:480px){.wheel{margin-bottom:58px}.plaque{padding:6px 12px 5px}.plaque b{font-size:12px}.plaque span{display:none}.inscription{display:grid;gap:6px;font-size:12px;letter-spacing:.12em;padding:12px 16px}.inscription .sep{display:none}.cta-row .btn{flex:1 1 100%}}
 
-/* ---------- Scripture shelf: four voice channels. One gold for every faith; each text "speaks" as a live gold waveform ---------- */
-.shelf{padding:30px 0}
-.spines{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.spine{position:relative;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:3px;background:#0B0A0DB3;box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .3s ease,background-color .3s ease}
-.spine::before,.spine::after{content:"";position:absolute;width:10px;height:10px;border:0 solid var(--gold);opacity:.75;pointer-events:none}
-.spine::before{top:5px;left:5px;border-width:1px 0 0 1px}
-.spine::after{bottom:5px;right:5px;border-width:0 1px 1px 0}
-.spine:hover{background:#D4A84B0D;box-shadow:inset 0 0 0 1px var(--gold),0 0 30px -10px #D4A84B80}
-.wave{display:flex;align-items:center;gap:3px;height:38px;flex:none;transition:filter .3s ease}
-.wave i{width:3px;height:100%;border-radius:2px;background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-old));transform:scaleY(var(--h));animation:speak 1.4s ease-in-out var(--d) infinite alternate}
-@keyframes speak{to{transform:scaleY(calc(var(--h) * .3 + .1))}}
-.spine:hover .wave{filter:drop-shadow(0 0 6px #D4A84BA6)}
-.spine b{display:block;font-family:var(--engrave);font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--cream)}
-.spine span{font-size:13.5px;color:var(--ink-soft)}
-@media (max-width:760px){.spines{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.spines{grid-template-columns:1fr;gap:12px}}
-
-
-/* ---------- Sacred texts: the reading niche ---------- */
-.texts-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.tab{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:3px;color:var(--ink-soft);text-align:left;line-height:1.2;box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .2s ease,color .2s ease,background-color .2s ease}
-.tab .wave{height:26px;gap:2px}
-.tab .wave i{width:2px}
-.tab:not([aria-selected="true"]) .wave i{animation:none;opacity:.5}
-.tab small{display:block;font-family:var(--engrave);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.tab span{font-family:var(--engrave);font-weight:700;font-size:13px;letter-spacing:.06em}
-.tab:hover{box-shadow:inset 0 0 0 1px var(--rule)}
-.tab[aria-selected="true"]{color:var(--cream);background:#D4A84B12;box-shadow:inset 0 0 0 1px var(--gold)}
-.reader{border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame);overflow:hidden}
-.reader-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 26px;border-bottom:1px solid var(--rule-soft)}
-.reader-top b{display:flex;align-items:center;gap:10px;font-family:var(--engrave);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
-.reader-top b i{width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
-.reader-top span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
-.reader-body{padding:34px 30px 30px}
-.original{font-size:29px;line-height:1.7;margin-bottom:18px;color:var(--cream)}
-.original[lang="ar"]{font-family:"Noto Naskh Arabic",serif;direction:rtl;text-align:right}
-.original[lang="sa"]{font-family:"Noto Serif Devanagari",serif}
-.original[lang="grc"],.original[lang="pi"]{font-family:"Noto Serif",serif;font-size:23px}
-.translation{font-family:var(--quote);font-size:21px;line-height:1.55;color:var(--cream);margin-bottom:26px}
-.context{padding-top:18px;border-top:1px solid var(--rule);font-size:15px}
-.context b{display:flex;align-items:center;gap:8px;font-family:var(--engrave);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-.sample-note{font-size:15px;color:var(--cream);margin-top:14px}
-@media (max-width:900px){.texts-grid{grid-template-columns:1fr}}
 
 /* ---------- The Luminaries: arched velvet niches ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:34px 0 40px}
@@ -218,19 +174,20 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 @media (max-width:760px){.rail{grid-template-columns:1fr;gap:34px}.rail::before{top:0;bottom:0;left:30px;right:auto;width:1px;height:auto}.station{display:grid;grid-template-columns:62px 1fr;column-gap:20px;text-align:left;padding:0}.station .knob{margin:0;grid-row:span 2}.station p{margin:0}}
 
 /* ---------- The journey: how it works, conversation, memorials and promise as ONE section.
-   On wide screens it pins under the header and shifts from step to step as you scroll;
-   on narrow or short screens, and for reduced motion, the four steps simply stack. ---------- */
+   It pins under the header and shifts from step to step as you scroll, on phones too: a step taller than
+   the screen scrolls inside the frame before the next one comes in. For reduced motion the steps stack. ---------- */
 .journey{position:relative;padding:0}
 .j-rail{display:none}
 .j-panel{padding:88px 0 96px;position:relative}
 .journey.pinned .j-sep{display:none}
-.journey.pinned .j-pin{position:sticky;top:var(--hdr,72px);height:calc(100vh - var(--hdr,72px));display:flex;flex-direction:column;overflow:hidden}
+.journey.pinned .j-pin{position:sticky;top:var(--hdr,72px);height:calc(100vh - var(--hdr,72px));height:calc(100svh - var(--hdr,72px));display:flex;flex-direction:column;overflow:hidden}
 .journey.pinned .j-rail{display:block;flex:none;width:100%;padding-top:26px}
-.journey.pinned .j-stage{position:relative;flex:1;min-height:0}
+.journey.pinned .j-stage{position:relative;flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
 .journey.pinned .j-panel{position:absolute;inset:0;padding:10px 0 22px;display:flex;align-items:center;opacity:0;visibility:hidden;transform:translateY(56px) scale(.98);filter:blur(8px);transition:opacity .5s ease,transform .8s cubic-bezier(.22,1,.36,1),filter .5s ease,visibility 0s linear .8s}
 .journey.pinned .j-panel.past{transform:translateY(-56px) scale(.98)}
 .journey.pinned .j-panel.on{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:.15s,.15s,.15s,0s}
-.journey.pinned .j-panel > .wrap{width:100%}
+.journey.pinned .j-panel > .wrap{width:100%;transform:translateY(calc(var(--sy,0) * -1px)) scale(var(--fit,1));transform-origin:50% 50%}
+.journey.pinned .j-panel.tall{align-items:flex-start}
 .journey.pinned .rail{margin-top:46px}
 .journey.pinned .charter{margin-top:30px}
 .journey.pinned .vow{padding:18px 0}
@@ -246,6 +203,7 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .j-step.done::before{background:var(--gold-old);box-shadow:0 0 0 1px var(--gold)}
 .j-step.on{color:var(--gold-hi)}
 .j-step.on::before{background:var(--gold-hi);box-shadow:0 0 0 1px var(--gold-hi),0 0 0 5px #D4A84B26,0 0 14px #D4A84BAA}
+@media (max-width:600px){.journey.pinned .j-rail{padding-top:14px}.j-steps li{padding:0 2px}.j-step{gap:8px;font-size:9px;letter-spacing:.06em;text-align:center}}
 
 /* ---------- A sample conversation ---------- */
 .convo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
@@ -340,6 +298,20 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .final h2{font-size:clamp(34px,5vw,60px)}
 .final .cta-row{justify-content:center;margin-top:34px}
 
+/* ---------- Above the footer: "The Eternal Wisdom". A gold celestial sphere in four orbits of light,
+   drawn in 3D by the module at the end of the page. Animation only: no words or links in it. ---------- */
+.cosmos-stage{position:relative;height:clamp(560px,88vh,880px);overflow:hidden;isolation:isolate}
+/* the scene fades in from the page above and out into the footer below */
+.cosmos-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+.cosmos-stage.gl .cosmos-gl{opacity:1}
+/* no WebGL (or the 3D library could not load): a still sphere and four rings drawn in CSS */
+.cosmos-fallback{position:absolute;left:50%;top:50%;width:min(78vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .9s ease}
+.cosmos-stage.gl .cosmos-fallback{opacity:0}
+.cosmos-fallback .globe{position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF1C4 0%,#E8C574 18%,#B8862B 46%,#5C3F12 76%,#1E1408 100%);box-shadow:0 0 90px 14px #D4A84B33,inset -18px -24px 60px #050508b3}
+.cosmos-fallback i{position:absolute;inset:var(--in);border-radius:50%;box-shadow:0 0 0 1px #D4A84B99;transform:rotate(var(--r)) scaleY(var(--s))}
+@media (max-width:600px){.cosmos-stage{height:clamp(440px,70vh,600px)}}
+@media (prefers-reduced-motion:reduce){.cosmos-gl,.cosmos-fallback{transition:none}}
+
 /* ---------- Footer ---------- */
 footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;overflow:hidden}
 .foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
@@ -369,7 +341,6 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
   .galaxy::before,.galaxy .tw1,.galaxy .tw2,.galaxy .shoot,.orb.glint .sheen{animation:none}
   .galaxy .shoot{display:none}
   .btn .i,.plaque{transition:none}
-  .wave i{animation:none}
 }
 </style>
 </head>
@@ -386,7 +357,7 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
   <div class="wrap nav">
     <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">Epic Luminaries</a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#texts">Sacred Texts</a><a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a>
+      <a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
       <a class="signin" data-app="signin" href="#">Sign in</a>
@@ -401,41 +372,20 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
   <div class="wrap hero-grid">
     <div>
       <h1 id="hero-title">Wisdom from every faith, <em>in conversation.</em></h1>
-      <p class="lead">Read the Bhagavad Gita, Quran, Bible and Dhammapada with AI context beside every verse. Then talk with 45 of history's greatest minds, by voice or text.</p>
+      <p class="lead">Talk with 45 of history's greatest minds, by voice or text. Saints, scientists, poets and leaders answer in their own voice and spirit.</p>
       <div class="cta-row">
         <a class="btn btn-plate" data-app="start" href="#">Start free <svg class="i"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-line" href="#luminaries">Meet the Luminaries</a>
       </div>
       <p class="micro">No credit card. 5 free conversations every month.</p>
-      <p class="inscription"><span><b class="num">45</b> Luminaries</span><i class="sep" aria-hidden="true"></i><span><b class="num">4</b> Scriptures</span><i class="sep" aria-hidden="true"></i><span><b class="num">7</b> Languages</span></p>
+      <p class="inscription"><span><b class="num">45</b> Luminaries</span><i class="sep" aria-hidden="true"></i><span><b class="num">7</b> Languages</span></p>
     </div>
     <div class="wheel" id="wheel" role="group" aria-label="The Luminaries. Choose one to bring them forward."></div>
   </div>
 </section>
 
 <div class="drawer" aria-hidden="true"></div>
-<div class="shelf" aria-label="The four scriptures">
-  <div class="wrap spines" id="spines"></div>
-</div>
-<div class="drawer" aria-hidden="true"></div>
 
-
-<section id="texts" aria-labelledby="texts-title">
-  <div class="wrap texts-grid">
-    <div>
-      <h2 id="texts-title">Every verse, with the <em>context</em> to understand it.</h2>
-      <p class="lead">The original words, a clear translation, and an AI guide that explains who is speaking, when, and why it still matters. Read in 7 languages.</p>
-      <div class="tabs" role="tablist" aria-label="Scriptures" id="tabs"></div>
-      <div style="margin-top:34px"><a class="btn btn-line" data-app="start" href="#">Read a chapter free <svg class="i"><use href="#i-arrow"/></svg></a></div>
-    </div>
-    <div>
-      <div class="reader" id="reader" role="tabpanel"></div>
-      <p class="sample-note">A sample of the reading view. The context text here is illustrative.</p>
-    </div>
-  </div>
-</section>
-
-<div class="drawer" aria-hidden="true"></div>
 
 <section id="luminaries" aria-labelledby="lum-title">
   <div class="wrap">
@@ -466,9 +416,9 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
       <div class="wrap">
         <h2 id="how-title" class="center">From first question to <em>daily practice.</em></h2>
         <ol class="rail" style="list-style:none">
-          <li class="station"><span class="knob" aria-hidden="true">I</span><h3>Choose where to begin</h3><p>Open a scripture, or pick a Luminary whose life speaks to what you're going through.</p></li>
-          <li class="station"><span class="knob" aria-hidden="true">II</span><h3>Ask anything</h3><p>Type or speak. Ask about a verse, a decision, grief, purpose. Answers come in their voice and spirit.</p></li>
-          <li class="station"><span class="knob" aria-hidden="true">III</span><h3>Go deeper over time</h3><p>Your reading progress and conversations stay with you, so every visit picks up where you left off.</p></li>
+          <li class="station"><span class="knob" aria-hidden="true">I</span><h3>Choose where to begin</h3><p>Pick a Luminary whose life speaks to what you're going through.</p></li>
+          <li class="station"><span class="knob" aria-hidden="true">II</span><h3>Ask anything</h3><p>Type or speak. Ask about a decision, grief, purpose. Answers come in their voice and spirit.</p></li>
+          <li class="station"><span class="knob" aria-hidden="true">III</span><h3>Go deeper over time</h3><p>Your conversations stay with you, so every visit picks up where you left off.</p></li>
         </ol>
       </div>
     </div>
@@ -516,7 +466,7 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
       <div class="wrap">
         <h2 id="vow-title" class="center">Built with reverence for <em>every tradition.</em></h2>
         <ul class="charter">
-          <li class="vow"><h3>Every faith, equally</h3><p>The Bhagavad Gita, Quran, Bible and Dhammapada are presented side by side, with the same care and respect.</p></li>
+          <li class="vow"><h3>Every faith, equally</h3><p>Every tradition is presented side by side, with the same care and respect.</p></li>
           <li class="vow"><h3>A guide, not an authority</h3><p>AI context helps you understand. It doesn't issue religious rulings; for those, turn to your community and teachers.</p></li>
           <li class="vow"><h3>Private by default</h3><p>Your conversations and memorials are encrypted and never shared.</p></li>
           <li class="vow"><h3>Cancel anytime</h3><p>No contracts. Cancel from your profile in a few taps.</p></li>
@@ -562,7 +512,7 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
       <details><summary>How accurate are the translations and AI context?<span class="plus" aria-hidden="true"></span></summary><p>Translations come from established sources. AI context is written to explain history and meaning, but it can make mistakes, so treat it as a study companion rather than an authority.</p></details>
       <details><summary>Is it respectful to my faith?<span class="plus" aria-hidden="true"></span></summary><p>Every text is presented with reverence and given the same care. If something feels wrong, you can report it from the reader and we'll review it.</p></details>
       <details><summary>How do memorials work, and who can see them?<span class="plus" aria-hidden="true"></span></summary><p>You add a photo, memories and optional voice recordings. The memorial is private to your account, encrypted, and can be deleted at any time.</p></details>
-      <details><summary>What's included for free?<span class="plus" aria-hidden="true"></span></summary><p>The Explorer plan is free forever: 5 AI conversations a month, 2 sacred texts and a Memorial Corner. No credit card needed.</p></details>
+      <details><summary>What's included for free?<span class="plus" aria-hidden="true"></span></summary><p>The Explorer plan is free forever: 5 AI conversations a month and a Memorial Corner. No credit card needed.</p></details>
       <details><summary>Can I cancel anytime?<span class="plus" aria-hidden="true"></span></summary><p>Yes, cancel from your profile, no questions asked. Payments are handled securely, with all major cards, Apple Pay and Google Pay.</p></details>
     </div>
   </div>
@@ -580,12 +530,17 @@ footer{border-top:1px solid var(--rule-soft);padding:52px 0 0;font-size:14.5px;o
 </section>
 </main>
 
+<div class="cosmos-stage" aria-hidden="true">
+  <canvas class="cosmos-gl"></canvas>
+  <div class="cosmos-fallback" aria-hidden="true"><span class="globe"></span><i style="--in:9%;--r:-16deg;--s:.3"></i><i style="--in:5%;--r:24deg;--s:.26"></i><i style="--in:2%;--r:-58deg;--s:.36"></i><i style="--in:0%;--r:62deg;--s:.22"></i></div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="foot">
       <div class="byline">
         <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">Epic Luminaries</a>
-        <p>Wisdom without borders. All sacred texts presented with reverence.</p>
+        <p>Wisdom without borders, presented with reverence.</p>
         <a class="made" href="https://lofistack.com/" target="_blank" rel="noopener">A product of <span class="lofi-logo" role="img" aria-label="LofiStack"></span></a>
       </div>
       <nav aria-label="Footer">
@@ -640,7 +595,7 @@ document.querySelectorAll("[data-app]").forEach(a => a.href = APP[a.dataset.app]
 const ARROW = '<svg class="i"><use href="#i-arrow"/></svg>';
 const STAR = '<svg class="i"><use href="#i-star"/></svg>';
 
-/* ---------- Data pulled from the live app (Character + SacredText) ---------- */
+/* ---------- Data pulled from the live app (Character) ---------- */
 const CDN = "https://res.cloudinary.com/dqomhqbxu/image/upload/";
 const img = (path, w=360, h=w) => CDN + `w_${w},h_${h},c_fill,g_face,f_auto,q_auto/` + path;
 
@@ -794,32 +749,45 @@ let litName = "Buddha";
   const panels = [...j.querySelectorAll(".j-panel")], steps = [...j.querySelectorAll(".j-step")], n = panels.length;
   const stage = j.querySelector(".j-stage"), header = document.querySelector("header");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  let pinned = false, cur = -1;
+  let pinned = false, cur = -1, VH = innerHeight, lastW = innerWidth;
+  let base = 0, starts = [], lens = [], over = [];         // per step: where it starts, how long it lasts, how far it scrolls inside
   const hdr = () => header.offsetHeight;
-  const seg = () => innerHeight * .8;                       // scroll distance for each step
   function decide(){
     j.classList.remove("pinned"); j.style.removeProperty("height"); pinned = false; cur = -1;
-    panels.forEach(p => { p.classList.remove("on", "past"); p.removeAttribute("aria-hidden"); });
-    if (reduce.matches || innerWidth < 900) return;
+    panels.forEach(p => { p.classList.remove("on", "past", "tall"); p.removeAttribute("aria-hidden"); p.style.removeProperty("--sy"); });
+    if (reduce.matches) return;
+    VH = innerHeight; lastW = innerWidth;
     j.style.setProperty("--hdr", hdr() + "px");
     j.classList.add("pinned");
-    const need = Math.max(...panels.map(p => p.firstElementChild.offsetHeight)) + 32;
-    if (need > stage.clientHeight) { j.classList.remove("pinned"); return; }   // a step would not fit: stack instead
+    const room = stage.clientHeight - 32, needs = panels.map(p => p.firstElementChild.offsetHeight);
+    // a little too tall (short laptop screens): every step shrinks a touch to fit.
+    // much too tall (phones): steps keep their size and a tall one scrolls inside the frame instead
+    const fit = Math.min(1, room / Math.max(...needs)), scale = fit >= .85 ? fit : 1;
+    j.style.setProperty("--fit", scale.toFixed(3));
+    base = VH * .8;                                          // scroll distance for each step
+    over = needs.map(h => Math.max(0, Math.ceil(h * scale - room)));
+    lens = over.map(o => base + o);
+    starts = lens.map((_, k) => lens.slice(0, k).reduce((x, y) => x + y, 0));
+    panels.forEach((p, k) => p.classList.toggle("tall", over[k] > 0));
     pinned = true;
-    j.style.height = (innerHeight - hdr() + n * seg()) + "px";
+    j.style.height = (VH - hdr() + starts[n - 1] + lens[n - 1]) + "px";
     update();
   }
   function update(){
     if (!pinned) return;
-    const t = (hdr() - j.getBoundingClientRect().top) / seg();
-    const i = Math.max(0, Math.min(n - 1, Math.floor(t)));
+    const pos = hdr() - j.getBoundingClientRect().top;
+    let i = 0; while (i < n - 1 && pos >= starts[i + 1]) i++;
+    const local = Math.max(0, pos - starts[i]);
+    // a tall step holds a moment, scrolls through its content, then holds again before the next step comes in
+    if (over[i]) panels[i].style.setProperty("--sy", Math.min(over[i], Math.max(0, local - base * .2)).toFixed(1));
+    const t = i + Math.min(1, local / lens[i]);
     j.style.setProperty("--p", Math.max(0, Math.min(1, t / (n - 1))).toFixed(4));
     if (i === cur) return;
     cur = i;
     panels.forEach((p, k) => { p.classList.toggle("on", k === i); p.classList.toggle("past", k < i); p.setAttribute("aria-hidden", k !== i); });
     steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("done", k < i); k === i ? s.setAttribute("aria-current", "step") : s.removeAttribute("aria-current"); });
   }
-  const goTo = (i, smooth = true) => scrollTo({top: scrollY + j.getBoundingClientRect().top - hdr() + (i + .35) * seg(), behavior: smooth && !reduce.matches ? "smooth" : "auto"});
+  const goTo = (i, smooth = true) => scrollTo({top: scrollY + j.getBoundingClientRect().top - hdr() + starts[i] + base * .1, behavior: smooth && !reduce.matches ? "smooth" : "auto"});
   steps.forEach((s, k) => s.addEventListener("click", () => goTo(k)));
   // links into the journey (the Memorials nav link) land on their step while it is pinned
   document.addEventListener("click", e => {
@@ -828,7 +796,10 @@ let litName = "Buddha";
     e.preventDefault(); history.pushState(null, "", a.hash); goTo(panels.indexOf(p));
   });
   addEventListener("scroll", update, {passive: true});
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(decide, 150); });
+  let rt; addEventListener("resize", () => {
+    if (pinned && innerWidth === lastW && Math.abs(innerHeight - VH) < 160) return;   // a phone's address bar showing or hiding: keep the layout
+    clearTimeout(rt); rt = setTimeout(decide, 150);
+  });
   reduce.addEventListener("change", decide);
   decide();
   document.fonts.ready.then(() => {
@@ -837,53 +808,6 @@ let litName = "Buddha";
     if (p && pinned) goTo(panels.indexOf(p), false);
   });
 })();
-/* ---------- Scripture shelf + reader ---------- */
-const TEXTS = [
-  {key:"gita", name:"Bhagavad Gita", faith:"Hinduism", ch:18, ref:"Chapter 2 · Verse 47", lang:"sa",
-   orig:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन",
-   tr:"“You have a right to your actions, but never to their fruits.”",
-   ctx:"Krishna's counsel to Arjuna on the battlefield of Kurukshetra. It is the heart of karma yoga: act fully and rightly, and release the anxiety of outcomes."},
-  {key:"quran", name:"The Holy Quran", faith:"Islam", ch:114, ref:"Surah Ash-Sharh 94:5", lang:"ar",
-   orig:"فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
-   tr:"“For indeed, with hardship comes ease.”",
-   ctx:"Revealed in Makkah during a difficult period for the Prophet Muhammad ﷺ. The promise is repeated in the next verse, which scholars read as emphasis: ease accompanies hardship."},
-  {key:"bible", name:"The Holy Bible", faith:"Christianity", ch:66, ref:"John 13:34", lang:"grc",
-   orig:"Ἐντολὴν καινὴν δίδωμι ὑμῖν, ἵνα ἀγαπᾶτε ἀλλήλους",
-   tr:"“A new commandment I give unto you, that ye love one another.”",
-   ctx:"Spoken by Jesus to his disciples at the Last Supper, the night before the crucifixion. It is “new” in its measure: love one another as he had loved them."},
-  {key:"dhammapada", name:"The Dhammapada", faith:"Buddhism", ch:26, ref:"Chapter 1 · Verse 5", lang:"pi",
-   orig:"Na hi verena verāni, sammantīdha kudācanaṃ; averena ca sammanti, esa dhammo sanantano.",
-   tr:"“Hatred is never appeased by hatred in this world. By non-hatred alone is hatred appeased. This is an eternal law.”",
-   ctx:"From the Pairs, the opening chapter of the Dhammapada: 423 verses of the Buddha's teaching, kept in the Pali Canon. It is one of the most quoted lines on letting go of resentment."}
-];
-/* a gold voice waveform: each text gets its own bar pattern, bars start out of step so it reads as speech */
-const wave = (i, n) => `<span class="wave" aria-hidden="true">${Array.from({length:n}, (_, k) =>
-  `<i style="--h:${(.28 + .72 * Math.abs(Math.sin((k + 1) * (i + 2) * .83))).toFixed(2)};--d:${(-(k * .19 + i * .37)).toFixed(2)}s"></i>`).join("")}</span>`;
-document.getElementById("spines").innerHTML = TEXTS.map((t, i) =>
-  `<div class="spine">${wave(i, 9)}<div><b>${t.name}</b><span>${t.faith} · <span class="num">${t.ch}</span> chapters</span></div></div>`).join("");
-
-/* the tab waves all share one resting shape; only the selected tab's wave moves, starting from that shape */
-const TAB_WAVE = `<span class="wave" aria-hidden="true">${[.45, .75, 1, .75, .45].map((h, k) => `<i style="--h:${h};--d:${(k * .12).toFixed(2)}s"></i>`).join("")}</span>`;
-const tabs = document.getElementById("tabs"), reader = document.getElementById("reader");
-tabs.innerHTML = TEXTS.map((t,i) =>
-  `<button class="tab" role="tab" id="tab-${t.key}" aria-controls="reader" aria-selected="${i===0}" tabindex="${i===0?0:-1}" >${TAB_WAVE}<span><small>${t.faith}</small>${t.name}</span></button>`).join("");
-function showText(i, focus){
-  const t = TEXTS[i];
-  reader.setAttribute("aria-labelledby", "tab-"+t.key);
-  reader.innerHTML = `<div class="reader-top"><b><i aria-hidden="true"></i>${t.faith} · ${t.name}</b><span>${t.ref}</span></div>
-    <div class="reader-body"><p class="original" lang="${t.lang}">${t.orig}</p>
-    <p class="translation">${t.tr}</p>
-    <div class="context"><b>${STAR} AI context</b>${t.ctx}</div></div>`;
-  [...tabs.children].forEach((b,j) => { b.setAttribute("aria-selected", j===i); b.tabIndex = j===i ? 0 : -1; });
-  if (focus) tabs.children[i].focus();
-}
-tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showText([...tabs.children].indexOf(b)); });
-tabs.addEventListener("keydown", e => {
-  const cur = [...tabs.children].findIndex(b => b.getAttribute("aria-selected") === "true");
-  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); showText((cur + (e.key === "ArrowRight" ? 1 : TEXTS.length - 1)) % TEXTS.length, true); }
-});
-showText(0);
-
 /* ---------- The Luminaries shelf ---------- */
 // the Featured shelf holds the same twelve as the wheel, so the lit figure always has a card
 const FEATURED = ["Buddha","Swami Vivekananda","Rumi","Mother Teresa","Albert Einstein","Sri Ramakrishna","Hazrat Shah Jalal","Rabindranath Tagore","Kazi Nazrul Islam","Marie Curie","Lao Tzu","Marcus Aurelius"];
@@ -916,9 +840,9 @@ document.getElementById("chat-head").innerHTML = `<img src="${img(ma.path,96)}" 
 
 /* ---------- Pricing (from /pricing; yearly saves 20%) ---------- */
 const PLANS = [
-  {name:"Explorer", m:0, cta:"Begin free", feats:["5 AI conversations a month","2 sacred texts","Basic Luminary profiles","1 Memorial Corner"]},
-  {name:"Seeker", m:4.99, cta:"Choose Seeker", feats:["50 AI conversations a month","All 4 sacred texts","All 45 Luminaries","Reading progress sync","7 languages"]},
-  {name:"Scholar", m:14.99, pop:true, cta:"Choose Scholar", feats:["Unlimited conversations","All texts, plus new ones","Voice calls with Luminaries (30 min)","1 Memorial soul","Priority support"]},
+  {name:"Explorer", m:0, cta:"Begin free", feats:["5 AI conversations a month","Basic Luminary profiles","1 Memorial Corner"]},
+  {name:"Seeker", m:4.99, cta:"Choose Seeker", feats:["50 AI conversations a month","All 45 Luminaries","7 languages"]},
+  {name:"Scholar", m:14.99, pop:true, cta:"Choose Scholar", feats:["Unlimited conversations","Voice calls with Luminaries (30 min)","1 Memorial soul","Priority support"]},
   {name:"Sage", m:29.99, cta:"Choose Sage", feats:["Everything in Scholar","Voice calls (120 min)","Up to 5 Memorial souls","Voice memorials","Early access"]},
   {name:"Founding Seeker", once:99, cta:"Claim a founding place", feats:["Everything in Scholar, forever","Never pay again","Founding member badge","A say in new features","Only 1,000 places"]}
 ];
@@ -1081,6 +1005,298 @@ document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click"
     if (!es[0].isIntersecting) run = false;
   }).observe(footer);
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+/* ---------- Above the footer: "The Eternal Wisdom". A gold celestial sphere in four orbits of light ----------
+   One engraved gold sphere (constellations lit in its surface), four gold orbit rings, each carrying a
+   lit jewel, and a field of gold stars and orbit dust. As it scrolls in, GSAP ScrollTrigger brings the camera
+   down from far above and the rings open out of a single plane into their orbits. The sphere turns on its
+   own and the scene leans toward the mouse. Soft bloom on capable screens; phones and weaker devices get
+   fewer particles and no bloom, and it drops the bloom by itself if frames run slow. It only renders while
+   it is on screen. Reduced motion: one still frame, fully open. No WebGL or no library: the CSS
+   sphere underneath stays. */
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+const stage = document.querySelector(".cosmos-stage");
+if (stage) cosmos();
+
+function cosmos(){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const gs = window.gsap && window.ScrollTrigger ? window.gsap : null;
+
+  if (gs && !reduce) gs.registerPlugin(ScrollTrigger);
+
+  const canvas = stage.querySelector(".cosmos-gl");
+  const small = innerWidth < 700;
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
+
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: "high-performance"}); }
+  catch (e) { return; }                                             // no WebGL: the CSS sphere stays
+  let dpr = Math.min(devicePixelRatio || 1, 1.5);
+  renderer.setPixelRatio(dpr);
+  renderer.setClearColor(0x050508, 1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;   // something for the gold to reflect
+  pmrem.dispose();
+  const camera = new THREE.PerspectiveCamera(35, 1, .1, 220);
+  const key = new THREE.DirectionalLight(0xffe2ad, 2.4); key.position.set(-5, 6, 8);
+  const rim = new THREE.DirectionalLight(0xffa23a, 3.4); rim.position.set(6, -1.5, -7);
+  const low = new THREE.DirectionalLight(0x8a6a22, 1.4); low.position.set(0, -8, 3);
+  scene.add(key, rim, low);
+  const world = new THREE.Group(); scene.add(world);               // everything that leans toward the mouse
+
+  // ---- shared glow (halo, jewels)
+  const glowTex = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const g = c.getContext("2d"), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    r.addColorStop(0, "rgba(255,236,190,1)"); r.addColorStop(.18, "rgba(240,200,120,.55)");
+    r.addColorStop(.5, "rgba(212,168,75,.14)"); r.addColorStop(1, "rgba(212,168,75,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })();
+  const glow = (size, opacity, color = 0xd4a84b) => {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({map: glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending}));
+    s.scale.setScalar(size); return s;
+  };
+
+  // ---- the sphere's surface, drawn once: an engraved celestial globe. Grooves go in the bump map;
+  //      the stars and their constellation lines go in the glow map, so they shine out of the gold.
+  const R = 1.5;
+  const surface = (() => {
+    const W = small ? 1024 : 2048, H = W / 2, s = W / 1024;
+    const bump = document.createElement("canvas"), lit = document.createElement("canvas");
+    bump.width = lit.width = W; bump.height = lit.height = H;
+    const b = bump.getContext("2d"), l = lit.getContext("2d");
+    b.fillStyle = "#8c8c8c"; b.fillRect(0, 0, W, H);
+    for (let i = 0; i < 2200; i++) {                                // a fine brushed grain
+      b.fillStyle = Math.random() < .5 ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.045)";
+      b.fillRect(Math.random() * W, Math.random() * H, W * (.1 + Math.random() * .5), s);
+    }
+    b.strokeStyle = "#3c3c3c"; b.lineWidth = 1.3 * s;
+    for (let i = 1; i < 12; i++) { b.beginPath(); b.moveTo(0, H * i / 12); b.lineTo(W, H * i / 12); b.stroke(); }
+    for (let i = 0; i < 24; i++) { b.beginPath(); b.moveTo(W * i / 24, H / 12); b.lineTo(W * i / 24, H * 11 / 12); b.stroke(); }
+    b.lineWidth = 2.4 * s;                                          // the equator, a double band with fine ticks
+    [-5, 5].forEach(o => { b.beginPath(); b.moveTo(0, H / 2 + o * s); b.lineTo(W, H / 2 + o * s); b.stroke(); });
+    b.lineWidth = 1.2 * s;
+    for (let i = 0; i < 288; i++) { const x = W * i / 288, h = (i % 12 ? 4 : 9) * s; b.beginPath(); b.moveTo(x, H / 2 - h); b.lineTo(x, H / 2 + h); b.stroke(); }
+    b.setLineDash([6 * s, 7 * s]);                                  // the two tropics
+    [-1, 1].forEach(k => { const y = H / 2 + k * H * 23.4 / 180; b.beginPath(); b.moveTo(0, y); b.lineTo(W, y); b.stroke(); });
+    b.setLineDash([]);
+    l.fillStyle = "#000"; l.fillRect(0, 0, W, H);
+    l.strokeStyle = "#5a3e10"; l.lineWidth = 1.6 * s;
+    l.beginPath(); l.moveTo(0, H / 2); l.lineTo(W, H / 2); l.stroke();
+    const rnd = (a, z) => a + Math.random() * (z - a);
+    const star = (x, y, r) => {
+      l.fillStyle = "rgba(255,226,160,.35)"; l.beginPath(); l.arc(x, y, r * 2.6, 0, 7); l.fill();
+      l.fillStyle = "#FFF0C8"; l.beginPath(); l.arc(x, y, r, 0, 7); l.fill();
+    };
+    for (let c = 0; c < 18; c++) {                                  // constellations: a few stars joined by fine lines
+      const cx = rnd(.05, .95) * W, cy = rnd(.2, .8) * H, pts = [];
+      for (let k = 0, n = 4 + (Math.random() * 3 | 0); k < n; k++) pts.push([cx + rnd(-60, 60) * s, cy + rnd(-34, 34) * s]);
+      [l, b].forEach((g, j) => {
+        g.strokeStyle = j ? "#4a4a4a" : "#4a3210"; g.lineWidth = (j ? 1.2 : 1) * s;
+        g.beginPath(); pts.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+      });
+      pts.forEach(([x, y]) => star(x, y, rnd(1.4, 2.6) * s));
+    }
+    for (let i = 0; i < 260; i++) star(Math.random() * W, rnd(.17, .83) * H, rnd(.5, 1.5) * s);
+    const tb = new THREE.CanvasTexture(bump), tl = new THREE.CanvasTexture(lit);
+    tl.colorSpace = THREE.SRGBColorSpace;
+    tb.anisotropy = tl.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return {bump: tb, lit: tl};
+  })();
+
+  const globe = new THREE.Group(); globe.rotation.z = .32;          // a gentle axial tilt
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(R, small ? 96 : 160, small ? 64 : 112),
+    new THREE.MeshPhysicalMaterial({color: 0xc8963a, metalness: 1, roughness: .3, bumpMap: surface.bump, bumpScale: 2.2,
+      emissive: 0xffd58a, emissiveMap: surface.lit, emissiveIntensity: 2.4, clearcoat: .45, clearcoatRoughness: .2}));
+  sphere.rotation.y = -1.2;
+  globe.add(sphere);
+  const halo = glow(R * 5, .5), aura = glow(R * 13, .14, 0xb8862b);
+  world.add(aura, halo, globe);
+
+  // ---- four orbits: a gold ring with a hairline twin, instanced tick marks, and a lit jewel
+  const RINGS = [
+    {r: 2.25, tilt: [ .38, -.22], speed:  .16, at: .4},
+    {r: 2.7,  tilt: [-.52,  .38], speed: -.12, at: 2.3},
+    {r: 3.15, tilt: [1.1,  -.48], speed:  .09, at: 4.1},
+    {r: 3.6,  tilt: [ .8,   .95], speed: -.07, at: 5.5}
+  ];
+  const ringMat = new THREE.MeshStandardMaterial({color: 0xdcb262, metalness: 1, roughness: .22, emissive: 0x5a3a0a, emissiveIntensity: .55});
+  const hairMat = new THREE.MeshBasicMaterial({color: 0xb8862b, transparent: true, opacity: .45});
+  const jewelMat = new THREE.MeshStandardMaterial({color: 0xffe2a0, metalness: .6, roughness: .2, emissive: 0xffcf70, emissiveIntensity: 2.6});
+  const tickGeo = new THREE.BoxGeometry(.012, 1, .012), jewelGeo = new THREE.OctahedronGeometry(.085, 0);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pv = new THREE.Vector3(), sv = new THREE.Vector3();
+  const orbits = RINGS.map((o, i) => {
+    const pivot = new THREE.Group(), spin = new THREE.Group();
+    spin.rotation.y = o.at;
+    const band = new THREE.Mesh(new THREE.TorusGeometry(o.r, .017, 10, 320).rotateX(Math.PI / 2), ringMat);
+    const hair = new THREE.Mesh(new THREE.TorusGeometry(o.r + .075, .004, 6, 320).rotateX(Math.PI / 2), hairMat);
+    const N = small ? 72 : 120, ticks = new THREE.InstancedMesh(tickGeo, ringMat, N);
+    for (let k = 0; k < N; k++) {
+      const a = k / N * Math.PI * 2;
+      ticks.setMatrixAt(k, m4.compose(pv.set(Math.cos(a) * o.r, 0, Math.sin(a) * o.r), q, sv.set(1, k % 10 ? .05 : .15, 1)));
+    }
+    const jewel = new THREE.Mesh(jewelGeo, jewelMat); jewel.position.set(o.r, 0, 0);
+    const spark = glow(.95, .75, 0xffd27a); spark.position.copy(jewel.position);
+    spin.add(band, hair, ticks, jewel, spark); pivot.add(spin); world.add(pivot);
+    return {...o, pivot, spin, jewel, i};
+  });
+
+  // ---- particles: one draw call for the star field, one for the dust that circles in the orbits
+  const pointsMat = alpha => new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: {uTime: {value: 0}, uScale: {value: 30}, uAlpha: {value: alpha}},
+    vertexShader: `uniform float uTime; uniform float uScale;
+      attribute float aSize; attribute float aPhase; attribute float aTint;
+      varying float vTw; varying float vTint;
+      void main(){
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        vTw = .4 + .6 * (.5 + .5 * sin(uTime * (.6 + aPhase * 1.5) + aPhase * 40.0));
+        vTint = aTint;
+        gl_PointSize = min(aSize * uScale / -mv.z, 26.0);
+      }`,
+    fragmentShader: `uniform float uAlpha; varying float vTw; varying float vTint;
+      void main(){
+        float d = length(gl_PointCoord - .5);
+        float a = smoothstep(.5, .0, d); a *= a;
+        gl_FragColor = vec4(mix(vec3(1.0, .95, .84), vec3(.95, .68, .28), vTint), a * vTw * uAlpha);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  const field = (n, place, s0, s1, alpha) => {
+    const pos = new Float32Array(n * 3), size = new Float32Array(n), ph = new Float32Array(n), tint = new Float32Array(n), v = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      place(v); pos.set([v.x, v.y, v.z], i * 3);
+      size[i] = s0 + Math.pow(Math.random(), 3) * (s1 - s0); ph[i] = Math.random(); tint[i] = Math.random();
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+    g.setAttribute("aPhase", new THREE.BufferAttribute(ph, 1));
+    g.setAttribute("aTint", new THREE.BufferAttribute(tint, 1));
+    return new THREE.Points(g, pointsMat(alpha));
+  };
+  const lite = small || weak;
+  const stars = field(lite ? 1600 : 4200, v => {                    // a deep shell of stars, kept behind the camera's path
+    v.randomDirection().multiplyScalar(18 + Math.sqrt(Math.random()) * 46);
+    if (v.z > 4) v.z = -v.z;
+  }, 1.2, 5, .9);
+  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+  const dust = field(lite ? 500 : 1300, v => {                       // fine gold dust in the plane of the orbits
+    const a = Math.random() * Math.PI * 2, r = 1.9 + Math.pow(Math.random(), 1.4) * 4;
+    v.set(Math.cos(a) * r, gauss() * .22 * r / 3, Math.sin(a) * r);
+  }, .5, 1.8, .8);
+  dust.rotation.x = .28;
+  scene.add(stars); world.add(dust);
+
+  // ---- bloom (desktop-class screens only)
+  let composer = null;
+  if (!lite) {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .8, .55, .74));
+    composer.addPass(new OutputPass());
+  }
+  const draw = () => composer ? composer.render() : renderer.render(scene, camera);
+
+  // ---- scroll: GSAP ScrollTrigger scrubs one value, 0 when the footer first shows, 1 when it fills the screen
+  const st = {p: reduce ? 1 : 0};
+  let manual = false;
+  if (!reduce && gs) {
+    gs.timeline({scrollTrigger: {trigger: stage, start: "top bottom", end: "top top", scrub: 1.2}}).to(st, {p: 1, ease: "none"});
+    const refresh = () => ScrollTrigger.refresh();
+    addEventListener("load", refresh); document.fonts && document.fonts.ready.then(refresh);
+  } else if (!reduce) manual = true;                                // GSAP missing: follow the scroll by hand
+  const scrollP = () => { const r = stage.getBoundingClientRect(); return Math.min(1, Math.max(0, 1 - r.top / innerHeight)); };
+
+  // ---- the mouse: the scene leans toward it (mouse only; touch gets a slow drift instead)
+  const ptr = {x: 0, y: 0, tx: 0, ty: 0};
+  if (!reduce) {
+    stage.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const r = stage.getBoundingClientRect();
+      ptr.tx = ((e.clientX - r.left) / r.width - .5) * 2; ptr.ty = ((e.clientY - r.top) / r.height - .5) * 2;
+    });
+    stage.addEventListener("pointerleave", () => { ptr.tx = ptr.ty = 0; });
+  }
+
+  const clamp = x => Math.min(1, Math.max(0, x)), ease = t => 1 - Math.pow(1 - t, 3), lerp = THREE.MathUtils.lerp;
+  let W = 1, H = 1, D = 12, time = 0;
+  function place(dt){
+    const e = ease(clamp(st.p)), k = Math.min(1, dt * 2.4);
+    ptr.x += (ptr.tx - ptr.x) * k; ptr.y += (ptr.ty - ptr.y) * k;
+    const drift = reduce ? 0 : Math.sin(time * .13) * .35;
+    camera.position.set(ptr.x * 1.1 + drift, lerp(7, .7, e) - ptr.y * .7, D * (1 + .9 * (1 - e)));
+    camera.lookAt(0, lerp(-.8, 0, e), 0);
+    camera.updateMatrixWorld();
+    world.rotation.set(ptr.y * .07, ptr.x * .12, 0);
+    globe.scale.setScalar(.82 + .18 * e);
+    sphere.rotation.y += dt * .08;                                  // the sphere turns on its own
+    orbits.forEach(o => {                                           // the rings open one after another
+      const ei = ease(clamp((clamp(st.p) - o.i * .08) / .76));
+      o.pivot.rotation.set(o.tilt[0] * ei, 0, o.tilt[1] * ei);
+      o.pivot.scale.setScalar(.55 + .45 * ei);
+      o.spin.rotation.y += o.speed * dt;
+      o.jewel.rotation.y += dt * .9;
+    });
+    dust.rotation.y += dt * .025; stars.rotation.y = time * .004;
+    stars.material.uniforms.uTime.value = dust.material.uniforms.uTime.value = time;
+    halo.material.opacity = .42 + .1 * Math.sin(time * .7);
+  }
+
+  function resize(){
+    W = stage.clientWidth; H = stage.clientHeight;
+    renderer.setSize(W, H, false);
+    if (composer) { composer.setPixelRatio(dpr); composer.setSize(W, H); }
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    D = Math.max(3.7 / t, (camera.aspect < 1 ? 3.3 : 4.1) / (t * camera.aspect));   // keep sphere and rings in frame
+    stars.material.uniforms.uScale.value = dust.material.uniforms.uScale.value = 30 * H / 900 * dpr;
+    if (!run) still();
+  }
+  function still(){ place(0); draw(); }
+
+  let run = false, last = 0, frames = 0, slow = 0;
+  function frame(now){
+    if (!run) return;
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; time += dt;
+    if (manual) st.p += (scrollP() - st.p) * Math.min(1, dt * 3);
+    place(dt); draw();
+    if (composer && ++frames > 30 && frames <= 150) {                // struggling device: drop bloom and resolution
+      if (dt > 1 / 34) slow++;
+      if (frames === 150 && slow > 70) { composer = null; dpr = 1; renderer.setPixelRatio(1); resize(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  new IntersectionObserver(es => {
+    const vis = es[0].isIntersecting;
+    if (reduce) { if (vis) still(); return; }
+    if (vis && !run) { run = true; last = performance.now(); requestAnimationFrame(frame); }
+    if (!vis) run = false;
+  }, {rootMargin: "200px 0px"}).observe(stage);
+  canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); run = false; stage.classList.remove("gl"); });
+  stage.classList.add("gl");
+}
 </script>
 </body>
 </html>
