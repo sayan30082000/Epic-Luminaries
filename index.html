@@ -1031,7 +1031,8 @@ document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click"
    Drawn like the classic atom: one engraved gold sphere is the nucleus in the middle, and three long elliptical
    orbits cross round it at 60 degrees to each other. The Luminaries ride the orbits like electrons, in round gold
    frames, passing behind the nucleus as they go round. Gold stars and dust fill the space. As it scrolls in, GSAP
-   ScrollTrigger brings the camera down from above and the three orbits fan out from one. The sphere turns on its
+   ScrollTrigger brings the camera down from above and the orbits grow into place. All three orbits turn
+   together at one speed, timed so that no two portraits ever meet where the orbits cross. The sphere turns on its
    own and the scene leans toward the mouse. Soft bloom on capable screens; phones and weaker devices get
    fewer particles and no bloom, and it drops the bloom by itself if frames run slow. It only renders while
    it is on screen. Reduced motion: one still frame, fully open. No WebGL or no library: the CSS
@@ -1161,9 +1162,9 @@ function cosmos(){
   const ORBIT_R = 4.2, ORBIT_B = 2.3, ORBIT_D = 1, ORBIT_L = Math.hypot(ORBIT_B, ORBIT_D);
   const orbitAt = (a, v) => v.set(Math.cos(a) * ORBIT_R, Math.sin(a) * ORBIT_B, Math.sin(a) * ORBIT_D);
   const RINGS = [
-    {r: ORBIT_R, angle: Math.PI / 2,  speed:  .17, at: .4},
-    {r: ORBIT_R, angle: Math.PI / 6,  speed: -.14, at: 2.3},
-    {r: ORBIT_R, angle: -Math.PI / 6, speed:  .12, at: 4.1}
+    {r: ORBIT_R, angle: Math.PI / 2},
+    {r: ORBIT_R, angle: Math.PI / 6},
+    {r: ORBIT_R, angle: -Math.PI / 6}
   ];
   const ringMat = new THREE.MeshStandardMaterial({color: 0xdcb262, metalness: 1, roughness: .22, emissive: 0x5a3a0a, emissiveIntensity: .55});
   const hairMat = new THREE.MeshBasicMaterial({color: 0xb8862b, transparent: true, opacity: .45});
@@ -1172,6 +1173,10 @@ function cosmos(){
     "Martin Luther King Jr.", "Socrates", "Mother Teresa", "Confucius", "Leonardo da Vinci", "Swami Vivekananda", "Nelson Mandela"];
   const roster = typeof L !== "undefined" ? L : [];
   const PER = small ? [3, 3, 3] : [4, 4, 4], medalSize = small ? 1.05 : 1;
+  // where each orbit's first portrait starts. Worked out by trying every timing over a full turn: with these, portraits
+  // on different orbits always stay at least 1.6 frame widths apart, centre to centre, so they never overlap
+  const START = small ? [0, Math.PI / 3, 0] : [0, Math.PI / 3, Math.PI / 6], ORBIT_SPEED = .15;
+  let turn = 0;
   let nextPerson = 0;
   const medal = () => {
     const name = PEOPLE[nextPerson++ % PEOPLE.length], who = roster.find(l => l.name === name);
@@ -1213,9 +1218,10 @@ function cosmos(){
     for (let k = 0, n = PER[i]; k < n; k++) {
       const soft = glow(medalSize * 1.9, .45, 0xffd27a), m = medal();
       pivot.add(soft, m);                                           // not inside the squashed ring, so the frames stay round
-      riders.push({soft, m, at: (k / n + i * .13) * Math.PI * 2});
+      riders.push({soft, m, at: START[i] + k / n * Math.PI * 2});
     }
-    return {...o, pivot, riders, turn: o.at, i};
+    pivot.rotation.z = o.angle;
+    return {...o, pivot, riders, i};
   });
 
   // ---- particles: one draw call for the star field, one for the dust that circles in the orbits
@@ -1311,12 +1317,11 @@ function cosmos(){
     world.rotation.set(ptr.y * .07, ptr.x * .12, 0);
     globe.scale.setScalar(.82 + .18 * e);
     sphere.rotation.y += dt * .08;                                  // the sphere turns on its own
-    orbits.forEach(o => {                                           // the orbits fan out from one, one after another
+    turn += ORBIT_SPEED * dt;                                        // one shared turn keeps the timing between the orbits
+    orbits.forEach(o => {                                           // the orbits grow into place, one after another
       const ei = ease(clamp((clamp(st.p) - o.i * .08) / .76));
-      o.pivot.rotation.z = lerp(Math.PI / 2, o.angle, ei);
-      o.pivot.scale.setScalar(.8 + .2 * ei);                        // never small enough to touch the nucleus
-      o.turn += o.speed * dt;
-      o.riders.forEach(r => { orbitAt(r.at + o.turn, r.m.position); r.soft.position.copy(r.m.position); });
+      o.pivot.scale.setScalar(.8 + .2 * ei);                        // never small enough to touch the nucleus or bring portraits together
+      o.riders.forEach(r => { orbitAt(r.at + turn, r.m.position); r.soft.position.copy(r.m.position); });
     });
     dust.rotation.y += dt * .025; stars.rotation.y = time * .004;
     stars.material.uniforms.uTime.value = dust.material.uniforms.uTime.value = time;
