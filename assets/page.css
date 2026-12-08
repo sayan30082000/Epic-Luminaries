@@ -45,7 +45,7 @@ header{position:sticky;top:0;z-index:10;background:#050508eb;border-bottom:1px s
 /* page body */
 main{padding:64px 0 96px}
 .page{max-width:760px;margin:0 auto}
-.kicker-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.kicker-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--font);font-weight:500;font-size:15px;letter-spacing:0;text-decoration:none;color:var(--muted)}
 .kicker-back:hover{color:var(--gold)}
 h1,h2,h3{color:var(--cream);font-weight:600;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(36px,6vw,56px);margin:10px 0 18px}
@@ -67,7 +67,7 @@ strong{color:var(--cream);font-weight:600}
 .note{margin-top:28px;padding:20px 22px;border-radius:4px;box-shadow:0 0 0 1px var(--rule),inset 0 0 0 5px var(--well),inset 0 0 0 6px var(--rule-soft);background:#0B0A0Dcc}
 .note p{max-width:none}
 .draft{margin-bottom:26px;padding:14px 18px;border-left:3px solid var(--gold);background:#D4A84B12;color:var(--cream);font-size:15px}
-.draft b{font-family:var(--engrave);letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;color:var(--gold);margin-right:6px}
+.draft b{font-weight:600;font-family:var(--font);letter-spacing:0;font-size:14px;color:var(--gold);margin-right:6px}
 mark.todo{background:#D4A84B26;color:var(--gold-hi);padding:0 4px;border-radius:2px}
 
 /* plan list on Help */
@@ -88,7 +88,7 @@ mark.todo{background:#D4A84B26;color:var(--gold-hi);padding:0 4px;border-radius:
 /* footer */
 footer{border-top:1px solid var(--rule-soft);padding:40px 0 36px;font-size:15px}
 .foot{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
-.foot nav{display:flex;flex-wrap:wrap;gap:0 22px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 22px;font-family:var(--font);font-weight:500;font-size:15px;letter-spacing:0}
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-soft);text-decoration:none}
 .foot nav a:hover,.foot nav a[aria-current="page"]{color:var(--gold)}
 .foot .legal{color:var(--cream)}

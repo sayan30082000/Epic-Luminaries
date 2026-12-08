@@ -10,8 +10,8 @@ This site is the front door to Epic Luminaries. It gives visitors one clear prom
 
 It is for people who want to:
 
-- **Converse** with 45 of history's great minds (saints, scientists, poets and leaders) by voice or text
-- **Remember** someone they have lost through a private, gentle memorial
+- **Converse** with 45 figures from history, from the Buddha to Marie Curie, by voice or text
+- **Remember** someone they have lost through a private memorial
 
 Along the way, the page builds trust before asking for anything: it shows how the app works and what a conversation feels like, explains how every faith is treated with equal respect and how personal data stays private, and states the plans and prices up front.
 
@@ -36,6 +36,7 @@ Along the way, the page builds trust before asking for anything: it shows how th
 - Responsive down to 320px phones, with a menu button below 960px for the section links and Sign in
 - Footer pages in the same style (`assets/page.css`): `about.html`, `help.html`, and draft `privacy.html`, `terms.html`, `refund.html` (marked as drafts, with the points still to confirm highlighted)
 - Real portraits from the live app
+- Plain, specific headings and copy: the gold italic phrase is kept for the hero headline only, and engraved capitals for buttons and the logo only
 
 ## Run locally
 
