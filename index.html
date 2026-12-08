@@ -390,6 +390,40 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 /* one column: the sample choices move under the chat, so the chat comes into view sooner */
 @media (max-width:900px){.convo-grid{gap:0}.convo-grid > div:first-child{display:contents}.convo-grid .chat{order:1;margin-top:28px}.picks{order:2;margin-top:16px}}
 
+/* ---------- Try it with your voice: a free preview with prepared answers ---------- */
+.try-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.try-who{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.who-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 6px;border-radius:40px;font-size:15px;font-weight:500;color:var(--ink-soft);box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .2s ease,color .2s ease,background-color .2s ease}
+.who-btn img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold-old)}
+.who-btn:hover{color:var(--cream);box-shadow:inset 0 0 0 1px var(--rule)}
+.who-btn[aria-pressed="true"]{color:var(--gold-hi);background:#D4A84B14;box-shadow:inset 0 0 0 1px var(--gold)}
+.who-btn[aria-pressed="true"] img{border-color:var(--gold)}
+.try-qs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.try-qs .chip{text-align:left;line-height:1.3}
+.try-note{margin-top:24px;font-size:14.5px;line-height:1.55;color:var(--cream);max-width:54ch}
+.try-stage{padding:22px 28px 26px;border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame);display:flex;flex-direction:column;align-items:center;text-align:center}
+.try-vox{position:relative;width:210px;height:210px;flex:none}
+.try-vox canvas{position:absolute;inset:0;width:100%;height:100%}
+.try-vox img{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold)}
+.try-name b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--cream)}
+.try-state{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--gold)}
+.try-state::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-old);transition:background-color .3s ease,box-shadow .3s ease}
+.try-stage:not([data-state="idle"]) .try-state::before{background:var(--gold-hi);box-shadow:0 0 8px var(--gold)}
+.try-lines{width:100%;min-height:160px;margin-top:18px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.try-lines .msg:empty{display:none}
+.try-lines .w{opacity:0;transition:opacity .2s ease}
+.try-lines .w.on{opacity:1}
+.try-miss{font-size:14.5px;color:var(--cream)}
+.try-ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.try-ctrl .btn svg.i{font-size:17px}
+.mic[aria-pressed="true"]{background:#D4A84B1F;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold-hi),0 0 18px #D4A84B55}
+.consent{width:100%;margin-top:18px;padding:18px;border-radius:4px;text-align:left;font-size:14.5px;line-height:1.55;color:var(--cream);box-shadow:inset 0 0 0 1px var(--rule)}
+.consent[hidden]{display:none}
+.consent .cta-row{margin-top:14px}
+@media (max-width:900px){.try-grid{grid-template-columns:1fr;gap:34px}}
+@media (max-width:480px){.try-stage{padding:22px 16px}.try-vox{width:200px;height:200px}.try-vox img{width:104px;height:104px;margin:-52px 0 0 -52px}.try-ctrl .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.try-lines .w{transition:none}}
+
 /* ---------- Memorials ---------- */
 .mem-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
 .mem-list{list-style:none;display:grid;gap:12px;margin:28px 0 34px}
@@ -416,12 +450,12 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .ring-stage{--card-w:min(352px,78vw);position:relative;overflow:hidden;perspective:1500px;perspective-origin:50% 42%;padding:40px 0 18px;touch-action:pan-y;outline:none;-webkit-user-select:none;user-select:none}
 .ring-stage:focus-visible{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .plans.ring{position:relative;transform-style:preserve-3d;height:var(--ring-h,560px)}
-.plans.ring .plan{position:absolute;top:0;left:50%;width:var(--card-w);height:var(--ring-h,auto);margin-left:calc(var(--card-w) / -2);text-align:left;cursor:pointer;backface-visibility:hidden;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .6s ease}
+.plans.ring .plan{position:absolute;top:0;left:50%;width:var(--card-w);height:var(--ring-h,auto);margin-left:calc(var(--card-w) / -2);text-align:left;cursor:pointer;backface-visibility:hidden;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .5s ease}
 .plans.ring .plan{background:#0B0A0D}
 .plans.ring .plan.active{cursor:grab}
 .ring-stage.dragging,.ring-stage.dragging .plan{cursor:grabbing}
 .ring-stage.dragging .plans.ring .plan{transition:none}
-.plans.ring .plan::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:linear-gradient(var(--shade-dir,90deg),#05050800 45%,#050508e6 100%);opacity:var(--shade,0);transition:opacity .6s ease}
+.plans.ring .plan::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:linear-gradient(var(--shade-dir,90deg),#05050800 45%,#050508e6 100%);opacity:var(--shade,0);transition:opacity .5s ease}
 .crosshair{position:absolute;left:50%;top:22px;width:calc(var(--card-w) + 36px);height:calc(var(--ring-h,560px) + 36px);transform:translateX(-50%);pointer-events:none;z-index:30;box-shadow:inset 0 0 0 1px #D4A84B26}
 .crosshair .c{position:absolute;width:22px;height:22px}
 .crosshair .c::before,.crosshair .c::after{content:"";position:absolute;background:var(--gold)}
@@ -536,6 +570,7 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
 </svg>
 <div class="galaxy" aria-hidden="true"><canvas class="st0"></canvas><canvas class="tw1"></canvas><canvas class="tw2"></canvas><span class="shoot"></span><span class="shoot s2"></span></div>
@@ -544,7 +579,7 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Epic Luminaries, back to top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt=""><span class="bn">Epic Luminaries</span></a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a>
+      <a href="#try">Try it</a><a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
       <a class="signin" data-app="signin" href="#">Sign in</a>
@@ -553,7 +588,7 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Menu" hidden>
-    <a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a><a href="help.html">Help</a><a data-app="signin" href="#">Sign in</a>
+    <a href="#try">Try it with your voice</a><a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a><a href="help.html">Help</a><a data-app="signin" href="#">Sign in</a>
     <a class="btn btn-plate" data-app="start" href="#">Start free <svg class="i"><use href="#i-arrow"/></svg></a>
   </nav>
 </header>
@@ -660,13 +695,41 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
       <div class="wrap">
         <h2 id="vow-title" class="center">What we promise</h2>
         <ul class="charter">
-          <li class="vow"><h3>Every faith, equally</h3><p>Hindu, Muslim, Christian, Buddhist and Taoist figures sit side by side and get the same care.</p></li>
+          <li class="vow"><h3>Every faith, equally</h3><p>Every tradition sits side by side and gets the same care. None leads, none is ranked.</p></li>
           <li class="vow"><h3>A guide, not an authority</h3><p>A Luminary can help you think something through. It won't give religious rulings; for those, turn to your community and teachers.</p></li>
           <li class="vow"><h3>Private by default</h3><p>Your conversations and memorials are encrypted and never shared.</p></li>
           <li class="vow"><h3>Cancel anytime</h3><p>No contracts. Cancel from your profile in a few taps.</p></li>
         </ul>
       </div>
     </div>
+    </div>
+  </div>
+</section>
+
+<div class="drawer" aria-hidden="true"></div>
+
+<section id="try" aria-labelledby="try-title">
+  <div class="wrap try-grid">
+    <div>
+      <h2 id="try-title">Try it with your voice.</h2>
+      <p class="lead">Pick one of the free Luminaries, then ask a question out loud or tap one below. They answer out loud.</p>
+      <div class="try-who" role="group" aria-label="Choose a Luminary"></div>
+      <div class="try-qs" role="group" aria-label="Questions you can ask"></div>
+      <p class="try-note">A free preview with a few prepared answers, read by your browser's own voice. On the free plan in the app, a Luminary answers anything, 5 conversations a month. Nothing you say here is saved.</p>
+    </div>
+    <div class="try-stage" data-state="idle">
+      <div class="try-vox"><canvas aria-hidden="true"></canvas><img alt=""></div>
+      <p class="try-name"><b></b><span class="try-state" aria-live="polite">Ready when you are</span></p>
+      <div class="try-lines"><div class="msg you"></div><div class="msg them"></div><p class="try-miss" hidden>This preview only knows a few questions. In the app, ask anything.</p></div>
+      <div class="try-ctrl">
+        <button type="button" class="btn btn-line mic" aria-pressed="false"><svg class="i"><use href="#i-mic"/></svg><span>Ask out loud</span></button>
+        <button type="button" class="btn btn-line stop" hidden>Stop</button>
+        <a class="btn btn-line" data-app="start" href="#">Ask anything free <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="consent" hidden>
+        <p>Your browser will ask to use your microphone. It turns what you say into text with its own speech service (in Chrome, that is Google's), and this page matches the text to a prepared answer. Nothing is recorded or saved here.</p>
+        <div class="cta-row"><button type="button" class="btn btn-line yes">Use my microphone</button><button type="button" class="btn btn-line no">Not now</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1048,10 +1111,60 @@ document.addEventListener("luminary:lit", e => grid.querySelectorAll(".lum").for
 renderLum();
 
 /* ---------- Sample conversation ---------- */
-/* A scripted voice demo: no microphone, no live AI, nothing is sent anywhere. The Luminary's medallion
-   has four states drawn on a small canvas: idle (a slow breathing glow), listening (rings spreading
-   outwards), thinking (sparks circling the frame) and speaking (a ring of gold ticks that jump with each
-   word). Play steps through each exchange; it plays once by itself the first time the step comes in. */
+/* The voice medallion, shared by the sample conversation and the voice trial. A small canvas round a portrait
+   draws four states, each with a weight that eases toward 1 while it is current so the states blend:
+   idle (a slow breathing glow), listening (rings spreading outwards), thinking (sparks circling the frame) and
+   speaking (a ring of gold ticks that jump with each word, via kick()). It only animates while isShown() or busy. */
+function voxRing(cv, isShown){
+  const ctx = cv.getContext("2d"), TAU = Math.PI * 2, reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const wt = {idle: 1, listen: 0, think: 0, speak: 0};
+  let state = "idle", amp = 0, kick = 0, S = 96, raf = 0;
+  const gold = a => `rgba(212,168,75,${Math.max(0, a).toFixed(3)})`, hi = a => `rgba(240,212,138,${Math.max(0, a).toFixed(3)})`;
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2); S = cv.clientWidth || 96; cv.width = S * d; cv.height = S * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  function draw(t){
+    const still = reduce.matches, c = S / 2, r0 = S * .29, k = S / 96;
+    for (const key in wt) wt[key] = still ? +(key === state) : wt[key] + ((key === state) - wt[key]) * .09;
+    amp += (kick - amp) * .3; kick *= .9;
+    ctx.clearRect(0, 0, S, S); ctx.lineCap = "round";
+    const breathe = still ? .5 : .5 + .5 * Math.sin(t * .0024);
+    const g = .14 + .1 * breathe * wt.idle + .26 * wt.listen + .2 * wt.think + (.16 + .3 * amp) * wt.speak;
+    const glow = ctx.createRadialGradient(c, c, r0 * .8, c, c, c);
+    glow.addColorStop(0, gold(g)); glow.addColorStop(1, gold(0));
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, S, S);
+    // a fine ring round the frame, pulsing while it thinks
+    ctx.lineWidth = Math.max(1, k * .8); ctx.strokeStyle = gold(.3 + .4 * wt.think * (still ? 1 : .5 + .5 * Math.sin(t * .008)));
+    ctx.beginPath(); ctx.arc(c, c, r0 + 5 * k, 0, TAU); ctx.stroke();
+    if (wt.listen > .01) for (let i = 0; i < 3; i++){            // listening: rings spread outwards and fade
+      const p = still ? (i + .5) / 3 : (t / 1500 + i / 3) % 1;
+      ctx.lineWidth = 1.4 * Math.max(1, k * .7); ctx.strokeStyle = gold((1 - p) * .8 * wt.listen);
+      ctx.beginPath(); ctx.arc(c, c, r0 + 6 * k + p * (c - r0 - 8 * k), 0, TAU); ctx.stroke();
+    }
+    if (wt.think > .01) for (let i = 0; i < 10; i++){            // thinking: sparks circle at different speeds
+      const a = (still ? 0 : t * .0011 * (1 + (i % 3) * .4)) + i * TAU / 10, rr = r0 + (10 + (i % 4) * 2.5) * k;
+      ctx.fillStyle = hi(.9 * wt.think); ctx.beginPath(); ctx.arc(c + Math.cos(a) * rr, c + Math.sin(a) * rr, 1.5 * Math.max(1, k * .7), 0, TAU); ctx.fill();
+    }
+    if (wt.speak > .01){                                         // speaking: a ring of ticks that jump with each word
+      const n0 = k > 1.5 ? 90 : 60;
+      ctx.lineWidth = 1.6 * Math.max(1, k * .6); ctx.strokeStyle = hi(.9 * wt.speak); ctx.beginPath();
+      for (let i = 0; i < n0; i++){
+        const a = i / n0 * TAU, n = still ? .5 + .4 * Math.sin(i * 1.3) : .5 + .5 * Math.sin(i * 1.7 + t * .013) * Math.sin(i * .55 - t * .008);
+        const r1 = r0 + 8 * k, len = (1.5 + (2 + amp * 9) * Math.abs(n)) * k;
+        ctx.moveTo(c + Math.cos(a) * r1, c + Math.sin(a) * r1); ctx.lineTo(c + Math.cos(a) * (r1 + len), c + Math.sin(a) * (r1 + len));
+      }
+      ctx.stroke();
+    }
+  }
+  const busy = () => state !== "idle";
+  function loop(t){ draw(t); raf = (isShown() || busy()) && !reduce.matches ? requestAnimationFrame(loop) : 0; }
+  const wake = () => { if (reduce.matches) draw(0); else if (!raf) raf = requestAnimationFrame(loop); };
+  let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(() => { size(); draw(0); }, 150); });
+  reduce.addEventListener("change", wake);
+  size(); draw(0);
+  return {set(x){ state = x; wake(); }, kick(v){ kick = v; }, wake};
+}
+
+/* A scripted voice demo: no microphone, no live AI, nothing is sent anywhere. Play steps through each exchange
+   while the medallion listens, thinks and speaks; it plays once by itself the first time the chat comes into view. */
 (() => {
   const SAMPLES = [
     {who: "Marcus Aurelius", meta: "Philosopher King · 121–180 AD", pick: "Marcus Aurelius on worry", lines: [
@@ -1080,52 +1193,13 @@ renderLum();
     ? `<div class="msg them">${words("“" + l + "”")}</div>` : `<div class="msg you">${words(l)}</div>`).join("")}</div>`).join("");
   picks.innerHTML = SAMPLES.map(x => `<button type="button" class="chip">${esc(x.pick)}</button>`).join("");
 
-  /* ---- the medallion: each state has a weight that eases toward 1 when it is current, so states blend */
-  const cv = chat.querySelector(".vox-gl"), ctx = cv.getContext("2d"), TAU = Math.PI * 2;
   const LABEL = {idle: "Sample conversation", listen: "Listening", think: "Thinking", speak: "Speaking"};
-  const wt = {idle: 1, listen: 0, think: 0, speak: 0};
-  let state = "idle", amp = 0, kick = 0, S = 96, raf = 0, inView = false, seen = false, playing = false, run = 0, cur = 0;
-  const gold = a => `rgba(212,168,75,${Math.max(0, a).toFixed(3)})`, hi = a => `rgba(240,212,138,${Math.max(0, a).toFixed(3)})`;
-  function size(){ const d = Math.min(devicePixelRatio || 1, 2); S = cv.clientWidth || 96; cv.width = S * d; cv.height = S * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
-  function draw(t){
-    const still = reduce.matches, c = S / 2, r0 = S * .29;
-    for (const k in wt) wt[k] = still ? +(k === state) : wt[k] + ((k === state) - wt[k]) * .09;
-    amp += (kick - amp) * .3; kick *= .9;
-    ctx.clearRect(0, 0, S, S); ctx.lineCap = "round";
-    const breathe = still ? .5 : .5 + .5 * Math.sin(t * .0024);
-    const g = .14 + .1 * breathe * wt.idle + .26 * wt.listen + .2 * wt.think + (.16 + .3 * amp) * wt.speak;
-    const glow = ctx.createRadialGradient(c, c, r0 * .8, c, c, c);
-    glow.addColorStop(0, gold(g)); glow.addColorStop(1, gold(0));
-    ctx.fillStyle = glow; ctx.fillRect(0, 0, S, S);
-    // a fine ring round the frame, pulsing while it thinks
-    ctx.lineWidth = 1; ctx.strokeStyle = gold(.3 + .4 * wt.think * (still ? 1 : .5 + .5 * Math.sin(t * .008)));
-    ctx.beginPath(); ctx.arc(c, c, r0 + 5, 0, TAU); ctx.stroke();
-    if (wt.listen > .01) for (let i = 0; i < 3; i++){            // listening: rings spread outwards and fade
-      const p = still ? (i + .5) / 3 : (t / 1500 + i / 3) % 1;
-      ctx.lineWidth = 1.4; ctx.strokeStyle = gold((1 - p) * .8 * wt.listen);
-      ctx.beginPath(); ctx.arc(c, c, r0 + 6 + p * (c - r0 - 8), 0, TAU); ctx.stroke();
-    }
-    if (wt.think > .01) for (let i = 0; i < 10; i++){            // thinking: sparks circle at different speeds
-      const a = (still ? 0 : t * .0011 * (1 + (i % 3) * .4)) + i * TAU / 10, rr = r0 + 10 + (i % 4) * 2.5;
-      ctx.fillStyle = hi(.9 * wt.think); ctx.beginPath(); ctx.arc(c + Math.cos(a) * rr, c + Math.sin(a) * rr, 1.5, 0, TAU); ctx.fill();
-    }
-    if (wt.speak > .01){                                         // speaking: a ring of ticks that jump with each word
-      ctx.lineWidth = 1.6; ctx.strokeStyle = hi(.9 * wt.speak); ctx.beginPath();
-      for (let i = 0; i < 60; i++){
-        const a = i / 60 * TAU, n = still ? .5 + .4 * Math.sin(i * 1.3) : .5 + .5 * Math.sin(i * 1.7 + t * .013) * Math.sin(i * .55 - t * .008);
-        const r1 = r0 + 8, len = 1.5 + (2 + amp * 9) * Math.abs(n);
-        ctx.moveTo(c + Math.cos(a) * r1, c + Math.sin(a) * r1); ctx.lineTo(c + Math.cos(a) * (r1 + len), c + Math.sin(a) * (r1 + len));
-      }
-      ctx.stroke();
-    }
-  }
+  let inView = false, seen = false, playing = false, run = 0, cur = 0;
   // on screen: the chat itself is in view (a tall step scrolls inside its frame) and, while pinned, its step is the current one
   const shown = () => inView && (!panel || !panel.closest(".journey.pinned") || panel.classList.contains("on"));
-  function loop(t){ draw(t); raf = (shown() || playing) && !reduce.matches ? requestAnimationFrame(loop) : 0; }
-  const wake = () => { if (reduce.matches) draw(0); else if (!raf) raf = requestAnimationFrame(loop); };
-  function setState(x){ state = x; chat.dataset.state = x; stateEl.textContent = LABEL[x]; wake(); }
+  const ring = voxRing(chat.querySelector(".vox-gl"), shown);
+  function setState(x){ chat.dataset.state = x; stateEl.textContent = LABEL[x]; ring.set(x); }
 
-  /* ---- playing a sample */
   const wait = ms => new Promise(r => setTimeout(r, ms));
   function show(k){
     cur = k; const x = SAMPLES[k], who = byName(x.who);
@@ -1151,7 +1225,7 @@ renderLum();
       setState("think"); await wait(1300); if (!live()) return;
       setState("speak"); them.classList.add("in");
       for (const w of them.children){
-        w.classList.add("on"); kick = .5 + Math.random() * .5;
+        w.classList.add("on"); ring.kick(.5 + Math.random() * .5);
         if (!fast){ await wait(/[.,:;!?”]\s*$/.test(w.textContent) ? 380 : 170); if (!live()) return; }
       }
       await wait(fast ? 3200 : 900); if (!live()) return;
@@ -1161,12 +1235,171 @@ renderLum();
   play.addEventListener("click", () => playing ? stop() : start());
   picks.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; show([...picks.children].indexOf(b)); start(); });
 
-  // keep the medallion moving only while it can be seen; play once by itself the first time the step comes in
-  const check = () => { if (!shown()) return; wake(); if (!seen && !reduce.matches) start(); };
+  const check = () => { if (!shown()) return; ring.wake(); if (!seen && !reduce.matches) start(); };
   new MutationObserver(check).observe(panel, {attributes: true, attributeFilter: ["class"]});
   new IntersectionObserver(es => { inView = es[0].isIntersecting; check(); }, {threshold: .5}).observe(chat);
-  reduce.addEventListener("change", () => { stop(); wake(); });
-  size(); show(0); draw(0);
+  reduce.addEventListener("change", stop);
+  show(0);
+})();
+
+/* ---------- Try it with your voice ----------
+   A free preview for the free Luminaries, with prepared answers: no AI runs here. A visitor taps a question, or
+   asks out loud. Asking out loud first explains what happens and only then starts the browser's own speech
+   recognition (which asks for the microphone itself); the words are matched to the nearest prepared answer.
+   The answer is read aloud with the browser's built-in voice while its words appear and the medallion speaks.
+   Browsers that cannot listen hide the button; browsers that cannot speak still show the words. */
+(() => {
+  const TRY = [
+    {who: "Buddha", meta: "The Enlightened One", voice: "m", rate: .88, pitch: .85,
+     other: "That is a question worth sitting with. Watch your own mind as it turns the question over. The answer often begins there.",
+     qs: [
+      {q: "How do I let go of anger?", k: ["anger", "angry", "rage", "mad at", "furious", "annoy", "irritat", "resent", "let go"],
+       a: "Holding on to anger is like holding a hot coal to throw at someone else. You are the one who is burned. Breathe, and watch the anger rise and pass, the way a cloud crosses the sky."},
+      {q: "How do I find peace?", k: ["peace", "calm", "quiet", "still", "anxious", "stress", "restless", "rest", "relax"],
+       a: "Peace comes from within. Do not seek it without. Sit quietly for a few breaths each morning, and notice what the mind does, without following it."},
+      {q: "How do I live with loss?", k: ["loss", "lost", "grief", "griev", "died", "death", "dead", "miss", "passed away", "mourn"],
+       a: "All that we love will change and pass; this is the way of things. Let yourself grieve, gently. The love you shared does not end because its form has changed."}]},
+    {who: "Marcus Aurelius", meta: "Philosopher King", voice: "m", rate: .95, pitch: .8,
+     other: "Ask of it first: is this within my power? Whatever the question, that is where the answer begins.",
+     qs: [
+      {q: "How do I stop worrying?", k: ["worry", "worri", "anxious", "anxiety", "control", "stress", "overthink", "nervous"],
+       a: "Ask first: is this within my power? If it is, act, and act well. If it is not, let it pass like weather. You have power over your mind, not outside events."},
+      {q: "How do I deal with difficult people?", k: ["people", "person", "rude", "difficult", "boss", "colleague", "coworker", "friend", "family", "someone", "hate"],
+       a: "Each morning I told myself: today I will meet people who are rude and ungrateful. They act from not knowing what is good. No one can harm my character unless I let them, so I choose not to."},
+      {q: "How do I stay disciplined?", k: ["disciplin", "lazy", "motivat", "procrastinat", "habit", "focus", "morning", "get up", "routine"],
+       a: "At dawn, when you would rather stay under the blankets, remember that you were made to do the work of a human being. Begin with the one task in front of you, and do it as if it were your last."}]},
+    {who: "Lao Tzu", meta: "Founder of Taoism", voice: "m", rate: .85, pitch: .75,
+     other: "The way that can be spoken is not the whole way. Be still for a moment, and let the answer settle, like muddy water left alone.",
+     qs: [
+      {q: "How do I start something big?", k: ["start", "begin", "change my life", "new", "big", "first step", "overwhelm", "too much to"],
+       a: "The journey of a thousand miles begins with a single step. Do not carry the whole road in your mind. Carry the next step."},
+      {q: "How do I stop forcing things?", k: ["forc", "push", "struggl", "resist", "stuck", "effort", "hard way", "control"],
+       a: "Water is soft, yet it wears away the stone. It does not push; it keeps flowing. Do a little less, and let the way open by itself."},
+      {q: "How do I find balance?", k: ["balance", "burn", "tired", "exhaust", "busy", "too much", "middle", "rest"],
+       a: "Too much light blinds, and too much dark hides the path. Notice where you have gone too far, and come back gently toward the middle."}]},
+    {who: "Marie Curie", meta: "Pioneer of Radioactivity", voice: "f", rate: .95, pitch: 1.05,
+     other: "I would treat that like any problem in the laboratory. Describe it carefully, change one thing at a time, and write down what you see.",
+     qs: [
+      {q: "How do I stop being afraid of failing?", k: ["fear", "afraid", "scared", "fail", "nervous", "risk", "mistake", "wrong"],
+       a: "Nothing in life is to be feared, it is only to be understood. Write down what frightens you, and study it as you would a strange result."},
+      {q: "How do I keep going when work is hard?", k: ["hard", "keep going", "give up", "quit", "slow", "progress", "persever", "difficult work", "exhaust"],
+       a: "We worked for years in a cold shed, stirring the ore by hand. Progress was slow, and then sudden. Keep your notes, measure what you can, and come back tomorrow."},
+      {q: "How do I stay curious?", k: ["curio", "learn", "idea", "study", "science", "interest", "bored", "question"],
+       a: "Be less curious about people and more curious about ideas. Each morning, ask one question you cannot yet answer, and follow it a little way."}]}
+  ];
+  const root = document.getElementById("try"); if (!root) return;
+  const $ = q => root.querySelector(q);
+  const whoBox = $(".try-who"), qBox = $(".try-qs"), stageEl = $(".try-stage"), face = $(".try-vox img"), nameEl = $(".try-name b"), stateEl = $(".try-state");
+  const youEl = $(".msg.you"), themEl = $(".msg.them"), miss = $(".try-miss"), mic = $(".mic"), micLabel = $(".mic span"), stopBtn = $(".stop"), consent = $(".consent");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, synth = window.speechSynthesis;
+  let inView = false, cur = 0, run = 0, rec = null, listening = false, allowed = false;
+  const ring = voxRing($(".try-vox canvas"), () => inView);
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView) ring.wake(); }, {threshold: .3}).observe(stageEl);
+
+  const LABEL = {idle: "Ready when you are", listen: "Listening", think: "Thinking", speak: "Speaking"};
+  function setState(x){ stageEl.dataset.state = x; stateEl.textContent = LABEL[x]; ring.set(x); stopBtn.hidden = x === "idle" || x === "listen"; }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  whoBox.innerHTML = TRY.map(x => `<button type="button" class="who-btn"><img src="${img(byName(x.who).path, 80)}" alt="">${esc(x.who)}</button>`).join("");
+  function pick(k){
+    stopAll(); cur = k; const x = TRY[k];
+    face.src = img(byName(x.who).path, 260); nameEl.textContent = x.who;
+    [...whoBox.children].forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+    qBox.innerHTML = x.qs.map(q => `<button type="button" class="chip">${esc(q.q)}</button>`).join("");
+    youEl.textContent = ""; themEl.innerHTML = ""; miss.hidden = true;
+  }
+  whoBox.addEventListener("click", e => { const b = e.target.closest(".who-btn"); if (b) pick([...whoBox.children].indexOf(b)); });
+  qBox.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const q = TRY[cur].qs[[...qBox.children].indexOf(b)]; answer(q.q, q); });
+
+  // the nearest prepared answer: the one whose key words the question uses most
+  function match(text){
+    const t = " " + text.toLowerCase() + " "; let best = null, top = 0;
+    for (const q of TRY[cur].qs){ const n = q.k.reduce((c, w) => c + (t.includes(w) ? 1 : 0), 0); if (n > top){ top = n; best = q; } }
+    return best;
+  }
+
+  /* ---- speaking: the browser's voice reads the answer while its words appear */
+  let voices = [];
+  const loadVoices = () => { voices = synth ? synth.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang)) : []; };
+  if (synth){ loadVoices(); synth.addEventListener?.("voiceschanged", loadVoices); }
+  const FEMALE = /female|zira|samantha|victoria|karen|susan|hazel|libby|sonia|aria|jenny|moira|tessa|fiona|serena|kate/i;
+  const MALE = /\bmale|david|daniel|george|ryan|guy|mark|alex|fred|oliver|arthur|thomas|james|rishi/i;
+  const voiceFor = g => voices.find(v => g === "f" ? FEMALE.test(v.name) : MALE.test(v.name) && !FEMALE.test(v.name))
+                     || voices.find(v => /en-GB/i.test(v.lang)) || voices[0];
+  function speak(text, token){
+    const spans = [...themEl.querySelectorAll(".w")], starts = []; let at = 0;
+    for (const w of text.split(" ")){ starts.push(at); at += w.length + 1; }
+    let shown = 0;
+    const reveal = upto => { while (shown < spans.length && shown <= upto){ spans[shown++].classList.add("on"); ring.kick(.5 + Math.random() * .5); } };
+    return new Promise(done => {
+      let finished = false;
+      const end = () => { if (finished) return; finished = true; clearInterval(tick); clearTimeout(guard); reveal(spans.length); done(); };
+      const x = TRY[cur], perWord = 380 / x.rate;
+      // words also appear on a steady clock, so they keep pace even with voices that report no word timings
+      const tick = setInterval(() => { if (token !== run) return end(); reveal(shown); if (shown >= spans.length && !(synth && synth.speaking)) end(); }, perWord);
+      const guard = setTimeout(end, spans.length * perWord + 6000);
+      if (!synth) return;                                         // no voice here: the words still appear
+      const u = new SpeechSynthesisUtterance(text);
+      const v = voiceFor(x.voice); if (v) u.voice = v;
+      u.lang = v ? v.lang : "en-GB"; u.rate = x.rate; u.pitch = x.pitch;
+      u.onboundary = e => { if (e.name && e.name !== "word") return; let i = 0; while (i + 1 < starts.length && starts[i + 1] <= e.charIndex) i++; reveal(i); };
+      u.onend = u.onerror = end;
+      synth.cancel(); synth.speak(u);
+    });
+  }
+  async function answer(question, q){
+    stopAll(); const token = run;
+    youEl.textContent = question; themEl.innerHTML = ""; miss.hidden = true;
+    setState("think"); await wait(900); if (token !== run) return;
+    const text = q ? q.a : TRY[cur].other;
+    themEl.innerHTML = "“" + text.split(" ").map(w => `<span class="w">${esc(w)} </span>`).join("").replace(/ <\/span>$/, "</span>") + "”";
+    if (reduce.matches) themEl.querySelectorAll(".w").forEach(w => w.classList.add("on"));
+    setState("speak"); await speak(text, token); if (token !== run) return;
+    if (!q) miss.hidden = false;
+    setState("idle");
+  }
+  function stopAll(){
+    run++; if (synth) synth.cancel();
+    if (rec){ rec.onend = null; try { rec.abort(); } catch (e) {} rec = null; }
+    listening = false; mic.setAttribute("aria-pressed", "false"); micLabel.textContent = "Ask out loud";
+    themEl.querySelectorAll(".w").forEach(w => w.classList.add("on"));
+    setState("idle");
+  }
+  stopBtn.addEventListener("click", stopAll);
+
+  /* ---- listening (only where the browser can, and only after the visitor agrees) */
+  if (!SR){ mic.hidden = true; $(".try-note").insertAdjacentText("beforeend", " This browser can't listen, so tap a question to hear the answer."); }
+  mic.addEventListener("click", () => {
+    if (listening){ try { rec.stop(); } catch (e) {} return; }
+    if (!allowed){ consent.hidden = false; consent.querySelector(".yes").focus(); return; }
+    listen();
+  });
+  consent.querySelector(".yes").addEventListener("click", () => { allowed = true; consent.hidden = true; listen(); });
+  consent.querySelector(".no").addEventListener("click", () => { consent.hidden = true; mic.focus(); });
+  function say(msg){ youEl.textContent = ""; themEl.innerHTML = ""; miss.textContent = msg; miss.hidden = false; }
+  function listen(){
+    stopAll(); const token = run; let heard = "", error = "";
+    miss.hidden = true; miss.textContent = "This preview only knows a few questions. In the app, ask anything.";
+    youEl.textContent = ""; themEl.innerHTML = "";
+    rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onresult = e => { heard = [...e.results].map(r => r[0].transcript).join(""); youEl.textContent = heard; ring.kick(.6); };
+    rec.onerror = e => { error = e.error; };
+    rec.onend = () => {
+      listening = false; rec = null; mic.setAttribute("aria-pressed", "false"); micLabel.textContent = "Ask out loud";
+      if (token !== run) return;
+      setState("idle");
+      if (error === "not-allowed" || error === "service-not-allowed") return say("The microphone is blocked for this page. You can allow it in your browser's site settings, or tap a question.");
+      const t = heard.trim();
+      if (!t) return say(error === "network" ? "Your browser's speech service could not be reached. Tap a question instead." : "I didn't catch that. Try again, or tap a question.");
+      miss.textContent = "This preview only knows a few questions. In the app, ask anything.";
+      answer(t, match(t));
+    };
+    try { rec.start(); } catch (e) { rec = null; return say("Listening could not start here. Tap a question instead."); }
+    listening = true; mic.setAttribute("aria-pressed", "true"); micLabel.textContent = "Listening, tap to finish";
+    setState("listen");
+  }
+  pick(0);
 })();
 
 /* ---------- Pricing (from /pricing; yearly saves 20%) ---------- */
@@ -1353,6 +1586,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 
 const stage = document.querySelector(".cosmos-stage");
 if (stage) cosmos();
@@ -1376,11 +1610,11 @@ function cosmos(){
   const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
 
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: "high-performance"}); }
+  try { renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: "high-performance"}); }
   catch (e) { return; }                                             // no WebGL: the CSS sphere stays
   let dpr = Math.min(devicePixelRatio || 1, 1.5);
   renderer.setPixelRatio(dpr);
-  renderer.setClearColor(0x050508, 1);
+  renderer.setClearColor(0x000000, 0);                             // clear: the page's galaxy shows through round the atom
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -1588,6 +1822,11 @@ function cosmos(){
     composer.addPass(new RenderPass(scene, camera));
     composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .8, .55, .74));
     composer.addPass(new OutputPass());
+    // bloom only lights colour, so its glow would vanish over a clear background: give every glowing pixel
+    // as much cover as its brightness, so the halo still lays over the galaxy behind
+    composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}},
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: "uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(c.rgb, clamp(max(c.a, max(c.r, max(c.g, c.b))), 0.0, 1.0)); }"}));
   }
   const draw = () => composer ? composer.render() : renderer.render(scene, camera);
 
