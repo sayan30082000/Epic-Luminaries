@@ -310,7 +310,8 @@ footer .final{padding:96px 0 0}                /* the closing call to action ope
 .cosmos-stage.gl .cosmos-fallback{opacity:0}
 .cosmos-fallback .globe{position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF1C4 0%,#E8C574 18%,#B8862B 46%,#5C3F12 76%,#1E1408 100%);box-shadow:0 0 90px 14px #D4A84B33,inset -18px -24px 60px #050508b3}
 .cosmos-fallback i{position:absolute;inset:var(--in);border-radius:50%;box-shadow:0 0 0 1px #D4A84B99;transform:rotate(var(--r)) scaleY(var(--s))}
-@media (max-width:899px){.cosmos-stage{height:clamp(400px,100vw,620px)}}
+@media (min-width:900px){.cosmos-stage{height:clamp(400px,var(--stage-h,86vh),880px)}}   /* --stage-h: set by the script so the sphere sits mid-screen at the end of the page */
+@media (max-width:899px){.cosmos-stage{height:clamp(340px,90vw,620px)}}
 @media (prefers-reduced-motion:reduce){.cosmos-gl,.cosmos-fallback{transition:none}}
 
 /* ---------- Footer ---------- */
@@ -1027,8 +1028,8 @@ document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click"
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 /* ---------- Footer animation: "The Eternal Wisdom". A gold celestial sphere in four orbits of light ----------
-   One engraved gold sphere (constellations lit in its surface), four gold orbit rings, each carrying a
-   lit jewel, and a field of gold stars and orbit dust. As it scrolls in, GSAP ScrollTrigger brings the camera
+   One engraved gold sphere (constellations lit in its surface), four gold orbit rings carrying round gold
+   medallions of the Luminaries themselves, and a field of gold stars and orbit dust. As it scrolls in, GSAP ScrollTrigger brings the camera
    down from far above and the rings open out of a single plane into their orbits. The sphere turns on its
    own and the scene leans toward the mouse. Soft bloom on capable screens; phones and weaker devices get
    fewer particles and no bloom, and it drops the bloom by itself if frames run slow. It only renders while
@@ -1049,6 +1050,14 @@ function cosmos(){
   const gs = window.gsap && window.ScrollTrigger ? window.gsap : null;
 
   if (gs && !reduce) gs.registerPlugin(ScrollTrigger);
+
+  // the stage fills the screen between the header and what follows it at the end of the page (the wordmark),
+  // so at the bottom of the page the sphere sits in the middle of the screen with the details beside it
+  const fit = () => {
+    const below = document.documentElement.scrollHeight - (scrollY + stage.getBoundingClientRect().bottom);
+    stage.style.setProperty("--stage-h", Math.round(innerHeight - (document.querySelector("header")?.offsetHeight || 72) - below) + "px");
+  };
+  fit(); addEventListener("resize", fit); document.fonts && document.fonts.ready.then(fit);
 
   const canvas = stage.querySelector(".cosmos-gl");
   const small = innerWidth < 700;
@@ -1145,7 +1154,7 @@ function cosmos(){
   const halo = glow(R * 5, .5), aura = glow(R * 13, .14, 0xb8862b);
   world.add(aura, halo, globe);
 
-  // ---- four orbits: a gold ring with a hairline twin, instanced tick marks, and a lit jewel
+  // ---- four orbits: a gold ring with a hairline twin, instanced tick marks, and Luminaries in round gold frames
   const RINGS = [
     {r: 2.25, tilt: [ .38, -.22], speed:  .16, at: .4},
     {r: 2.7,  tilt: [-.52,  .38], speed: -.12, at: 2.3},
@@ -1154,8 +1163,41 @@ function cosmos(){
   ];
   const ringMat = new THREE.MeshStandardMaterial({color: 0xdcb262, metalness: 1, roughness: .22, emissive: 0x5a3a0a, emissiveIntensity: .55});
   const hairMat = new THREE.MeshBasicMaterial({color: 0xb8862b, transparent: true, opacity: .45});
-  const jewelMat = new THREE.MeshStandardMaterial({color: 0xffe2a0, metalness: .6, roughness: .2, emissive: 0xffcf70, emissiveIntensity: 2.6});
-  const tickGeo = new THREE.BoxGeometry(.012, 1, .012), jewelGeo = new THREE.OctahedronGeometry(.085, 0);
+  const tickGeo = new THREE.BoxGeometry(.012, 1, .012);
+  // the people on the orbits (portraits from the gallery above; drawn into a gold frame once each loads)
+  const PEOPLE = ["Buddha", "Albert Einstein", "Rumi", "Mahatma Gandhi", "Lao Tzu", "Rabindranath Tagore", "Marie Curie",
+    "Martin Luther King Jr.", "Socrates", "Mother Teresa", "Confucius", "Leonardo da Vinci", "Swami Vivekananda", "Nelson Mandela"];
+  const roster = typeof L !== "undefined" ? L : [];
+  const PER = small ? [2, 2, 3, 3] : [3, 3, 4, 4], medalSize = small ? .95 : 1;
+  let nextPerson = 0;
+  const medal = () => {
+    const name = PEOPLE[nextPerson++ % PEOPLE.length], who = roster.find(l => l.name === name);
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const g = c.getContext("2d"), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const paint = im => {
+      g.clearRect(0, 0, 256, 256);
+      g.save(); g.beginPath(); g.arc(128, 128, 110, 0, 7); g.clip();
+      const bg = g.createRadialGradient(128, 100, 10, 128, 128, 120);
+      bg.addColorStop(0, "#3a2a12"); bg.addColorStop(1, "#0b0906");
+      g.fillStyle = bg; g.fillRect(0, 0, 256, 256);
+      if (im) g.drawImage(im, 18, 18, 220, 220);
+      g.restore();
+      const rim = g.createLinearGradient(0, 0, 256, 256);
+      rim.addColorStop(0, "#FFF1C4"); rim.addColorStop(.45, "#D4A84B"); rim.addColorStop(1, "#7a5518");
+      g.strokeStyle = rim; g.lineWidth = 13; g.beginPath(); g.arc(128, 128, 116, 0, 7); g.stroke();
+      g.strokeStyle = "rgba(255,236,190,.55)"; g.lineWidth = 2; g.beginPath(); g.arc(128, 128, 108, 0, 7); g.stroke();
+      tex.needsUpdate = true;
+    };
+    paint(null);
+    if (who) {
+      const im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = () => { paint(im); if (!run) still(); };
+      im.src = img(who.path, 240);
+    }
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true, depthWrite: false}));
+    sp.scale.setScalar(medalSize);
+    return sp;
+  };
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pv = new THREE.Vector3(), sv = new THREE.Vector3();
   const orbits = RINGS.map((o, i) => {
     const pivot = new THREE.Group(), spin = new THREE.Group();
@@ -1167,10 +1209,15 @@ function cosmos(){
       const a = k / N * Math.PI * 2;
       ticks.setMatrixAt(k, m4.compose(pv.set(Math.cos(a) * o.r, 0, Math.sin(a) * o.r), q, sv.set(1, k % 10 ? .05 : .15, 1)));
     }
-    const jewel = new THREE.Mesh(jewelGeo, jewelMat); jewel.position.set(o.r, 0, 0);
-    const spark = glow(.95, .75, 0xffd27a); spark.position.copy(jewel.position);
-    spin.add(band, hair, ticks, jewel, spark); pivot.add(spin); world.add(pivot);
-    return {...o, pivot, spin, jewel, i};
+    spin.add(band, hair, ticks);
+    for (let k = 0, n = PER[i]; k < n; k++) {                         // Luminaries spaced evenly round the ring, each in a soft glow
+      const a = (k / n + i * .13) * Math.PI * 2, x = Math.cos(a) * o.r, z = Math.sin(a) * o.r;
+      const soft = glow(medalSize * 1.9, .45, 0xffd27a), m = medal();
+      soft.position.set(x, 0, z); m.position.set(x, 0, z);
+      spin.add(soft, m);
+    }
+    pivot.add(spin); world.add(pivot);
+    return {...o, pivot, spin, i};
   });
 
   // ---- particles: one draw call for the star field, one for the dust that circles in the orbits
@@ -1236,11 +1283,14 @@ function cosmos(){
   const st = {p: reduce ? 1 : 0};
   let manual = false;
   if (!reduce && gs) {
-    gs.timeline({scrollTrigger: {trigger: stage, start: "top bottom", end: "bottom bottom", scrub: 1.2}}).to(st, {p: 1, ease: "none"});
+    gs.timeline({scrollTrigger: {trigger: stage, start: "top bottom", end: "max", scrub: 1.2}}).to(st, {p: 1, ease: "none"});
     const refresh = () => ScrollTrigger.refresh();
     addEventListener("load", refresh); document.fonts && document.fonts.ready.then(refresh);
   } else if (!reduce) manual = true;                                // GSAP missing: follow the scroll by hand
-  const scrollP = () => { const r = stage.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight - r.top) / r.height)); };
+  const scrollP = () => {                                           // 0 as the stage comes in, 1 at the end of the page
+    const r = stage.getBoundingClientRect(), left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    return Math.min(1, Math.max(0, (innerHeight - r.top) / Math.max(1, innerHeight - r.top + left)));
+  };
 
   // ---- the mouse: the scene leans toward it (mouse only; touch gets a slow drift instead)
   const ptr = {x: 0, y: 0, tx: 0, ty: 0};
@@ -1270,7 +1320,6 @@ function cosmos(){
       o.pivot.rotation.set(o.tilt[0] * ei, 0, o.tilt[1] * ei);
       o.pivot.scale.setScalar(.55 + .45 * ei);
       o.spin.rotation.y += o.speed * dt;
-      o.jewel.rotation.y += dt * .9;
     });
     dust.rotation.y += dt * .025; stars.rotation.y = time * .004;
     stars.material.uniforms.uTime.value = dust.material.uniforms.uTime.value = time;
@@ -1285,7 +1334,7 @@ function cosmos(){
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     // on wide screens the footer details sit either side, so the rings are kept to the middle of the stage
     const sides = matchMedia("(min-width: 900px)").matches, ringPx = Math.min(H * (sides ? .42 : .46), W * (sides ? .21 : .47));
-    D = 3.7 * H / (2 * t * ringPx);
+    D = 4 * H / (2 * t * ringPx);                                   // rings of radius 3.6 plus the medallions on them
     stars.material.uniforms.uScale.value = dust.material.uniforms.uScale.value = 30 * H / 900 * dpr;
     if (!run) still();
   }

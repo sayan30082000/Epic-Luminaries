@@ -32,7 +32,7 @@ Along the way, the page builds trust before asking for anything: it shows how th
 - Sections: hero wheel, Luminaries gallery with filters, one pinned "journey" section that shifts through how it works, a sample conversation, memorials and our promise as you scroll, pricing as a curved 3D plan carousel (with a monthly/yearly switch), FAQ, footer (opening with the "Begin your first conversation." call to action)
 - One galaxy background behind every section: drifting gold nebula, twinkling stars and shooting stars
 - A 3D gold footer wordmark: raised gold lettering that tilts toward the pointer, sways gently on its own and catches a slow sweep of light
-- In the footer, "The Eternal Wisdom" (Three.js + GSAP ScrollTrigger), with the footer details on its left and right (stacked under it on phones): an engraved gold celestial sphere in four gold orbits of light with thousands of gold stars, soft bloom, mouse parallax and a scroll-driven camera. Phones and weaker devices get fewer particles and no bloom, reduced motion gets one still frame, and without WebGL a CSS gold sphere stands in
+- In the footer, "The Eternal Wisdom" (Three.js + GSAP ScrollTrigger), with the footer details on its left and right (stacked under it on phones): an engraved gold celestial sphere, centred on screen at the end of the page, in four gold orbits of light that carry 14 Luminaries in round gold frames (10 on phones), with thousands of gold stars, soft bloom, mouse parallax and a scroll-driven camera. Phones and weaker devices get fewer particles and no bloom, reduced motion gets one still frame, and without WebGL a CSS gold sphere stands in
 - Responsive down to phone width
 - Real portraits from the live app
 
