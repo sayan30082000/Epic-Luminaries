@@ -1,0 +1,95 @@
+/* Epic Luminaries: shared style for the inner pages (About, Help, Privacy, Terms, Refund).
+   Same tokens, fonts and buttons as index.html, on a still galaxy (no canvas). */
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/cinzel-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/cinzel-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --velvet:#050508; --well:#0B0A0D;
+  --gold:#D4A84B; --gold-old:#8A6A22; --gold-hi:#F0D48A;
+  --cream:#F5F0E6; --ink-soft:#CFC6B4; --muted:#A1977F;
+  --rule:#D4A84B59; --rule-soft:#D4A84B2E;
+  --leaf:linear-gradient(162deg,#F3DA94 0%,#D4A84B 34%,#B8862B 60%,#E6C06A 82%,#C99A3C 100%);
+  --font:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --engrave:"Cinzel","Trajan Pro",Georgia,serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--gold-old) var(--velvet);scrollbar-width:thin}
+::selection{background:var(--gold);color:#140F04}
+body{background:radial-gradient(ellipse 55% 40% at 12% 8%,#D4A84B1c,transparent 70%),radial-gradient(ellipse 50% 38% at 92% 20%,#B8762A22,transparent 70%),var(--velvet);background-attachment:fixed;color:var(--ink-soft);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--gold);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em}
+a:hover{color:var(--gold-hi);text-decoration-color:var(--gold)}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:12px 22px;border-radius:3px;font-family:var(--engrave);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-decoration:none}
+.btn-plate{background:var(--leaf);color:#1A1205;box-shadow:inset 0 0 0 1px #FFF3C455,inset 0 0 0 5px #7A5A1A66}
+.btn-plate:hover{color:#1A1205;filter:brightness(1.08)}
+.btn-line{color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 4px var(--velvet),inset 0 0 0 5px var(--rule-soft)}
+.btn-line:hover{background:#D4A84B14}
+.btn-small{min-height:42px;padding:9px 16px;font-size:11.5px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:#050508eb;border-bottom:1px solid var(--rule-soft)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--engrave);font-weight:700;letter-spacing:.16em;color:var(--cream);font-size:14px;white-space:nowrap;text-decoration:none}
+.brand:hover{color:var(--cream)}
+.brand img{width:42px;height:42px;object-fit:contain;padding:3px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1E1A12,#050508 70%);box-shadow:0 0 0 1px var(--gold),0 0 0 3px var(--velvet),0 0 0 4px var(--rule-soft)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+@media (max-width:560px){.nav-cta .home{display:none}.brand{font-size:12px;letter-spacing:.1em;gap:9px}.brand img{width:36px;height:36px}}
+@media (max-width:340px){.brand span{display:none}}
+
+/* page body */
+main{padding:64px 0 96px}
+.page{max-width:760px;margin:0 auto}
+.kicker-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.kicker-back:hover{color:var(--gold)}
+h1,h2,h3{color:var(--cream);font-weight:600;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px);margin:10px 0 18px}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);letter-spacing:0}
+h2{font-size:clamp(24px,3.4vw,30px);margin:56px 0 14px;padding-top:28px;border-top:1px solid var(--rule-soft)}
+h3{font-size:19px;margin:28px 0 8px}
+.lead{font-size:19px;color:var(--cream);max-width:60ch}
+.updated{margin-top:14px;font-size:14px;color:var(--muted)}
+.page p,.page li{max-width:68ch}
+.page p+p{margin-top:14px}
+.page ul,.page ol{margin:12px 0 0 1.2em}
+.page li{margin-top:8px;padding-left:4px}
+.page li::marker{color:var(--gold)}
+strong{color:var(--cream);font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:480px){.cta-row .btn{flex:1 1 100%}}
+
+/* a gold-framed note, and the draft banner on the policy pages */
+.note{margin-top:28px;padding:20px 22px;border-radius:4px;box-shadow:0 0 0 1px var(--rule),inset 0 0 0 5px var(--well),inset 0 0 0 6px var(--rule-soft);background:#0B0A0Dcc}
+.note p{max-width:none}
+.draft{margin-bottom:26px;padding:14px 18px;border-left:3px solid var(--gold);background:#D4A84B12;color:var(--cream);font-size:15px}
+.draft b{font-family:var(--engrave);letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;color:var(--gold);margin-right:6px}
+mark.todo{background:#D4A84B26;color:var(--gold-hi);padding:0 4px;border-radius:2px}
+
+/* plan list on Help */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.plan{padding:18px 18px 16px;border-radius:4px;box-shadow:0 0 0 1px var(--rule-soft);background:#0B0A0Dcc}
+.plan h3{margin:0 0 2px;font-size:17px}
+.plan .price{font-family:var(--engrave);font-weight:700;color:var(--gold);letter-spacing:.06em;font-size:14px}
+.plan p{font-size:15px;margin-top:8px}
+
+/* questions on Help (same look as the landing page FAQ) */
+.faq details{border-bottom:1px solid var(--rule-soft)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 2px;min-height:56px;font-weight:600;font-size:17.5px;color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px var(--rule);color:var(--gold);display:grid;place-items:center;font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 2px 20px}
+
+/* footer */
+footer{border-top:1px solid var(--rule-soft);padding:40px 0 36px;font-size:15px}
+.foot{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 22px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-soft);text-decoration:none}
+.foot nav a:hover,.foot nav a[aria-current="page"]{color:var(--gold)}
+.foot .legal{color:var(--cream)}
+.foot .made{color:var(--muted)}

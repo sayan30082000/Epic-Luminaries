@@ -33,7 +33,8 @@ Along the way, the page builds trust before asking for anything: it shows how th
 - One galaxy background behind every section: drifting gold nebula, twinkling stars and shooting stars
 - A 3D gold footer wordmark: raised gold lettering that tilts toward the pointer, sways gently on its own and catches a slow sweep of light
 - In the footer, "The Eternal Wisdom" (Three.js + GSAP ScrollTrigger), with the footer details on its left and right (stacked under it on phones): drawn like the classic atom diagram: an engraved gold sphere is the nucleus, centred on screen at the end of the page, with three long elliptical gold orbits crossing round it at 60° (one upright, two diagonal) that never cross the nucleus, all turning together and timed so no two portraits ever overlap, that carry 12 Luminaries in round gold frames like electrons (9 on phones), with thousands of gold stars, soft bloom, mouse parallax and a scroll-driven camera. Phones and weaker devices get fewer particles and no bloom, reduced motion gets one still frame, and without WebGL a CSS gold sphere stands in
-- Responsive down to phone width
+- Responsive down to 320px phones, with a menu button below 960px for the section links and Sign in
+- Footer pages in the same style (`assets/page.css`): `about.html`, `help.html`, and draft `privacy.html`, `terms.html`, `refund.html` (marked as drafts, with the points still to confirm highlighted)
 - Real portraits from the live app
 
 ## Run locally

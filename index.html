@@ -101,7 +101,22 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .nav-cta{display:flex;gap:12px;align-items:center}
 .signin{font-family:var(--engrave);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding:8px 6px}
 @media (max-width:960px){.nav-links{display:none}}
-@media (max-width:480px){.signin{display:none}.brand{font-size:12px;letter-spacing:.1em;gap:9px}.brand img{width:36px;height:36px}.nav-cta .btn{padding:9px 14px;font-size:11px;min-height:40px}}
+/* below 960px the section links and Sign in move into a menu that opens under the header */
+.menu-btn{display:none;width:44px;height:44px;border-radius:3px;align-items:center;justify-content:center;color:var(--gold);box-shadow:inset 0 0 0 1px var(--rule)}
+.menu-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.menu-btn .x{display:none}
+.menu-btn[aria-expanded="true"] .x{display:block}.menu-btn[aria-expanded="true"] .bars{display:none}
+.mnav{border-top:1px solid var(--rule-soft);padding:6px 20px 22px;max-height:calc(100svh - 72px);overflow-y:auto}
+.mnav[hidden]{display:none}
+.mnav a:not(.btn){display:flex;align-items:center;min-height:54px;border-bottom:1px solid var(--rule-soft);font-family:var(--engrave);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.mnav a:not(.btn):hover{color:var(--gold);text-decoration:none}
+.mnav .btn{display:flex;width:100%;margin-top:18px}
+@media (max-width:960px){.menu-btn{display:inline-flex}.signin{display:none}}
+@media (min-width:961px){.mnav{display:none}}
+@media (prefers-reduced-motion:no-preference){.mnav:not([hidden]){animation:menu-in .22s cubic-bezier(.22,1,.36,1)}}
+@keyframes menu-in{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:480px){.signin{display:none}.brand{font-size:12px;letter-spacing:.1em;gap:9px}.brand img{width:36px;height:36px}.nav-cta{gap:8px}.nav-cta .btn{padding:9px 12px;font-size:11px;min-height:44px}}
+@media (max-width:360px){.brand .bn{display:none}}   /* the smallest phones keep the logo, Start free and the menu */
 
 /* ---------- Drawer pull between sections (one cabinet, drawer by drawer) ---------- */
 .drawer{height:1px;max-width:var(--max);margin:0 auto;background:linear-gradient(90deg,transparent,var(--rule) 12%,var(--rule) 88%,transparent);position:relative}
@@ -142,7 +157,7 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 
 /* ---------- The Luminaries: arched velvet niches ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:34px 0 40px}
-.chip{min-height:40px;padding:8px 16px;border-radius:3px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .2s ease,color .2s ease}
+.chip{min-height:44px;padding:8px 16px;border-radius:3px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);box-shadow:inset 0 0 0 1px var(--rule-soft);transition:box-shadow .2s ease,color .2s ease}
 .chip:hover{box-shadow:inset 0 0 0 1px var(--rule);color:var(--cream)}
 .chip[aria-pressed="true"]{background:#D4A84B14;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold)}
 .lum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -162,7 +177,8 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .lum-more{margin-top:40px;text-align:center}
 @media (max-width:980px){.lum-grid{grid-template-columns:repeat(3,1fr)}.lum .talk{white-space:nowrap;font-size:10.5px;letter-spacing:.08em}}
 @media (max-width:700px) and (min-width:561px){.lum-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
-@media (max-width:560px){.lum-grid{grid-template-columns:1fr;gap:16px}.lum{flex-direction:row;align-items:stretch;gap:14px;padding:10px;border-radius:4px}.lum .pic{flex:none;width:112px;aspect-ratio:auto;align-self:flex-start;height:146px;border-radius:56px 56px 2px 2px}.lum .badge{bottom:6px;font-size:9.5px;padding:3px 7px}.lum .info{padding:4px 2px 4px;text-align:left}.lum q{font-size:14.5px;margin-top:8px}.lum .talk{justify-content:flex-start;margin-top:12px;white-space:nowrap;font-size:10.5px;letter-spacing:.08em}}
+@media (max-width:560px){.lum-grid{grid-template-columns:1fr;gap:16px}.lum{flex-direction:row;align-items:stretch;gap:14px;padding:10px;border-radius:4px}.lum .pic{flex:none;width:112px;aspect-ratio:auto;align-self:flex-start;height:146px;border-radius:56px 56px 2px 2px}.lum .badge{bottom:6px;font-size:9.5px;padding:3px 7px}.lum .info{padding:4px 2px 4px;text-align:left}.lum q{font-size:14.5px;margin-top:8px}.lum .info{min-width:0}.lum .talk{justify-content:flex-start;margin-top:4px;min-height:44px;white-space:normal;font-size:10.5px;letter-spacing:.08em;line-height:1.35}}
+@media (max-width:380px){.lum .pic{width:96px;height:128px}.lum{gap:12px}}
 
 /* ---------- How it works: one gold rail with three stations ---------- */
 .rail{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -266,7 +282,7 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 .ring-nav .i{font-size:18px}
 .ring-nav.prev .i{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.plans.ring .plan,.plans.ring .plan::after{transition:none}}
-.switch button{min-height:38px;padding:8px 18px;border-radius:2px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.switch button{min-height:44px;padding:8px 18px;border-radius:2px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .switch button[aria-pressed="true"]{background:#D4A84B14;color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold)}
 .plan{position:relative;display:flex;flex-direction:column;padding:30px 26px 26px;border-radius:4px;background:#0B0A0DF0;box-shadow:var(--frame)}
 .plan.pop{box-shadow:0 0 0 1px var(--gold),inset 0 0 0 5px var(--well),inset 0 0 0 6px var(--gold)}
@@ -335,6 +351,7 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
 /* LofiStack logo in white (#FFFFFF, from the LofiStack brand guideline), larger: their own logo file used as a mask */
 .lofi-logo{display:inline-block;height:26px;aspect-ratio:110/19;background:#FFFFFF;-webkit-mask:url("https://lofistack.com/lofistack_dark_nav.png") center/contain no-repeat;mask:url("https://lofistack.com/lofistack_dark_nav.png") center/contain no-repeat}
 .foot nav{display:flex;flex-wrap:wrap;gap:24px;font-family:var(--engrave);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:899px){.foot nav{row-gap:0}.foot nav a{display:inline-flex;align-items:center;min-height:44px}}   /* bigger tap targets on phones and tablets */
 .legal{margin-top:38px;padding-top:18px;border-top:1px solid var(--rule-soft);font-size:14.5px;color:var(--cream)}
 /* the wordmark: raised 3D gold lettering. A stack of copies behind the face gives it depth, the whole
    block tilts toward the pointer (and sways gently on its own), and a beam of light sweeps the face. */
@@ -370,15 +387,20 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt="">Epic Luminaries</a>
+    <a class="brand" href="#top" aria-label="Epic Luminaries, back to top"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/v1773442984/Epic_Luminaries_Logo_4_mtolmd.gif" alt=""><span class="bn">Epic Luminaries</span></a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a>
     </nav>
     <div class="nav-cta">
       <a class="signin" data-app="signin" href="#">Sign in</a>
       <a class="btn btn-plate btn-small" data-app="start" href="#">Start free</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="bars" d="M3 6h14M3 14h14"/><path class="x" d="M5 5l10 10M15 5L5 15"/></svg></button>
     </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <a href="#luminaries">Luminaries</a><a href="#memorials">Memorials</a><a href="#pricing">Pricing</a><a href="help.html">Help</a><a data-app="signin" href="#">Sign in</a>
+    <a class="btn btn-plate" data-app="start" href="#">Start free <svg class="i"><use href="#i-arrow"/></svg></a>
+  </nav>
 </header>
 
 <main id="top">
@@ -465,7 +487,7 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
             <li><svg class="i"><use href="#i-star"/></svg>Memorial souls you can talk with on Scholar and Sage</li>
             <li><svg class="i"><use href="#i-star"/></svg>Voice memorials on Sage, from recordings you provide</li>
           </ul>
-          <a class="btn btn-line" href="#pricing">Create a memorial <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" data-app="start" href="#">Create a memorial <svg class="i"><use href="#i-arrow"/></svg></a>
         </div>
         <aside class="care">
           <span class="seal"><svg class="i"><use href="#i-heart"/></svg></span>
@@ -524,8 +546,8 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
     <h2 id="faq-title" class="center">Before you <em>begin</em></h2>
     <div class="faq">
       <details><summary>Are the Luminaries real people speaking?<span class="plus" aria-hidden="true"></span></summary><p>No. Each Luminary is an AI character built from that person's life, writings and era. They are a way to explore ideas, not the real person.</p></details>
-      <details><summary>How accurate are the translations and AI context?<span class="plus" aria-hidden="true"></span></summary><p>Translations come from established sources. AI context is written to explain history and meaning, but it can make mistakes, so treat it as a study companion rather than an authority.</p></details>
-      <details><summary>Is it respectful to my faith?<span class="plus" aria-hidden="true"></span></summary><p>Every text is presented with reverence and given the same care. If something feels wrong, you can report it from the reader and we'll review it.</p></details>
+      <details><summary>How accurate are the answers?<span class="plus" aria-hidden="true"></span></summary><p>Each Luminary draws on their life, writings and era, but AI can make mistakes. Treat their answers as a companion for reflection, not as an authority.</p></details>
+      <details><summary>Is it respectful to my faith?<span class="plus" aria-hidden="true"></span></summary><p>Every tradition is presented with reverence and the same care. If something feels wrong, report it from the conversation and we'll review it.</p></details>
       <details><summary>How do memorials work, and who can see them?<span class="plus" aria-hidden="true"></span></summary><p>You add a photo, memories and optional voice recordings. The memorial is private to your account, encrypted, and can be deleted at any time.</p></details>
       <details><summary>What's included for free?<span class="plus" aria-hidden="true"></span></summary><p>The Explorer plan is free forever: 5 AI conversations a month and a Memorial Corner. No credit card needed.</p></details>
       <details><summary>Can I cancel anytime?<span class="plus" aria-hidden="true"></span></summary><p>Yes, cancel from your profile, no questions asked. Payments are handled securely, with all major cards, Apple Pay and Google Pay.</p></details>
@@ -559,7 +581,7 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
       </div>
       <div class="foot-right">
         <nav aria-label="Footer">
-          <a href="#" data-todo="about">About</a><a href="#" data-todo="help">Help</a><a href="#" data-todo="privacy">Privacy</a><a href="#" data-todo="terms">Terms</a><a href="#" data-todo="refund">Refund Policy</a>
+          <a href="about.html">About</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund Policy</a>
         </nav>
         <div class="legal">© 2026 Epic Luminaries. All rights reserved.</div>
       </div>
@@ -609,6 +631,17 @@ const APP = {
   pricing:  SITE + "/pricing"    // confirmed
 };
 document.querySelectorAll("[data-app]").forEach(a => a.href = APP[a.dataset.app] || SITE);
+
+/* ---------- Phone menu ---------- */
+(() => {
+  const btn = document.querySelector(".menu-btn"), menu = document.getElementById("mnav"); if (!btn || !menu) return;
+  const set = open => { btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Close menu" : "Menu"); menu.hidden = !open; };
+  btn.addEventListener("click", () => set(menu.hidden));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", e => { if (!menu.hidden && !e.target.closest("header")) set(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { set(false); btn.focus(); } });
+  matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches) set(false); });
+})();
 
 const ARROW = '<svg class="i"><use href="#i-arrow"/></svg>';
 const STAR = '<svg class="i"><use href="#i-star"/></svg>';
@@ -768,7 +801,7 @@ let litName = "Buddha";
   const stage = j.querySelector(".j-stage"), header = document.querySelector("header");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let pinned = false, cur = -1, VH = innerHeight, lastW = innerWidth;
-  let base = 0, starts = [], lens = [], over = [];         // per step: where it starts, how long it lasts, how far it scrolls inside
+  let base = 0, starts = [], lens = [], over = [], room = 0;   // per step: where it starts, how long it lasts, how far it scrolls inside
   const hdr = () => header.offsetHeight;
   function decide(){
     j.classList.remove("pinned"); j.style.removeProperty("height"); pinned = false; cur = -1;
@@ -777,7 +810,8 @@ let litName = "Buddha";
     VH = innerHeight; lastW = innerWidth;
     j.style.setProperty("--hdr", hdr() + "px");
     j.classList.add("pinned");
-    const room = stage.clientHeight - 32, needs = panels.map(p => p.firstElementChild.offsetHeight);
+    room = stage.clientHeight - 32;
+    const needs = panels.map(p => p.firstElementChild.offsetHeight);
     // a little too tall (short laptop screens): every step shrinks a touch to fit.
     // much too tall (phones): steps keep their size and a tall one scrolls inside the frame instead
     const fit = Math.min(1, room / Math.max(...needs)), scale = fit >= .85 ? fit : 1;
@@ -815,7 +849,9 @@ let litName = "Buddha";
   });
   addEventListener("scroll", update, {passive: true});
   let rt; addEventListener("resize", () => {
-    if (pinned && innerWidth === lastW && Math.abs(innerHeight - VH) < 160) return;   // a phone's address bar showing or hiding: keep the layout
+    // a phone's address bar showing or hiding changes the window but not the pinned frame (it is sized to the small
+    // viewport), so keep the layout; any change to the frame itself lays the steps out again
+    if (pinned && innerWidth === lastW && stage.clientHeight - 32 === room) return;
     clearTimeout(rt); rt = setTimeout(decide, 150);
   });
   reduce.addEventListener("change", decide);
@@ -983,7 +1019,6 @@ renderPlans();
 document.fonts && document.fonts.ready.then(() => layoutRing(true));
 
 /* footer links still to be confirmed */
-document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click", e => e.preventDefault()));
 /* ---------- Footer wordmark in 3D gold: depth layers, pointer tilt and a slow idle sway ---------- */
 (() => {
   const box = document.querySelector(".wm-3d"); if (!box) return;
