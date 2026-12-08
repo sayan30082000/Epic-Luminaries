@@ -295,6 +295,7 @@ header{position:sticky;top:0;z-index:30;background:#050508e6;border-bottom:1px s
 
 /* ---------- Final call ---------- */
 .final{padding:110px 0 120px}
+footer .final{padding:96px 0 0}                /* the closing call to action opens the footer, above the sphere */
 .final h2{font-size:clamp(34px,5vw,60px)}
 .final .cta-row{justify-content:center;margin-top:34px}
 
@@ -531,19 +532,19 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
   </div>
 </section>
 
-<section class="final" aria-labelledby="final-title">
-  <div class="wrap center">
-    <h2 id="final-title">Begin your first <em>conversation.</em></h2>
-    <p class="lead">Free forever on Explorer. No credit card needed.</p>
-    <div class="cta-row">
-      <a class="btn btn-plate" data-app="start" href="#">Start free <svg class="i"><use href="#i-arrow"/></svg></a>
-      <a class="btn btn-line" href="#pricing">Compare plans</a>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
+  <section class="final" aria-labelledby="final-title">
+    <div class="wrap center">
+      <h2 id="final-title">Begin your first <em>conversation.</em></h2>
+      <p class="lead">Free forever on Explorer. No credit card needed.</p>
+      <div class="cta-row">
+        <a class="btn btn-plate" data-app="start" href="#">Start free <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="#pricing">Compare plans</a>
+      </div>
+    </div>
+  </section>
   <div class="foot-cosmos">
     <div class="cosmos-stage" aria-hidden="true">
       <canvas class="cosmos-gl"></canvas>
