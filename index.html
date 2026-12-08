@@ -299,16 +299,16 @@ footer .final{padding:96px 0 0}                /* the closing call to action ope
 .final h2{font-size:clamp(34px,5vw,60px)}
 .final .cta-row{justify-content:center;margin-top:34px}
 
-/* ---------- Footer animation: "The Eternal Wisdom". A gold celestial sphere in four orbits of light,
+/* ---------- Footer animation: "The Eternal Wisdom". An atom: the gold sphere is the nucleus, three orbits of light cross round it,
    drawn in 3D by the module at the end of the page, in the middle of the footer. ---------- */
 .cosmos-stage{position:relative;height:clamp(620px,86vh,880px);overflow:hidden;isolation:isolate}
 /* the scene fades in from the page above and out into the footer below */
-.cosmos-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+.cosmos-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 92%,transparent 100%)}
 .cosmos-stage.gl .cosmos-gl{opacity:1}
 /* no WebGL (or the 3D library could not load): a still sphere and four rings drawn in CSS */
 .cosmos-fallback{position:absolute;left:50%;top:50%;width:min(78vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .9s ease}
 .cosmos-stage.gl .cosmos-fallback{opacity:0}
-.cosmos-fallback .globe{position:absolute;inset:29%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF1C4 0%,#E8C574 18%,#B8862B 46%,#5C3F12 76%,#1E1408 100%);box-shadow:0 0 90px 14px #D4A84B33,inset -18px -24px 60px #050508b3}
+.cosmos-fallback .globe{position:absolute;inset:38%;border-radius:50%;background:radial-gradient(circle at 36% 30%,#FFF1C4 0%,#E8C574 18%,#B8862B 46%,#5C3F12 76%,#1E1408 100%);box-shadow:0 0 90px 14px #D4A84B33,inset -18px -24px 60px #050508b3}
 .cosmos-fallback i{position:absolute;inset:var(--in);border-radius:50%;box-shadow:0 0 0 1px #D4A84B99;transform:rotate(var(--r)) scaleY(var(--s))}
 @media (min-width:900px){.cosmos-stage{height:clamp(400px,var(--stage-h,86vh),880px)}}   /* --stage-h: set by the script so the sphere sits mid-screen at the end of the page */
 @media (max-width:899px){.cosmos-stage{height:clamp(340px,90vw,620px)}}
@@ -549,7 +549,7 @@ footer{border-top:1px solid var(--rule-soft);padding:0;font-size:14.5px;overflow
   <div class="foot-cosmos">
     <div class="cosmos-stage" aria-hidden="true">
       <canvas class="cosmos-gl"></canvas>
-      <div class="cosmos-fallback" aria-hidden="true"><span class="globe"></span><i style="--in:9%;--r:-16deg;--s:.3"></i><i style="--in:5%;--r:24deg;--s:.26"></i><i style="--in:2%;--r:-58deg;--s:.36"></i><i style="--in:0%;--r:62deg;--s:.22"></i></div>
+      <div class="cosmos-fallback" aria-hidden="true"><span class="globe"></span><i style="--in:0%;--r:90deg;--s:.42"></i><i style="--in:0%;--r:30deg;--s:.42"></i><i style="--in:0%;--r:-30deg;--s:.42"></i></div>
     </div>
     <div class="wrap foot">
       <div class="byline">
@@ -1028,9 +1028,10 @@ document.querySelectorAll("[data-todo]").forEach(a => a.addEventListener("click"
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 /* ---------- Footer animation: "The Eternal Wisdom". A gold celestial sphere in four orbits of light ----------
-   One engraved gold sphere (constellations lit in its surface), four gold orbit rings carrying round gold
-   medallions of the Luminaries themselves, and a field of gold stars and orbit dust. As it scrolls in, GSAP ScrollTrigger brings the camera
-   down from far above and the rings open out of a single plane into their orbits. The sphere turns on its
+   Drawn like the classic atom: one engraved gold sphere is the nucleus in the middle, and three long elliptical
+   orbits cross round it at 60 degrees to each other. The Luminaries ride the orbits like electrons, in round gold
+   frames, passing behind the nucleus as they go round. Gold stars and dust fill the space. As it scrolls in, GSAP
+   ScrollTrigger brings the camera down from above and the three orbits fan out from one. The sphere turns on its
    own and the scene leans toward the mouse. Soft bloom on capable screens; phones and weaker devices get
    fewer particles and no bloom, and it drops the bloom by itself if frames run slow. It only renders while
    it is on screen. Reduced motion: one still frame, fully open. No WebGL or no library: the CSS
@@ -1154,21 +1155,21 @@ function cosmos(){
   const halo = glow(R * 5, .5), aura = glow(R * 13, .14, 0xb8862b);
   world.add(aura, halo, globe);
 
-  // ---- four orbits: a gold ring with a hairline twin, instanced tick marks, and Luminaries in round gold frames
+  // ---- three orbits, as in the atom diagram: each a circle tipped back so it reads as a long ellipse round the
+  //      nucleus (short axis ORBIT_FLAT of the long one), turned 60 degrees from the next: one upright, two crossing it
+  const ORBIT_R = 4.2, ORBIT_FLAT = .42, TIP = Math.asin(ORBIT_FLAT);
   const RINGS = [
-    {r: 2.25, tilt: [ .38, -.22], speed:  .16, at: .4},
-    {r: 2.7,  tilt: [-.52,  .38], speed: -.12, at: 2.3},
-    {r: 3.15, tilt: [1.1,  -.48], speed:  .09, at: 4.1},
-    {r: 3.6,  tilt: [ .8,   .95], speed: -.07, at: 5.5}
+    {r: ORBIT_R, angle: Math.PI / 2,  speed:  .17, at: .4},
+    {r: ORBIT_R, angle: Math.PI / 6,  speed: -.14, at: 2.3},
+    {r: ORBIT_R, angle: -Math.PI / 6, speed:  .12, at: 4.1}
   ];
   const ringMat = new THREE.MeshStandardMaterial({color: 0xdcb262, metalness: 1, roughness: .22, emissive: 0x5a3a0a, emissiveIntensity: .55});
   const hairMat = new THREE.MeshBasicMaterial({color: 0xb8862b, transparent: true, opacity: .45});
-  const tickGeo = new THREE.BoxGeometry(.012, 1, .012);
   // the people on the orbits (portraits from the gallery above; drawn into a gold frame once each loads)
   const PEOPLE = ["Buddha", "Albert Einstein", "Rumi", "Mahatma Gandhi", "Lao Tzu", "Rabindranath Tagore", "Marie Curie",
     "Martin Luther King Jr.", "Socrates", "Mother Teresa", "Confucius", "Leonardo da Vinci", "Swami Vivekananda", "Nelson Mandela"];
   const roster = typeof L !== "undefined" ? L : [];
-  const PER = small ? [2, 2, 3, 3] : [3, 3, 4, 4], medalSize = small ? .95 : 1;
+  const PER = small ? [3, 3, 3] : [4, 4, 4], medalSize = small ? 1.05 : 1;
   let nextPerson = 0;
   const medal = () => {
     const name = PEOPLE[nextPerson++ % PEOPLE.length], who = roster.find(l => l.name === name);
@@ -1198,25 +1199,19 @@ function cosmos(){
     sp.scale.setScalar(medalSize);
     return sp;
   };
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pv = new THREE.Vector3(), sv = new THREE.Vector3();
   const orbits = RINGS.map((o, i) => {
-    const pivot = new THREE.Group(), spin = new THREE.Group();
-    spin.rotation.y = o.at;
+    const pivot = new THREE.Group(), tip = new THREE.Group(), spin = new THREE.Group();   // turn in the screen > tip back > go round
+    tip.rotation.x = TIP; spin.rotation.y = o.at;
     const band = new THREE.Mesh(new THREE.TorusGeometry(o.r, .017, 10, 320).rotateX(Math.PI / 2), ringMat);
     const hair = new THREE.Mesh(new THREE.TorusGeometry(o.r + .075, .004, 6, 320).rotateX(Math.PI / 2), hairMat);
-    const N = small ? 72 : 120, ticks = new THREE.InstancedMesh(tickGeo, ringMat, N);
-    for (let k = 0; k < N; k++) {
-      const a = k / N * Math.PI * 2;
-      ticks.setMatrixAt(k, m4.compose(pv.set(Math.cos(a) * o.r, 0, Math.sin(a) * o.r), q, sv.set(1, k % 10 ? .05 : .15, 1)));
-    }
-    spin.add(band, hair, ticks);
+    spin.add(band, hair);
     for (let k = 0, n = PER[i]; k < n; k++) {                         // Luminaries spaced evenly round the ring, each in a soft glow
       const a = (k / n + i * .13) * Math.PI * 2, x = Math.cos(a) * o.r, z = Math.sin(a) * o.r;
       const soft = glow(medalSize * 1.9, .45, 0xffd27a), m = medal();
       soft.position.set(x, 0, z); m.position.set(x, 0, z);
       spin.add(soft, m);
     }
-    pivot.add(spin); world.add(pivot);
+    tip.add(spin); pivot.add(tip); world.add(pivot);
     return {...o, pivot, spin, i};
   });
 
@@ -1261,12 +1256,10 @@ function cosmos(){
     v.randomDirection().multiplyScalar(18 + Math.sqrt(Math.random()) * 46);
     if (v.z > 4) v.z = -v.z;
   }, 1.2, 5, .9);
-  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-  const dust = field(lite ? 500 : 1300, v => {                       // fine gold dust in the plane of the orbits
-    const a = Math.random() * Math.PI * 2, r = 1.9 + Math.pow(Math.random(), 1.4) * 4;
-    v.set(Math.cos(a) * r, gauss() * .22 * r / 3, Math.sin(a) * r);
+  const dust = field(lite ? 500 : 1300, v => {                       // fine gold dust in a loose cloud round the atom
+    v.randomDirection().multiplyScalar(1.9 + Math.pow(Math.random(), 1.4) * 3.6);
+    v.z *= .5;
   }, .5, 1.8, .8);
-  dust.rotation.x = .28;
   scene.add(stars); world.add(dust);
 
   // ---- bloom (desktop-class screens only)
@@ -1309,15 +1302,15 @@ function cosmos(){
     const e = ease(clamp(st.p)), k = Math.min(1, dt * 2.4);
     ptr.x += (ptr.tx - ptr.x) * k; ptr.y += (ptr.ty - ptr.y) * k;
     const drift = reduce ? 0 : Math.sin(time * .13) * .35;
-    camera.position.set(ptr.x * 1.1 + drift, lerp(7, .7, e) - ptr.y * .7, D * (1 + .9 * (1 - e)));
+    camera.position.set(ptr.x * 1.1 + drift, lerp(7, .25, e) - ptr.y * .7, D * (1 + .9 * (1 - e)));
     camera.lookAt(0, lerp(-.8, 0, e), 0);
     camera.updateMatrixWorld();
     world.rotation.set(ptr.y * .07, ptr.x * .12, 0);
     globe.scale.setScalar(.82 + .18 * e);
     sphere.rotation.y += dt * .08;                                  // the sphere turns on its own
-    orbits.forEach(o => {                                           // the rings open one after another
+    orbits.forEach(o => {                                           // the orbits fan out from one, one after another
       const ei = ease(clamp((clamp(st.p) - o.i * .08) / .76));
-      o.pivot.rotation.set(o.tilt[0] * ei, 0, o.tilt[1] * ei);
+      o.pivot.rotation.z = lerp(Math.PI / 2, o.angle, ei);
       o.pivot.scale.setScalar(.55 + .45 * ei);
       o.spin.rotation.y += o.speed * dt;
     });
@@ -1332,9 +1325,9 @@ function cosmos(){
     if (composer) { composer.setPixelRatio(dpr); composer.setSize(W, H); }
     camera.aspect = W / H; camera.updateProjectionMatrix();
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    // on wide screens the footer details sit either side, so the rings are kept to the middle of the stage
-    const sides = matchMedia("(min-width: 900px)").matches, ringPx = Math.min(H * (sides ? .42 : .46), W * (sides ? .21 : .47));
-    D = 4 * H / (2 * t * ringPx);                                   // rings of radius 3.6 plus the medallions on them
+    // on wide screens the footer details sit either side, so the atom is kept to the middle of the stage
+    const sides = matchMedia("(min-width: 900px)").matches, ringPx = Math.min(H * .45, W * (sides ? .22 : .46));
+    D = (ORBIT_R + medalSize * .55) * H / (2 * t * ringPx);          // the orbits plus the medallions on them
     stars.material.uniforms.uScale.value = dust.material.uniforms.uScale.value = 30 * H / 900 * dpr;
     if (!run) still();
   }
