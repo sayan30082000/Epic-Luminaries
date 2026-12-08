@@ -20,6 +20,8 @@ Along the way, the page builds trust before asking for anything: it shows how th
 | File | What it is |
 |---|---|
 | `index.html` | The landing page — one page plus its self-hosted font in `assets/fonts/`. Open it in a browser. |
+| `assets/og-image.jpg` | The 1200×630 picture shown when the site is shared (its source is `assets/og/og-card.html`) |
+| `sitemap.xml`, `robots.txt` | The pages meant for search, and crawler rules (robots.txt works once the site has its own domain) |
 | `PRODUCT.md` | Product facts the design follows: users, purpose, brand commitments, evidence |
 | `DESIGN.md` | The visual system: colours, type, components and rules (with `.impeccable/design.json`) |
 | `Epic Luminaries - Landing Page Structure.docx` | Short structure doc: purpose, page structure, brand |
@@ -36,6 +38,7 @@ Along the way, the page builds trust before asking for anything: it shows how th
 - Responsive down to 320px phones, with a menu button below 960px for the section links and Sign in
 - Footer pages in the same style (`assets/page.css`): `about.html`, `help.html`, and draft `privacy.html`, `terms.html`, `refund.html` (marked as drafts, with the points still to confirm highlighted)
 - A playable sample conversation (Marcus Aurelius, Lao Tzu, Marie Curie): the Luminary's gold medallion shows four states drawn on a small canvas (idle glow, listening rings, thinking sparks, speaking ring of ticks) while the lines appear word by word. It is scripted: no microphone, no live AI, and it says so. It plays once by itself when it comes into view; reduced motion gets whole lines and still frames
+- Link previews and search: Open Graph and X/Twitter card tags with a share image on every page, a canonical address, structured data (organisation, website, and the app with its real plans and prices, no ratings), a sitemap; the draft policy pages are kept out of search until they are final
 - Real portraits from the live app
 - Plain, specific headings and copy: the gold italic phrase is kept for the hero headline only, and engraved capitals for buttons and the logo only
 

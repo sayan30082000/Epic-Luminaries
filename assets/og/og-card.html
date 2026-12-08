@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Share image source · Epic Luminaries</title>
+<!--
+  Source for assets/og-image.jpg, the 1200x630 picture shown when the site is shared.
+  To remake it: serve the folder, open this page at exactly 1200x630 and take a screenshot.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:"Cinzel";font-weight:400 700;font-display:block;src:url("../fonts/cinzel-latin.woff2") format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden;background:#050508}
+body{position:relative;font-family:"Space Grotesk",sans-serif;color:#F5F0E6;
+  background:radial-gradient(ellipse 60% 70% at 78% 50%,#D4A84B30,transparent 70%),radial-gradient(ellipse 50% 60% at 10% 110%,#B8862B22,transparent 70%),#050508}
+.stars{position:absolute;inset:0}
+.copy{position:absolute;left:72px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center}
+.brand{display:flex;align-items:center;gap:16px;font-family:"Cinzel",serif;font-weight:700;font-size:22px;letter-spacing:.16em;text-transform:uppercase}
+.brand img{width:58px;height:58px;padding:4px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1E1A12,#050508 70%);box-shadow:0 0 0 1.5px #D4A84B,0 0 0 4px #050508,0 0 0 5px #D4A84B55}
+h1{margin-top:46px;font-weight:600;font-size:60px;line-height:1.05;letter-spacing:-.035em}
+h1 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:#D4A84B;letter-spacing:-.005em}
+p{margin-top:24px;font-size:23px;line-height:1.4;color:#D9D2C3;max-width:560px}
+.tag{margin-top:34px;display:inline-flex;align-self:flex-start;gap:14px;align-items:center;padding:11px 18px;border-radius:3px;font-size:19px;font-weight:500;color:#F5F0E6;box-shadow:inset 0 0 0 1px #D4A84B88}
+.tag b{color:#D4A84B;font-weight:600}
+.tag i{width:5px;height:5px;transform:rotate(45deg);background:#8A6A22}
+.ring{position:absolute;left:596px;top:15px;width:600px;height:600px}
+.ring svg{position:absolute;inset:0}
+.m{position:absolute;border-radius:50%;overflow:hidden;border:2.5px solid #D4A84B;box-shadow:0 0 0 4px #050508,0 0 0 5.5px #8A6A22,0 10px 30px #000c}
+.m img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+<canvas class="stars" width="1200" height="630"></canvas>
+<div class="copy">
+  <div class="brand"><img src="https://res.cloudinary.com/dqomhqbxu/image/upload/pg_1,e_trim/w_116,h_116,c_pad,b_transparent/v1773442984/Epic_Luminaries_Logo_4_mtolmd.png" alt="">Epic Luminaries</div>
+  <h1>Wisdom from every faith, <em>in conversation.</em></h1>
+  <p>Talk with 45 figures from history, by voice or text.</p>
+  <div class="tag"><span><b>Free</b> to start</span><i></i><span>7 languages</span></div>
+</div>
+<div class="ring" id="ring">
+  <svg viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="200" fill="none" stroke="#D4A84B" stroke-opacity=".55" stroke-width="1.2"/><circle cx="300" cy="300" r="190" fill="none" stroke="#D4A84B" stroke-opacity=".18"/></svg>
+</div>
+<script>
+const CDN = "https://res.cloudinary.com/dqomhqbxu/image/upload/w_320,h_320,c_fill,g_face,f_auto,q_auto/";
+// the centre and the ring: the same free Luminaries the site's hero wheel shows (no image of the Prophet)
+const centre = "v1773431190/vivekananda_buwgxk.png";
+const around = ["v1773431171/buddha_xe7pk1.png","v1773431165/einstein_gbxzma.png","v1773431188/teresa_kyia21.png","v1773431186/shahjalal_ufnjlt.png",
+  "v1773431188/tagore_vraa80.png","v1773431173/curie_ubwbtz.png","v1773431178/laotzu_hg5lea.png","v1773431166/aurelius_wrsqps.png"];
+const ring = document.getElementById("ring");
+const add = (path, x, y, d) => { const m = document.createElement("div"); m.className = "m";
+  Object.assign(m.style, {left: x - d/2 + "px", top: y - d/2 + "px", width: d + "px", height: d + "px"});
+  m.innerHTML = `<img src="${CDN + path}" alt="">`; ring.appendChild(m); };
+around.forEach((p, i) => { const a = -Math.PI/2 + i * Math.PI * 2 / around.length; add(p, 300 + Math.cos(a) * 200, 300 + Math.sin(a) * 200, 88); });
+add(centre, 300, 300, 186);
+// a still starfield
+const c = document.querySelector(".stars").getContext("2d"); let s = 7;
+const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 260; i++){ const r = rnd() < .9 ? .7 : 1.4; c.fillStyle = `rgba(${rnd() < .5 ? "245,240,230" : "240,212,138"},${(.15 + rnd() * .6).toFixed(2)})`; c.beginPath(); c.arc(rnd() * 1200, rnd() * 630, r, 0, 7); c.fill(); }
+</script>
+</body>
+</html>

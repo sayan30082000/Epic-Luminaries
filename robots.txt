@@ -1,0 +1,8 @@
+# Search engines read robots.txt only at the root of a domain. On GitHub Pages this site lives in a
+# sub-folder, so this file takes effect once the site moves to its own domain; until then, submit
+# sitemap.xml in Google Search Console instead.
+User-agent: *
+Allow: /
+Disallow: /assets/og/
+
+Sitemap: https://sayan30082000.github.io/Epic-Luminaries/sitemap.xml
